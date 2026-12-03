@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    name="description"
+    content="LOKAKU (Lokal Milikku) — Brand aksesoris fesyen kreatif Indonesia: Scrunchie & Fabric Keychain berbahan Batik dan Songket dilengkapi Tag QR Edukasi Budaya Nusantara. Fear Of Missing One – Lokal Trendy."
+  />
+  <meta name="theme-color" content="#EBD8C2" />
+  <title>LOKAKU — Lokal Milikku | Fear Of Missing One – Lokal Trendy</title>
+
+  <!-- Favicon using Brand Mascot -->
+  <link rel="icon" type="image/png" href="assets/images/cuppa-main.png" />
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Import Map for Modular Three.js r162+ (Zero Build Step) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- CDN Libraries: GSAP 3 + ScrollTrigger, Lenis Smooth Scroll, Lucide Icons, QRCode.js -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <!-- =========================================================
+       PRELOADER CURTAIN
+  ========================================================== -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Memuat pengalaman Lokaku">
+    <div class="preloader__inner">
+      <div class="preloader__logo-wrap">
+        <img
+          src="assets/images/logo.png"
+          alt="Logo Lokaku - Lokal Milikku"
+          class="preloader__logo"
+          onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
+        />
+      </div>
+      <p class="preloader__caption">Merajut Cerita Batik &amp; Songket Nusantara...</p>
+      <div class="preloader__track" aria-hidden="true">
+        <div id="preloader-bar" class="preloader__bar"></div>
+      </div>
+      <div class="preloader__meta">
+        <span>LOKAL MILIKKU</span>
+        <span id="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       QR DEEP-LINK TOAST NOTIFICATION (Activated via ?source=qr / ?kain=...)
+  ========================================================== -->
+  <div id="qr-toast" class="qr-toast" hidden role="region" aria-label="Sambutan Tag QR Lokaku">
+    <div class="qr-toast__inner container">
+      <img src="assets/images/cuppa-edu.png" alt="Cuppa Membaca Buku" class="qr-toast__mascot" />
+      <div class="qr-toast__text">
+        <span class="pill pill--pink">Tag QR Terdeteksi</span>
+        <strong id="qr-toast-title">Kamu Baru Saja Memindai Tag QR Lokaku!</strong>
+        <p id="qr-toast-desc">Yuk kenali filosofi dan cara merawat kain Nusantara di balik produkmu.</p>
+      </div>
+      <div class="qr-toast__actions">
+        <a href="#edukasi" class="btn btn--primary btn--sm">Baca Cerita</a>
+        <button type="button" id="qr-toast-close" class="icon-btn" aria-label="Tutup notifikasi QR">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY GLASSMORPHISM NAVBAR
+  ========================================================== -->
+  <header id="navbar" class="navbar">
+    <div class="navbar__container container">
+      <a href="#hero" class="navbar__brand" aria-label="Beranda Lokaku">
+        <img
+          src="assets/images/logo.png"
+          alt="Lokaku Logo"
+          class="navbar__logo"
+          onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
+        />
+      </a>
+
+      <nav class="navbar__nav" aria-label="Navigasi Utama">
+        <a href="#katalog" class="navbar__link">Katalog</a>
+        <a href="#showcase-3d" class="navbar__link">3D Showcase</a>
+        <a href="#custom-studio" class="navbar__link">Custom Studio</a>
+        <a href="#edukasi" class="navbar__link">Edukasi Wastra</a>
+        <a href="#kontak" class="navbar__link">Kontak</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn navbar__theme-btn"
+          aria-label="Ubah mode tampilan Terang atau Gelap"
+          title="Mode Terang / Gelap"
+        >
+          <i data-lucide="moon" class="theme-icon theme-icon--dark"></i>
+          <i data-lucide="sun" class="theme-icon theme-icon--light"></i>
+        </button>
+
+        <a
+          href="https://shopee.co.id/lokaku.official"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary navbar__cta"
+          data-shopee-link
+        >
+          <i data-lucide="shopping-bag"></i>
+          <span>Belanja di Shopee</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="icon-btn navbar__burger"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <i data-lucide="menu" class="burger-icon--open"></i>
+          <i data-lucide="x" class="burger-icon--close"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Glass Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav container" aria-label="Navigasi Mobile">
+        <a href="#katalog" class="mobile-drawer__link">
+          <span>Katalog Produk</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="#showcase-3d" class="mobile-drawer__link">
+          <span>3D Interactive Showcase</span>
+          <i data-lucide="box"></i>
+        </a>
+        <a href="#custom-studio" class="mobile-drawer__link">
+          <span>Custom Studio (WA)</span>
+          <i data-lucide="sliders-horizontal"></i>
+        </a>
+        <a href="#edukasi" class="mobile-drawer__link">
+          <span>Edukasi Batik &amp; Songket</span>
+          <i data-lucide="qr-code"></i>
+        </a>
+        <a href="#kontak" class="mobile-drawer__link">
+          <span>Cerita Lokaku &amp; Kontak</span>
+          <i data-lucide="heart-handshake"></i>
+        </a>
+        <a
+          href="https://shopee.co.id/lokaku.official"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--full"
+          data-shopee-link
+        >
+          <i data-lucide="shopping-bag"></i>
+          <span>Belanja Resmi di Shopee</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         SECTION 1: EDITORIAL HERO (#hero)
+    ========================================================== -->
+    <section id="hero" class="hero" data-section="hero">
+      <!-- 3D Procedural Flowing Fabric WebGL Canvas -->
+      <canvas id="hero-fabric-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__grid container">
+        <!-- Left Editorial Copy -->
+        <div class="hero__content">
+          <div class="hero__eyebrow-row">
+            <span class="pill pill--gold">
+              <i data-lucide="sparkles"></i>
+              LOKAL MILIKKU • PHYGITAL WASTRA
+            </span>
+            <span class="pill pill--pink">Batik &amp; Songket</span>
+          </div>
+
+          <h1 class="hero__title" data-split-hero>
+            Kenakan Cerita <span class="text-accent-italic">Wastra Nusantara</span> dalam Gaya Harianmu.
+          </h1>
+
+          <p class="hero__tagline">
+            <span class="hero__tagline-mark">“Fear Of Missing One – Lokal Trendy”</span>
+          </p>
+
+          <p class="hero__desc">
+            Koleksi <strong>Scrunchie</strong> &amp; <strong>Fabric Keychain</strong> buatan tangan dari kain
+            <strong>Batik</strong> dan <strong>Songket</strong> pilihan. Hadir dengan kemasan satuan hemat maupun paket
+            hadiah <em>Kraft SOS Bag</em> berpita yang dilengkapi <strong>Tag QR Edukasi Budaya</strong>.
+          </p>
+
+          <div class="hero__cta-group">
+            <a href="#katalog" class="btn btn--primary btn--lg">
+              <i data-lucide="compass"></i>
+              <span>Jelajahi Produk</span>
+            </a>
+            <a href="#edukasi" class="btn btn--outline btn--lg">
+              <i data-lucide="qr-code"></i>
+              <span>Scan / Edukasi Kain</span>
+            </a>
+          </div>
+
+          <div class="hero__trust-strip">
+            <div class="trust-item">
+              <strong>2 Wastra Utama</strong>
+              <span>Batik &amp; Tenun Songket</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong>Kemasan Fleksibel</strong>
+              <span>OPP Satuan &amp; SOS Bag 4–5 pcs</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong>QR Story Tag</strong>
+              <span>Edukasi Budaya Interaktif</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase + Floating Cuppa Greeting Badge -->
+        <div class="hero__visual">
+          <div class="hero__frame">
+            <div class="hero__frame-badge">
+              <i data-lucide="qr-code"></i>
+              <span>Dilengkapi Kartu Cerita QR</span>
+            </div>
+
+            <img
+              src="assets/images/hero-mockup.jpg"
+              alt="Koleksi Lokaku: Scrunchie Batik, Kraft SOS Bag berpita dusty rose, Tag QR, dan Fabric Keychain Bunga Maroon"
+              class="hero__mockup-img"
+            />
+
+            <div class="hero__frame-caption">
+              <div>
+                <strong>Signature Phygital Edition</strong>
+                <span>Scrunchie • Flower Keychain • Kraft SOS Gift Pack</span>
+              </div>
+              <a href="#showcase-3d" class="hero__mini-3d-link">
+                <span>Putar 3D</span>
+                <i data-lucide="rotate-3d"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating Cuppa Greeting Badge -->
+          <div class="cuppa-hero-badge" role="note" aria-label="Sapaan Maskot Cuppa">
+            <img
+              src="assets/images/cuppa-main.png"
+              alt="Maskot Cuppa Lokaku"
+              class="cuppa-hero-badge__img"
+            />
+            <div class="cuppa-hero-badge__bubble">
+              <span class="cuppa-hero-badge__tag">Hai, Aku Cuppa!</span>
+              <p>Si gulungan benang bersyal Nusantara yang siap menemanimu kenal cerita di balik tiap motif!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERACTIVE 3D PRODUCT STAGE (#showcase-3d)
+    ========================================================== -->
+    <section id="showcase-3d" class="section section--stage" data-section="showcase-3d">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">360° INTERACTIVE WEBGL STAGE</span>
+          <h2 class="section-title">Sentuh &amp; Putar Detail Karya Lokaku</h2>
+          <p class="section-subtitle">
+            Eksplorasi siluet produk, lipatan kain Batik &amp; kilau benang Songket, hingga kemasan hadiah Kraft SOS Bag
+            secara interaktif langsung dari layarmu.
+          </p>
+        </div>
+
+        <div class="stage-layout">
+          <!-- Main 3D Canvas Stage -->
+          <div class="stage-card">
+            <div class="stage-card__hud-top">
+              <span class="stage-pill">
+                <i data-lucide="hand"></i>
+                <span>Geser 360° • Cubit / Scroll untuk Zoom</span>
+              </span>
+              <span id="stage-active-badge" class="pill pill--gold">Mode: Keychain 3D Tag</span>
+            </div>
+
+            <div class="stage-canvas-wrap">
+              <canvas id="product-3d-canvas" aria-label="Kanvas 3D Interaktif Produk Lokaku"></canvas>
+            </div>
+
+            <!-- Bottom Mode Switcher & Controls -->
+            <div class="stage-controls" role="toolbar" aria-label="Kontrol Mode Objek 3D">
+              <div class="stage-modes">
+                <button type="button" class="mode-btn is-active" data-3d-mode="keychain">
+                  <i data-lucide="key-round"></i>
+                  <span>Keychain</span>
+                </button>
+                <button type="button" class="mode-btn" data-3d-mode="scrunchie">
+                  <i data-lucide="sparkles"></i>
+                  <span>Scrunchie</span>
+                </button>
+                <button type="button" class="mode-btn" data-3d-mode="sosbag">
+                  <i data-lucide="shopping-bag"></i>
+                  <span>SOS Bag</span>
+                </button>
+                <button type="button" class="mode-btn" data-3d-mode="swatch">
+                  <i data-lucide="layers"></i>
+                  <span>Fabric Swatch</span>
+                </button>
+              </div>
+
+              <div class="stage-toggles">
+                <button
+                  type="button"
+                  id="toggle-autorotate"
+                  class="chip-toggle is-active"
+                  aria-pressed="true"
+                  title="Putar Otomatis 360 Derajat"
+                >
+                  <i data-lucide="refresh-cw"></i>
+                  <span>Auto-Rotate</span>
+                </button>
+                <button
+                  type="button"
+                  id="reset-3d-camera"
+                  class="chip-toggle"
+                  title="Kembalikan Posisi Kamera"
+                >
+                  <i data-lucide="focus"></i>
+                  <span>Reset Sudut</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Craftsmanship Detail Card -->
+          <aside id="stage-info-card" class="stage-info">
+            <span class="pill pill--slate" id="stage-info-tag">Kriya Fungsional</span>
+            <h3 id="stage-info-title" class="stage-info__title">Fabric Keychain &amp; Charm</h3>
+            <p id="stage-info-desc" class="stage-info__desc">
+              Dirancang dengan lapisan penguat dalam yang kokoh, pengait logam emas putar 360°, serta potongan motif
+              Batik &amp; Songket pilihan yang membuat tas atau kuncimu tampil beda.
+            </p>
+
+            <ul id="stage-info-highlights" class="stage-info__list">
+              <li>
+                <i data-lucide="check-circle-2"></i>
+                <span>Hardware Gold Clasp anti-karat &amp; mudah dikaitkan</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2"></i>
+                <span>Jahitan tepi rapi agar serat wastra tidak mudah terurai</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2"></i>
+                <span>Dilengkapi Backing Card Cuppa &amp; Tag QR Cerita Kain</span>
+              </li>
+            </ul>
+
+            <div class="stage-info__actions">
+              <a href="#custom-studio" class="btn btn--primary btn--full">
+                <i data-lucide="wand-2"></i>
+                <span>Racik Versi Custom-mu</span>
+              </a>
+              <a href="#katalog" class="btn btn--ghost btn--full">
+                <span>Lihat Harga di Katalog</span>
+                <i data-lucide="arrow-down"></i>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: BENTO GRID PRODUCT CATALOG (#katalog)
+    ========================================================== -->
+    <section id="katalog" class="section" data-section="katalog">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">KOLEKSI KURASI LOKAKU</span>
+            <h2 class="section-title">Katalog Aksesoris Wastra</h2>
+            <p class="section-subtitle">
+              Pilih gaya favoritmu—mulai dari <em>Scrunchie</em> lembut, <em>Fabric Keychain</em> manis, hingga paket
+              hadiah 4–5 pcs siap kasih. Klik produk untuk membuka <strong>Lensa Pembesar Serat Kain (Loupe)</strong>.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="catalog-filters" class="filter-bar" role="tablist" aria-label="Filter Kategori dan Jenis Kain">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+              Semua
+            </button>
+            <button type="button" class="filter-pill" data-filter="Scrunchie" role="tab" aria-selected="false">
+              Scrunchie
+            </button>
+            <button type="button" class="filter-pill" data-filter="Keychain" role="tab" aria-selected="false">
+              Keychain
+            </button>
+            <button type="button" class="filter-pill" data-filter="Bundle SOS Bag" role="tab" aria-selected="false">
+              Bundle SOS Bag
+            </button>
+            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Batik" role="tab" aria-selected="false">
+              <span class="dot dot--batik"></span>Batik
+            </button>
+            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Songket" role="tab" aria-selected="false">
+              <span class="dot dot--songket"></span>Songket
+            </button>
+          </div>
+        </div>
+
+        <!-- Asymmetric 12-Col Bento Grid (Populated dynamically by catalog.js / data.js) -->
+        <div id="bento-grid" class="bento-grid" aria-live="polite"></div>
+
+        <!-- Packaging Comparison Strip (Satuan OPP vs Paket 4-5 pcs SOS Bag Kraft + Tag QR) -->
+        <div class="packaging-strip">
+          <div class="packaging-strip__intro">
+            <span class="pill pill--pink">Standar Kemasan Cerdas Lokaku</span>
+            <h3>Ramah di Kantong Saat Beli Satuan, Mewah Saat Jadi Hadiah</h3>
+            <p>
+              Kami menyesuaikan kemasan agar harga satuan tetap terjangkau bagi pelajar &amp; mahasiswa, sekaligus siap
+              tampil berkelas untuk kado dan suvenir.
+            </p>
+          </div>
+
+          <div class="packaging-cards">
+            <article class="pack-card">
+              <div class="pack-card__icon">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <div class="pack-card__body">
+                <span class="pack-card__badge">Pembelian Satuan (1–3 pcs)</span>
+                <h4>Kemasan OPP Bening + Backing Card Cuppa</h4>
+                <p>
+                  Dikemas bersih menggunakan plastik OPP transparan tebal, kartu penyangga <em>die-cut</em> berilustrasi
+                  Cuppa, serta <strong>Tag QR Edukasi Kain</strong>. Hemat, ringan, dan tetap menggemaskan!
+                </p>
+              </div>
+            </article>
+
+            <article class="pack-card pack-card--featured">
+              <div class="pack-card__icon pack-card__icon--gold">
+                <i data-lucide="gift"></i>
+              </div>
+              <div class="pack-card__body">
+                <span class="pack-card__badge pack-card__badge--maroon">Paket Bundling (4–5 pcs)</span>
+                <h4>Kraft SOS Bag + Pita Dusty Rose + Kartu QR</h4>
+                <p>
+                  Otomatis dikemas dalam <strong>Paperbag Kraft SOS Lokaku</strong> lengkap dengan ikatan pita satin
+                  <em>dusty rose</em>, <em>hangtag</em> bulat “Thank You”, dan Kartu Cerita QR Nusantara. Siap diberikan
+                  tanpa repot bungkus ulang!
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: MINI STUDIO CUSTOMIZER (#custom-studio)
+    ========================================================== -->
+    <section id="custom-studio" class="section section--alt" data-section="custom-studio">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">LOKAKU BESPOKE &amp; SOUVENIR STUDIO</span>
+          <h2 class="section-title">Racik Pesanan Custom Impianmu</h2>
+          <p class="section-subtitle">
+            Ingin kombinasi kain, karakter gaya, atau suvenir acara kampus &amp; komunitas? Pilih preferensimu di bawah
+            ini dan kirim format pesanan otomatis langsung ke WhatsApp tim Lokaku.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left Configurator Steps -->
+          <form id="customizer-form" class="studio-form" onsubmit="return false;">
+            <!-- Step 1: Product Type -->
+            <fieldset class="studio-step">
+              <legend class="studio-step__title">
+                <span class="step-num">01</span>
+                <span>Pilih Jenis Produk</span>
+              </legend>
+              <div id="custom-product-options" class="option-grid option-grid--2">
+                <label class="option-card is-selected">
+                  <input type="radio" name="productType" value="scrunchie" checked />
+                  <span class="option-card__title">Scrunchie</span>
+                  <span class="option-card__meta">Mulai Rp 18.000 • Lembut &amp; Bervolume</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="productType" value="keychain-flower" />
+                  <span class="option-card__title">Keychain Bunga</span>
+                  <span class="option-card__meta">Mulai Rp 21.000 • Aksen Mutiara &amp; Clasp</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="productType" value="keychain-tag" />
+                  <span class="option-card__title">Keychain Everyday Tag</span>
+                  <span class="option-card__meta">Mulai Rp 19.000 • Strap Tenun Unisex</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="productType" value="bundle-4-5" />
+                  <span class="option-card__title">Paket Bundling 4–5 pcs</span>
+                  <span class="option-card__meta">Mulai Rp 79.000 • Gratis SOS Bag Kraft</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Fabric Motif -->
+            <fieldset class="studio-step">
+              <legend class="studio-step__title">
+                <span class="step-num">02</span>
+                <span>Pilih Karakter Kain Nusantara</span>
+              </legend>
+              <div id="custom-fabric-options" class="option-grid option-grid--2">
+                <label class="option-card is-selected">
+                  <input type="radio" name="fabricType" value="batik-klasik" checked />
+                  <span class="option-card__swatch" style="background:#862921"></span>
+                  <span class="option-card__title">Batik Klasik</span>
+                  <span class="option-card__meta">Maroon, Sogan &amp; Krem Hangat</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="fabricType" value="batik-modern" />
+                  <span class="option-card__swatch" style="background:#5E767E"></span>
+                  <span class="option-card__title">Batik Modern</span>
+                  <span class="option-card__meta">Slate Biru-Abu &amp; Dusty Rose</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="fabricType" value="songket-palembang" />
+                  <span class="option-card__swatch" style="background:#947D4D"></span>
+                  <span class="option-card__title">Songket Palembang Elegan</span>
+                  <span class="option-card__meta">Kilau Tenun Benang Emas</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="fabricType" value="mix-batik-songket" />
+                  <span class="option-card__swatch" style="background:#5A4A60"></span>
+                  <span class="option-card__title">Mix Batik + Songket</span>
+                  <span class="option-card__meta">Patchwork Dwi-Wastra Unik</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 3: Design Style -->
+            <fieldset class="studio-step">
+              <legend class="studio-step__title">
+                <span class="step-num">03</span>
+                <span>Pilih Gaya Desain (5 Lokaku Signature Styles)</span>
+              </legend>
+              <div id="custom-style-options" class="style-pills">
+                <label class="style-chip is-selected">
+                  <input type="radio" name="designStyle" value="minimal-local" checked />
+                  <span>Minimal Local</span>
+                </label>
+                <label class="style-chip">
+                  <input type="radio" name="designStyle" value="cute-playful" />
+                  <span>Cute &amp; Playful</span>
+                </label>
+                <label class="style-chip">
+                  <input type="radio" name="designStyle" value="premium-local" />
+                  <span>Premium Local</span>
+                </label>
+                <label class="style-chip">
+                  <input type="radio" name="designStyle" value="streetwear-culture" />
+                  <span>Streetwear Culture</span>
+                </label>
+                <label class="style-chip">
+                  <input type="radio" name="designStyle" value="modern-heritage" />
+                  <span>Modern Heritage</span>
+                </label>
+              </div>
+              <p id="custom-style-hint" class="studio-hint">
+                Potongan clean dengan motif simetris bernuansa krem, taupe, dan olive.
+              </p>
+            </fieldset>
+
+            <!-- Step 4: Packaging Option -->
+            <fieldset class="studio-step">
+              <legend class="studio-step__title">
+                <span class="step-num">04</span>
+                <span>Pilih Opsi Kemasan</span>
+              </legend>
+              <div id="custom-packaging-options" class="option-grid option-grid--1">
+                <label class="option-card option-card--row is-selected">
+                  <input type="radio" name="packagingOption" value="opp-satuan" checked />
+                  <div>
+                    <span class="option-card__title">Satuan — Plastik OPP + Backing Card + Tag QR</span>
+                    <span class="option-card__meta">Termasuk gratis untuk pembelian eceran</span>
+                  </div>
+                  <strong class="option-card__price">+Rp 0</strong>
+                </label>
+                <label class="option-card option-card--row">
+                  <input type="radio" name="packagingOption" value="sos-kraft-gift" />
+                  <div>
+                    <span class="option-card__title">Paket Hadiah — SOS Bag Kraft + Pita + Hangtag QR</span>
+                    <span class="option-card__meta">Gratis otomatis pada Paket Bundling 4–5 pcs!</span>
+                  </div>
+                  <strong class="option-card__price" id="sos-addon-label">+Rp 7.000</strong>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Optional Note -->
+            <div class="studio-step">
+              <label for="custom-note" class="studio-step__title">
+                <span class="step-num">05</span>
+                <span>Catatan Tambahan / Ucapan Kado (Opsional)</span>
+              </label>
+              <textarea
+                id="custom-note"
+                class="studio-textarea"
+                rows="3"
+                maxlength="220"
+                placeholder="Contoh: Kak, request dominan warna maroon untuk kado sidang sahabat ya, tulis ucapan 'Selamat Wisuda Rania!'..."
+              ></textarea>
+            </div>
+          </form>
+
+          <!-- Right Live Preview Ticket Card -->
+          <aside class="studio-preview-wrap">
+            <div id="custom-preview-card" class="preview-ticket">
+              <div id="preview-banner" class="preview-ticket__banner">
+                <div class="preview-ticket__swatches" id="preview-palette-dots">
+                  <span style="background:#EBD8C2"></span>
+                  <span style="background:#B2A092"></span>
+                  <span style="background:#675F4F"></span>
+                </div>
+                <span id="preview-style-badge" class="pill pill--cream">Minimal Local</span>
+              </div>
+
+              <div class="preview-ticket__visual">
+                <img
+                  id="preview-illustration"
+                  src="assets/images/hero-mockup.jpg"
+                  alt="Pratinjau Custom Lokaku"
+                  class="preview-ticket__img"
+                />
+                <img
+                  src="assets/images/cuppa-main.png"
+                  alt="Cuppa Studio"
+                  class="preview-ticket__cuppa"
+                />
+              </div>
+
+              <div class="preview-ticket__body">
+                <div class="preview-ticket__tags">
+                  <span id="preview-fabric-pill" class="pill pill--maroon">Batik Klasik</span>
+                  <span id="preview-pack-pill" class="pill pill--taupe">OPP Sleeve + Backing Card QR</span>
+                </div>
+
+                <h3 id="preview-product-title" class="preview-ticket__title">Scrunchie — Minimal Local</h3>
+                <p id="preview-summary-desc" class="preview-ticket__desc">
+                  Nuansa sogan, maroon, &amp; krem hangat bermotif filosofis klasik. Dilengkapi Tag QR Edukasi Budaya.
+                </p>
+
+                <div class="preview-ticket__note-box" id="preview-note-box" hidden>
+                  <strong>Catatanmu:</strong>
+                  <p id="preview-note-text"></p>
+                </div>
+
+                <div class="preview-ticket__price-row">
+                  <span>Estimasi Harga</span>
+                  <strong id="custom-price-estimate">Rp 18.000 – Rp 24.000</strong>
+                </div>
+
+                <div class="preview-ticket__actions">
+                  <a
+                    id="btn-order-wa"
+                    href="https://wa.me/6281234567890"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--primary btn--full btn--lg"
+                  >
+                    <i data-lucide="message-circle-heart"></i>
+                    <span>Pesan Custom via WhatsApp</span>
+                  </a>
+                  <button type="button" id="btn-copy-summary" class="btn btn--outline btn--full">
+                    <i data-lucide="copy"></i>
+                    <span id="copy-summary-label">Salin Ringkasan Pesanan</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: QR CODE CULTURAL EDUCATION HUB (#edukasi)
+    ========================================================== -->
+    <section id="edukasi" class="section section--edukasi" data-section="edukasi">
+      <div class="container">
+        <!-- Deep-Link Arrival Banner (Shown automatically when opened from QR scan) -->
+        <div id="edukasi-qr-banner" class="qr-arrival-banner" hidden>
+          <div class="qr-arrival-banner__badge">
+            <i data-lucide="sparkles"></i>
+            <span>PHYGITAL QR STORYTELLING EXPERIENCE</span>
+          </div>
+          <h3 id="qr-banner-heading">Selamat Datang, Sahabat Lokaku! Kamu Baru Saja Memindai Tag QR Kemasan.</h3>
+          <p id="qr-banner-subtext">
+            Terima kasih telah mengapresiasi karya tangan lokal. Mari menyelami asal-usul dan filosofi kain di balik
+            produk yang sedang kamu genggam!
+          </p>
+          <div class="qr-arrival-banner__actions">
+            <a href="#edu-tabs" class="btn btn--primary btn--sm">Mulai Membaca</a>
+            <a href="#katalog" class="btn btn--outline btn--sm">Lihat Koleksi Lainnya</a>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="eyebrow">ENSIKLOPEDIA WASTRA &amp; QR TAG HUB</span>
+          <h2 class="section-title">Cerita di Balik Kain Ini</h2>
+          <p class="section-subtitle">
+            Setiap produk Lokaku bukan sekadar pemanis penampilan, melainkan jembatan cerita warisan leluhur Nusantara
+            yang bisa kamu pindai kapan saja.
+          </p>
+        </div>
+
+        <!-- Cuppa Story Guide Bubble -->
+        <div class="cuppa-guide-card">
+          <div class="cuppa-guide-card__avatar">
+            <img src="assets/images/cuppa-edu.png" alt="Cuppa Membaca Buku Wastra" />
+          </div>
+          <div class="cuppa-guide-card__content">
+            <div class="cuppa-guide-card__top">
+              <span class="pill pill--plum">Pojok Cerita Cuppa</span>
+              <button type="button" id="btn-open-qr-sim" class="link-btn">
+                <i data-lucide="qr-code"></i>
+                <span>Coba Simulasi QR Kemasan</span>
+              </button>
+            </div>
+            <blockquote id="edu-cuppa-quote" class="cuppa-guide-card__quote">
+              “Tahukah kamu? Kata ‘Batik’ berakar dari kata Jawa ‘Amba’ (menulis/lebar) dan ‘Titik’! Saat memakai
+              Scrunchie atau Keychain Batik Lokaku, kamu sedang membawa karya seni titik penuh makna!”
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Batik vs Songket Switcher Tabs -->
+        <div id="edu-tabs" class="edu-tabs" role="tablist" aria-label="Pilih Ensiklopedia Kain">
+          <button
+            type="button"
+            class="edu-tab is-active"
+            data-edu-tab="batik"
+            role="tab"
+            aria-selected="true"
+          >
+            <span class="edu-tab__dot" style="background:#5E767E"></span>
+            <div>
+              <strong>Kain Batik Nusantara</strong>
+              <small>Warisan UNESCO • Filosofi Titik Malam</small>
+            </div>
+          </button>
+          <button
+            type="button"
+            class="edu-tab"
+            data-edu-tab="songket"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="edu-tab__dot" style="background:#947D4D"></span>
+            <div>
+              <strong>Kain Songket Nusantara</strong>
+              <small>Ratu Segala Kain • Tenun Benang Emas</small>
+            </div>
+          </button>
+        </div>
+
+        <!-- Active Fabric Overview Strip -->
+        <div id="edu-overview-header" class="edu-overview">
+          <div>
+            <span id="edu-unesco-badge" class="pill pill--slate">Warisan Budaya Takbenda UNESCO (2 Oktober 2009)</span>
+            <h3 id="edu-fabric-heading" class="edu-overview__title">Kain Batik Nusantara</h3>
+            <p id="edu-fabric-subtitle" class="edu-overview__desc">
+              Seni melukis titik dan garis malam (lilin) di atas helai kain yang merangkum doa, kesabaran, dan pandangan
+              hidup masyarakat Nusantara.
+            </p>
+          </div>
+          <div class="edu-overview__swatch-box">
+            <img
+              id="edu-fabric-swatch-img"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt="Tekstur Kain Nusantara"
+              class="edu-overview__swatch-img"
+            />
+          </div>
+        </div>
+
+        <!-- 4 Encyclopedia Story Cards -->
+        <div id="edu-story-cards" class="edu-cards-grid" aria-live="polite">
+          <!-- Populated cleanly by edukasi.js / fallback bootstrap -->
+        </div>
+
+        <!-- Two-Column Bottom: Interactive Motif Explorer + Care Guide Accordion -->
+        <div class="edu-deep-grid">
+          <!-- Interactive Motif Explorer -->
+          <div class="motif-box">
+            <div class="motif-box__header">
+              <span class="eyebrow">EKSPLORASI RAGAM HIAS</span>
+              <h3>Kenali Makna Motif Populer</h3>
+              <p>Klik nama motif di bawah untuk membaca doa dan filosofi yang terkandung di dalamnya:</p>
+            </div>
+
+            <div id="motif-chips" class="motif-chips" role="tablist" aria-label="Daftar Motif Nusantara">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div id="motif-detail-panel" class="motif-detail" aria-live="polite">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Care Guide Accordion -->
+          <div class="care-box">
+            <div class="care-box__header">
+              <span class="eyebrow">PANDUAN PERAWATAN PRODUK</span>
+              <h3>Agar Lokaku-mu Awet Bertahun-tahun</h3>
+              <p>Tips praktis merawat serat katun Batik, benang emas Songket, dan pengait logam:</p>
+            </div>
+
+            <div id="care-accordion" class="accordion">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: BRAND STORY & SDG IMPACT (#brand-story)
+    ========================================================== -->
+    <section id="brand-story" class="section section--story" data-section="brand-story">
+      <div class="container">
+        <div class="story-card">
+          <div class="story-card__copy">
+            <span class="eyebrow">CERITA DI BALIK “LOKAL MILIKKU”</span>
+            <h2 class="section-title">Dari Helai Kain Tradisi Menjadi Kebanggaan Harian Gen-Z</h2>
+            <p>
+              <strong>LOKAKU</strong> lahir dari kegelisahan sederhana: mengapa kain seindah Batik dan Songket sering
+              hanya tersimpan di lemari untuk acara resmi? Melalui semangat
+              <em>“Fear Of Missing One – Lokal Trendy”</em>, kami mengolah kain wastra dan potongan kriya berkualitas
+              menjadi <strong>Scrunchie</strong> serta <strong>Fabric Keychain</strong> yang dekat dengan keseharian
+              anak muda.
+            </p>
+            <p>
+              Bersama maskot <strong>Cuppa</strong> (<em>Culture &amp; Appreciation</em>), setiap kemasan Lokaku
+              menyertakan jembatan digital berupa <strong>Tag QR Edukasi</strong>—mengubah satu aksesoris kecil menjadi
+              percakapan bermakna tentang identitas budaya Indonesia.
+            </p>
+
+            <!-- SDG Impact Badges -->
+            <div class="sdg-grid" aria-label="Kontribusi Tujuan Pembangunan Berkelanjutan">
+              <div class="sdg-badge">
+                <span class="sdg-badge__code">SDG 4</span>
+                <strong>Literasi Budaya</strong>
+                <small>Edukasi wastra mudah diakses lewat QR Tag kemasan</small>
+              </div>
+              <div class="sdg-badge">
+                <span class="sdg-badge__code">SDG 8</span>
+                <strong>Ekonomi Kreatif Lokal</strong>
+                <small>Nilai tambah kriya tekstil &amp; pemberdayaan penjahit lokal</small>
+              </div>
+              <div class="sdg-badge">
+                <span class="sdg-badge__code">SDG 12</span>
+                <strong>Produksi Bijak</strong>
+                <small>Pemanfaatan potongan kain presisi &amp; paperbag Kraft ramah lingkungan</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-card__aside">
+            <div class="story-mascot-frame">
+              <img src="assets/images/logo.png" alt="Logo Lengkap Lokaku bersama Cuppa" class="story-logo-img"
+                onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
+              />
+              <div class="story-quote-pill">
+                <i data-lucide="sparkles"></i>
+                <span>Satu karya kecil, sejuta apresiasi untuk budaya sendiri.</span>
+              </div>
+              <button type="button" id="story-qr-btn" class="btn btn--outline btn--full">
+                <i data-lucide="printer"></i>
+                <span>Preview &amp; Cetak Tag QR Kemasan (Tim)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER & OFFICIAL CHANNELS (#kontak)
+  ========================================================== -->
+  <footer id="kontak" class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img
+            src="assets/images/logo.png"
+            alt="Lokaku - Lokal Milikku"
+            class="footer__logo"
+            onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
+          />
+          <p class="footer__desc">
+            <strong>LOKAKU (Lokal Milikku)</strong> — Brand aksesoris fesyen budaya Indonesia yang memadukan keanggunan
+            Batik &amp; Songket dengan pengalaman edukasi digital QR Code.
+          </p>
+          <span class="footer__tagline">“Fear Of Missing One – Lokal Trendy”</span>
+        </div>
+
+        <div class="footer__col">
+          <h4>Navigasi Cepat</h4>
+          <ul>
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#showcase-3d">3D Product Stage</a></li>
+            <li><a href="#katalog">Katalog &amp; Info Kemasan</a></li>
+            <li><a href="#custom-studio">Custom Studio (WA)</a></li>
+            <li><a href="#edukasi">Ensiklopedia Batik &amp; Songket</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Kanal Resmi Lokaku</h4>
+          <ul class="footer__socials">
+            <li>
+              <a href="https://shopee.co.id/lokaku.official" target="_blank" rel="noopener noreferrer" data-shopee-link>
+                <i data-lucide="shopping-bag"></i>
+                <span>Shopee Official Store</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/lokaku.id" target="_blank" rel="noopener noreferrer" data-ig-link>
+                <i data-lucide="instagram"></i>
+                <span>Instagram @lokaku.id</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@lokaku.id" target="_blank" rel="noopener noreferrer" data-tiktok-link>
+                <i data-lucide="music-2"></i>
+                <span>TikTok @lokaku.id</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" data-wa-link>
+                <i data-lucide="phone-call"></i>
+                <span>WhatsApp Admin Lokaku</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Demo &amp; Alat Tim PMW</h4>
+          <p class="footer__note">
+            Gunakan generator QR internal di bawah ini untuk memindai simulasi Tag QR Batik &amp; Songket langsung saat
+            presentasi atau pencetakan hangtag kemasan.
+          </p>
+          <button type="button" id="footer-qr-trigger" class="btn btn--primary btn--sm">
+            <i data-lucide="qr-code"></i>
+            <span>Simulasi / Cetak QR Kemasan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 <strong>LOKAKU — Lokal Milikku</strong>. Dibuat dengan cinta pada Wastra Nusantara.</p>
+        <p class="footer__bottom-links">
+          <a href="?kain=batik&amp;source=qr">Tes Link QR Batik</a>
+          <span>•</span>
+          <a href="?kain=songket&amp;source=qr">Tes Link QR Songket</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING CUPPA ASSISTANT WIDGET
+  ========================================================== -->
+  <div id="cuppa-widget" class="cuppa-widget" aria-live="polite">
+    <div id="cuppa-bubble" class="cuppa-widget__bubble" hidden>
+      <div class="cuppa-widget__bubble-head">
+        <span id="cuppa-tip-badge" class="pill pill--pink">Sapa Cuppa</span>
+        <button type="button" id="cuppa-bubble-close" class="cuppa-widget__close" aria-label="Tutup pesan Cuppa">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p id="cuppa-tip-text">
+        Halo! Aku Cuppa. Mau cari kado unik atau baca filosofi kain Songket &amp; Batik hari ini?
+      </p>
+      <div class="cuppa-widget__quick-links">
+        <a id="cuppa-primary-action" href="#custom-studio" class="cuppa-chip">Mau custom?</a>
+        <a href="#edukasi" class="cuppa-chip" data-cuppa-edu="songket">Cerita Songket</a>
+        <a href="https://shopee.co.id/lokaku.official" target="_blank" rel="noopener noreferrer" class="cuppa-chip" data-shopee-link>
+          Ke Shopee
+        </a>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="cuppa-toggle-btn"
+      class="cuppa-widget__trigger"
+      aria-expanded="false"
+      aria-controls="cuppa-bubble"
+      aria-label="Buka asisten budaya Cuppa"
+    >
+      <span class="cuppa-widget__pulse" aria-hidden="true"></span>
+      <img src="assets/images/cuppa-main.png" alt="Cuppa Assistant" class="cuppa-widget__img" />
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: PRODUCT DETAIL + INTERACTIVE FABRIC LOUPE
+  ========================================================== -->
+  <div
+    id="product-modal"
+    class="modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+  >
+    <div class="modal__backdrop" data-close-modal="product-modal"></div>
+    <div class="modal__dialog modal__dialog--product">
+      <button
+        type="button"
+        class="icon-btn modal__close"
+        data-close-modal="product-modal"
+        aria-label="Tutup detail produk"
+      >
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="product-modal__grid">
+        <!-- Left: Product Visual + 2.2x Fabric Loupe Lens -->
+        <div class="product-modal__media">
+          <div id="loupe-container" class="loupe-stage">
+            <img id="modal-product-img" src="assets/images/hero-mockup.jpg" alt="Detail Produk Lokaku" class="loupe-stage__img" />
+            <div id="fabric-loupe-lens" class="loupe-lens" aria-hidden="true">
+              <span class="loupe-lens__badge">2.2x Serat Kain</span>
+            </div>
+            <span class="loupe-stage__hint">
+              <i data-lucide="search"></i>
+              <span>Arahkan kursor / geser jari untuk melihat tenunan 2.2x</span>
+            </span>
+          </div>
+
+          <div class="loupe-toolbar">
+            <button type="button" id="btn-toggle-loupe" class="chip-toggle" aria-pressed="false">
+              <i data-lucide="zoom-in"></i>
+              <span>Mode Lensa Serat (Mobile/Desktop)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Product Info, Specs & Conversion CTAs -->
+        <div class="product-modal__info">
+          <div class="product-modal__badges">
+            <span id="modal-product-category" class="pill pill--gold">Scrunchie</span>
+            <span id="modal-product-fabric" class="pill pill--slate">Batik</span>
+            <span id="modal-product-style" class="pill pill--pink">Cute &amp; Playful</span>
+          </div>
+
+          <h3 id="modal-product-title" class="product-modal__title">Scrunchie Batik Sekar Kawung</h3>
+          <p id="modal-product-price" class="product-modal__price">Rp 18.000</p>
+          <p id="modal-product-desc" class="product-modal__desc">
+            Ikat rambut volume lembut berbahan Batik motif Sekar Kawung yang nyaman dipakai seharian.
+          </p>
+
+          <dl class="specs-list">
+            <div class="specs-list__row">
+              <dt>Material Kain</dt>
+              <dd id="modal-spec-material">-</dd>
+            </div>
+            <div class="specs-list__row">
+              <dt>Hardware / Inti</dt>
+              <dd id="modal-spec-hardware">-</dd>
+            </div>
+            <div class="specs-list__row">
+              <dt>Ukuran</dt>
+              <dd id="modal-spec-dimensions">-</dd>
+            </div>
+            <div class="specs-list__row">
+              <dt>Opsi Kemasan</dt>
+              <dd id="modal-spec-packaging">-</dd>
+            </div>
+          </dl>
+
+          <div class="product-modal__ctas">
+            <a
+              id="modal-btn-shopee"
+              href="https://shopee.co.id/lokaku.official"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              <i data-lucide="shopping-bag"></i>
+              <span>Beli di Shopee</span>
+            </a>
+            <a
+              id="modal-btn-wa"
+              href="https://wa.me/6281234567890"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+            >
+              <i data-lucide="message-circle"></i>
+              <span>Tanya via WhatsApp</span>
+            </a>
+          </div>
+
+          <button type="button" id="modal-btn-learn-fabric" class="learn-fabric-btn">
+            <i data-lucide="book-open-check"></i>
+            <span id="modal-learn-fabric-label">Pelajari Kain Produk Ini di Ensiklopedia Wastra</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: EDUCATION STORY DEEP-DIVE MODAL
+  ========================================================== -->
+  <div
+    id="edu-modal"
+    class="modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="edu-modal-title"
+  >
+    <div class="modal__backdrop" data-close-modal="edu-modal"></div>
+    <div class="modal__dialog modal__dialog--edu">
+      <button
+        type="button"
+        class="icon-btn modal__close"
+        data-close-modal="edu-modal"
+        aria-label="Tutup cerita budaya"
+      >
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="edu-modal__content">
+        <div class="edu-modal__header">
+          <img src="assets/images/cuppa-edu.png" alt="Cuppa Edukasi" class="edu-modal__cuppa" />
+          <div>
+            <span id="edu-modal-badge" class="pill pill--gold">Catatan Budaya Lokaku</span>
+            <h3 id="edu-modal-title">Filosofi Wastra Nusantara</h3>
+          </div>
+        </div>
+        <p id="edu-modal-summary" class="edu-modal__lead"></p>
+        <div id="edu-modal-body" class="edu-modal__body"></div>
+        <div class="edu-modal__footer">
+          <button type="button" class="btn btn--primary" data-close-modal="edu-modal">
+            Selesai Membaca
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: BUILT-IN QR TAG GENERATOR & TEAM PRINT PREVIEW
+  ========================================================== -->
+  <div
+    id="qr-modal"
+    class="modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+  >
+    <div class="modal__backdrop" data-close-modal="qr-modal"></div>
+    <div class="modal__dialog modal__dialog--qr">
+      <button
+        type="button"
+        class="icon-btn modal__close"
+        data-close-modal="qr-modal"
+        aria-label="Tutup generator QR"
+      >
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="qr-modal__header">
+        <span class="pill pill--pink">Simulasi Pitching PMW &amp; Cetak Hangtag Tim</span>
+        <h3 id="qr-modal-title">Tag QR Edukasi Kemasan Lokaku</h3>
+        <p>
+          Arahkan kamera ponsel ke kode QR di bawah ini untuk mencoba pengalaman pembeli saat memindai hangtag fisik
+          kemasan <strong>OPP Satuan</strong> maupun <strong>Kraft SOS Bag</strong>.
+        </p>
+      </div>
+
+      <div class="qr-cards-grid">
+        <!-- QR Tag Batik -->
+        <div class="qr-print-card">
+          <span class="pill pill--slate">Tag Produk Kain Batik</span>
+          <div id="qr-canvas-batik" class="qr-code-box" aria-label="QR Code Edukasi Batik"></div>
+          <h4>LOKAKU • Cerita Batik</h4>
+          <p>Scan untuk mengenal cerita kain Batik Nusantara di balik produk ini.</p>
+          <code id="qr-url-batik" class="qr-url-text">?kain=batik&amp;source=qr</code>
+          <a id="qr-test-batik" href="?kain=batik&amp;source=qr" class="btn btn--outline btn--sm btn--full">
+            Simulasikan Scan Batik Sekarang
+          </a>
+        </div>
+
+        <!-- QR Tag Songket -->
+        <div class="qr-print-card">
+          <span class="pill pill--gold">Tag Produk Kain Songket</span>
+          <div id="qr-canvas-songket" class="qr-code-box" aria-label="QR Code Edukasi Songket"></div>
+          <h4>LOKAKU • Cerita Songket</h4>
+          <p>Scan untuk mengenal kemuliaan tenun Songket di balik produk ini.</p>
+          <code id="qr-url-songket" class="qr-url-text">?kain=songket&amp;source=qr</code>
+          <a id="qr-test-songket" href="?kain=songket&amp;source=qr" class="btn btn--outline btn--sm btn--full">
+            Simulasikan Scan Songket Sekarang
+          </a>
+        </div>
+      </div>
+
+      <div class="qr-modal__footer">
+        <button type="button" id="btn-print-qr" class="btn btn--primary btn--sm">
+          <i data-lucide="printer"></i>
+          <span>Cetak Lembar Hangtag QR</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" data-close-modal="qr-modal">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULAR ES6 APPLICATION ENTRY
+  ========================================================== -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
