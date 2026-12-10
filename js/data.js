@@ -30,7 +30,7 @@ export const BRAND_INFO = {
 };
 
 export const BRAND_LINKS = {
-  shopee: 'https://shopee.co.id/lokaku.official',
+  shopee: 'https://id.shp.ee/TP7xAFLo',
   instagram: 'https://www.instagram.com/lokaku.id',
   instagramHandle: '@lokaku.id',
   tiktok: 'https://www.tiktok.com/@lokaku.id',
@@ -497,7 +497,7 @@ export const PRODUCTS = [
       ukuran: 'Diameter ±11–12 cm (estimasi)',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'batik',
     motifKey: 'kawung',
     model3dId: 'scrunchie-batik'
@@ -538,7 +538,7 @@ export const PRODUCTS = [
       ukuran: 'Diameter ±11–12 cm (estimasi)',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'batik',
     motifKey: 'mega-mendung',
     model3dId: 'scrunchie-batik'
@@ -579,7 +579,7 @@ export const PRODUCTS = [
       ukuran: 'Diameter ±11–12 cm (estimasi)',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'batik',
     motifKey: 'sogan',
     model3dId: 'scrunchie-batik'
@@ -619,7 +619,7 @@ export const PRODUCTS = [
       ukuran: 'Diameter ±12 cm, volume medium-full (estimasi)',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'songket',
     motifKey: 'songket-gold-maroon',
     model3dId: 'scrunchie-songket'
@@ -659,7 +659,7 @@ export const PRODUCTS = [
       ukuran: 'Diameter ±12 cm, volume medium-full (estimasi)',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'songket',
     motifKey: 'songket-royal',
     model3dId: 'scrunchie-songket'
@@ -700,7 +700,7 @@ export const PRODUCTS = [
       ukuran: 'Diameter ±12 cm, volume medium-full (estimasi)',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'songket',
     motifKey: 'songket-emerald',
     model3dId: 'scrunchie-songket'
@@ -740,7 +740,7 @@ export const PRODUCTS = [
       ukuran: 'Diameter bunga ±6–7 cm, panjang total ±11 cm (estimasi)',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'batik',
     motifKey: 'sekar-jagad',
     model3dId: 'keychain-bunga'
@@ -780,7 +780,7 @@ export const PRODUCTS = [
       ukuran: 'Panjang total ±10–12 cm (estimasi)',
       kemasan: 'Backing card estetik Lokaku + Tag QR cerita kain Nusantara (kemasan spesial bila beli min. 2 aksesori)'
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'batik',
     motifKey: 'sekar-jagad',
     model3dId: 'keychain-bunga'
@@ -820,7 +820,7 @@ export const PRODUCTS = [
       ukuran: 'Estimasi ±8 × 11 cm',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'songket',
     motifKey: 'songket-gold-maroon',
     model3dId: 'keychain-multifungsi'
@@ -860,7 +860,7 @@ export const PRODUCTS = [
       ukuran: 'Estimasi ±3 × 12 cm',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'songket',
     motifKey: 'songket-gold-maroon',
     model3dId: 'keychain-multifungsi'
@@ -901,7 +901,7 @@ export const PRODUCTS = [
       ukuran: 'Estimasi ±3 × 12 cm',
       kemasan: PACKAGING_SATUAN
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'songket',
     motifKey: 'songket-emerald',
     model3dId: 'keychain-multifungsi'
@@ -941,7 +941,7 @@ export const PRODUCTS = [
       ukuran: 'Kemasan SOS Bag Kraft ±15 × 9 × 21 cm (estimasi)',
       kemasan: PACKAGING_BUNDLE
     },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    shopeeUrl: 'https://id.shp.ee/TP7xAFLo',
     eduId: 'songket',
     motifKey: 'songket-gold-maroon',
     model3dId: 'sosbag'
