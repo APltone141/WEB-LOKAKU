@@ -302,6 +302,13 @@ export function initCustomizer(helpers = {}) {
     }
   });
 
+  // Pre-select fabric if navigated from edukasi.html (?customFabric=...)
+  const queryFabric = new URLSearchParams(window.location.search).get('customFabric');
+  if (queryFabric && fabricMap.has(queryFabric)) {
+    const targetRadio = form.querySelector(`input[name="fabricType"][value="${queryFabric}"]`);
+    if (targetRadio) targetRadio.checked = true;
+  }
+
   // Initial Studio Render
   updateLivePreview(false);
   refreshIcons(document.getElementById('custom-studio'));

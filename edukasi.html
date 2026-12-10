@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    name="description"
+    content="Portal Ensiklopedia Wastra & Anatomi Produk LOKAKU (Lokal Milikku) — Jelajahi 12 variasi Batik dan Songket daerah Nusantara, filosofi pola khas, konstruksi kriya Scrunchie & Keychain, serta panduan perawatan."
+  />
+  <meta name="theme-color" content="#EBD8C2" />
+  <title>Edukasi Wastra &amp; Anatomi Produk — LOKAKU (Lokal Milikku)</title>
+
+  <link rel="icon" type="image/png" href="assets/images/cuppa-edu.png" />
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Shared Brand Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- CDN Libraries: GSAP 3 + ScrollTrigger, Lenis Smooth Scroll, Lucide Icons, QRCode.js -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body data-page="edukasi">
+  <!-- =========================================================
+       QR DEEP-LINK TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="qr-toast" class="qr-toast" hidden role="region" aria-label="Sambutan Tag QR Lokaku">
+    <div class="qr-toast__inner container">
+      <img src="assets/images/cuppa-edu.png" alt="Cuppa Membaca Buku" class="qr-toast__mascot" />
+      <div class="qr-toast__text">
+        <span class="pill pill--pink">Tag QR Kemasan Aktif</span>
+        <strong id="qr-toast-title">Kamu Baru Saja Memindai Tag QR Lokaku!</strong>
+        <p id="qr-toast-desc">Yuk selami asal-usul daerah, makna pola khas, dan anatomi produkmu di halaman ini.</p>
+      </div>
+      <div class="qr-toast__actions">
+        <a href="#atlas-daerah" class="btn btn--primary btn--sm">Jelajahi Pola</a>
+        <button type="button" id="qr-toast-close" class="icon-btn" aria-label="Tutup notifikasi QR">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY GLASSMORPHISM NAVBAR (DEDICATED EDUKASI PORTAL)
+  ========================================================== -->
+  <header id="navbar" class="navbar">
+    <div class="navbar__container container">
+      <a href="index.html" class="navbar__brand" aria-label="Kembali ke Beranda Lokaku">
+        <img
+          src="assets/images/logo.png"
+          alt="Lokaku Logo"
+          class="navbar__logo"
+          onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
+        />
+      </a>
+
+      <nav class="navbar__nav" aria-label="Navigasi Portal Edukasi">
+        <a href="index.html" class="navbar__link">← Beranda</a>
+        <a href="#atlas-daerah" class="navbar__link is-active">Atlas 12 Daerah</a>
+        <a href="#anatomi-produk" class="navbar__link">Anatomi Produk</a>
+        <a href="#perbandingan-wastra" class="navbar__link">Batik vs Songket</a>
+        <a href="#perawatan-qr" class="navbar__link">Perawatan &amp; QR</a>
+        <a href="index.html#katalog" class="navbar__link">Katalog</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn navbar__theme-btn"
+          aria-label="Ubah mode tampilan Terang atau Gelap"
+          title="Mode Terang / Gelap"
+        >
+          <i data-lucide="moon" class="theme-icon theme-icon--dark"></i>
+          <i data-lucide="sun" class="theme-icon theme-icon--light"></i>
+        </button>
+
+        <a
+          href="https://shopee.co.id/lokaku.official"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary navbar__cta"
+          data-shopee-link
+        >
+          <i data-lucide="shopping-bag"></i>
+          <span>Belanja di Shopee</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="icon-btn navbar__burger"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <i data-lucide="menu" class="burger-icon--open"></i>
+          <i data-lucide="x" class="burger-icon--close"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav container" aria-label="Navigasi Mobile Edukasi">
+        <a href="index.html" class="mobile-drawer__link">
+          <span>← Kembali ke Halaman Utama</span>
+          <i data-lucide="home"></i>
+        </a>
+        <a href="#atlas-daerah" class="mobile-drawer__link">
+          <span>Atlas 12 Pola Batik &amp; Songket</span>
+          <i data-lucide="map"></i>
+        </a>
+        <a href="#anatomi-produk" class="mobile-drawer__link">
+          <span>Anatomi &amp; Detail Produk Lokaku</span>
+          <i data-lucide="layers"></i>
+        </a>
+        <a href="#perbandingan-wastra" class="mobile-drawer__link">
+          <span>Perbandingan Batik vs Songket</span>
+          <i data-lucide="scale"></i>
+        </a>
+        <a href="#perawatan-qr" class="mobile-drawer__link">
+          <span>Panduan Perawatan &amp; Simulasi QR</span>
+          <i data-lucide="qr-code"></i>
+        </a>
+        <a href="index.html#custom-studio" class="mobile-drawer__link">
+          <span>Racik Custom Order (WA)</span>
+          <i data-lucide="sliders-horizontal"></i>
+        </a>
+        <a
+          href="https://shopee.co.id/lokaku.official"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--full"
+          data-shopee-link
+        >
+          <i data-lucide="shopping-bag"></i>
+          <span>Belanja Resmi di Shopee</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="edukasi-main">
+    <!-- =========================================================
+         HERO PORTAL EDUKASI WASTRA & QR ARRIVAL EXPERIENCE
+    ========================================================== -->
+    <section id="hero-edukasi" class="edu-portal-hero">
+      <div class="container">
+        <nav class="edu-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda LOKAKU</a>
+          <span>/</span>
+          <span aria-current="page">Portal Edukasi Wastra &amp; Informasi Produk</span>
+        </nav>
+
+        <!-- Dynamic QR / Product Deep-Link Arrival Card -->
+        <div id="edukasi-qr-banner" class="qr-arrival-banner" hidden>
+          <div class="qr-arrival-banner__badge">
+            <i data-lucide="sparkles"></i>
+            <span id="qr-banner-eyebrow">PHYGITAL QR STORYTELLING EXPERIENCE</span>
+          </div>
+          <h2 id="qr-banner-heading">Selamat Datang! Kamu Baru Saja Memindai Tag QR Kemasan Lokaku.</h2>
+          <p id="qr-banner-subtext">
+            Terima kasih telah mengapresiasi kriya lokal. Kami telah menyesuaikan tampilan ensiklopedia di bawah agar
+            kamu langsung mengenal cerita kain di balik produkmu!
+          </p>
+          <div id="qr-linked-product-strip" class="qr-linked-product" hidden></div>
+          <div class="qr-arrival-banner__actions">
+            <a href="#atlas-daerah" class="btn btn--primary btn--sm">Jelajahi Pola Daerah</a>
+            <a href="#anatomi-produk" class="btn btn--outline btn--sm">Cek Anatomi Produk</a>
+            <a href="index.html#katalog" class="btn btn--ghost btn--sm">Lihat Katalog Utama</a>
+          </div>
+        </div>
+
+        <div class="edu-portal-hero__grid">
+          <div class="edu-portal-hero__copy">
+            <div class="hero__eyebrow-row">
+              <span class="pill pill--gold">
+                <i data-lucide="book-open-check"></i>
+                PUSAT LITERASI WASTRA LOKAKU
+              </span>
+              <span class="pill pill--pink">UNESCO &amp; Warisan Nusantara</span>
+            </div>
+
+            <h1 class="edu-portal-hero__title">
+              Mengenal <span class="text-accent-italic">Asal Daerah, Pola Khas,</span> &amp; Kriya di Balik Produkmu.
+            </h1>
+
+            <p class="edu-portal-hero__desc">
+              Setiap <strong>Scrunchie</strong> dan <strong>Fabric Keychain</strong> LOKAKU membawa jejak sejarah
+              panjang dari berbagai penjuru Indonesia—mulai dari keteduhan <em>Batik Keraton Jawa</em>, keceriaan
+              <em>Batik Pesisir</em>, hingga kemilau benang emas <em>Songket Sumatera, Bali, Lombok, &amp; Kalimantan</em>.
+            </p>
+
+            <div class="hero__cta-group">
+              <a href="#atlas-daerah" class="btn btn--primary btn--lg">
+                <i data-lucide="compass"></i>
+                <span>Jelajahi 12 Pola Daerah</span>
+              </a>
+              <a href="#anatomi-produk" class="btn btn--outline btn--lg">
+                <i data-lucide="layers"></i>
+                <span>Anatomi Produk Lokaku</span>
+              </a>
+            </div>
+
+            <div class="edu-stat-pills">
+              <div class="edu-stat-card">
+                <strong>12 Variasi</strong>
+                <span>6 Batik + 6 Songket Daerah</span>
+              </div>
+              <div class="edu-stat-card">
+                <strong>2.2x Loupe</strong>
+                <span>Inspeksi Detail Pola Visual</span>
+              </div>
+              <div class="edu-stat-card">
+                <strong>Zero-Waste</strong>
+                <span>Kurasi Potongan Kriya Presisi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Mascot & Dual Heritage Showcase Card -->
+          <div class="edu-portal-hero__visual">
+            <div class="edu-mascot-stage">
+              <div class="edu-mascot-stage__swatches" id="hero-dual-swatches">
+                <!-- Populated with crisp Batik & Songket SVG artwork -->
+              </div>
+
+              <div class="edu-mascot-stage__cuppa-row">
+                <img
+                  src="assets/images/cuppa-edu.png"
+                  alt="Maskot Cuppa Membaca Buku Ensiklopedia Wastra"
+                  class="edu-mascot-stage__img"
+                />
+                <div class="edu-mascot-stage__bubble">
+                  <span class="pill pill--plum">Pemandu Budaya Cuppa</span>
+                  <p id="edu-hero-cuppa-fact">
+                    “Klik kartu pola daerah mana pun di bawah untuk memperbesar detail tenun/batiknya 2.2x dan melihat
+                    produk Lokaku yang menggunakan karakter motif tersebut!”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: INTERACTIVE ATLAS OF 12 REGIONAL BATIK & SONGKET VARIETIES
+    ========================================================== -->
+    <section id="atlas-daerah" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">ATLAS RAGAM HIAS NUSANTARA</span>
+          <h2 class="section-title">12 Variasi Batik &amp; Songket Berdasarkan Asal Daerah</h2>
+          <p class="section-subtitle">
+            Saring berdasarkan jenis kain, wilayah kepulauan, atau kata kunci untuk menemukan keunikan pola visual,
+            filosofi leluhur, dan penerapannya pada lini aksesoris LOKAKU.
+          </p>
+        </div>
+
+        <!-- Multi-Dimensional Atlas Controls -->
+        <div class="atlas-toolbar" role="region" aria-label="Filter Atlas Wastra Daerah">
+          <div class="atlas-toolbar__top">
+            <!-- Type Filter: All / Batik / Songket -->
+            <div id="atlas-type-tabs" class="atlas-type-pills" role="tablist" aria-label="Filter Jenis Kain">
+              <button type="button" class="filter-pill is-active" data-wastra-type="all">
+                Semua Wastra (12)
+              </button>
+              <button type="button" class="filter-pill" data-wastra-type="batik">
+                <span class="dot dot--batik"></span>Kain Batik (6 Daerah)
+              </button>
+              <button type="button" class="filter-pill" data-wastra-type="songket">
+                <span class="dot dot--songket"></span>Kain Songket (6 Daerah)
+              </button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="atlas-search">
+              <i data-lucide="search"></i>
+              <input
+                type="search"
+                id="atlas-search-input"
+                placeholder="Cari daerah atau pola (mis. Palembang, Kawung, Lombok)..."
+                aria-label="Cari daerah atau nama pola wastra"
+              />
+            </div>
+          </div>
+
+          <!-- Region Cluster Chips -->
+          <div id="atlas-region-chips" class="atlas-region-row" aria-label="Filter Wilayah Nusantara">
+            <!-- Populated from WASTRA_REGION_FILTERS -->
+          </div>
+        </div>
+
+        <!-- Active Filter Counter -->
+        <div class="atlas-status-bar">
+          <p id="atlas-result-count">Menampilkan <strong>12 variasi pola khas daerah</strong> di seluruh Nusantara</p>
+          <button type="button" id="atlas-reset-btn" class="link-btn" hidden>
+            <i data-lucide="rotate-ccw"></i>
+            <span>Reset Filter</span>
+          </button>
+        </div>
+
+        <!-- 12 Regional Pattern Cards Grid -->
+        <div id="regional-atlas-grid" class="regional-grid" aria-live="polite">
+          <!-- Populated dynamically by edukasi.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: CORE ENCYCLOPEDIA & INTERACTIVE MOTIF EXPLORER
+    ========================================================== -->
+    <section id="ensiklopedia-inti" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">SEJARAH, TEKNIK &amp; PENGAKUAN DUNIA</span>
+          <h2 class="section-title"> Mengenal Dua Pilar Utama Kain LOKAKU</h2>
+          <p class="section-subtitle">
+            Pilih tab di bawah untuk menelusuri tonggak sejarah UNESCO, tahapan pengerjaan tangan, serta filosofi motif
+            klasik dari masing-masing wastra.
+          </p>
+        </div>
+
+        <!-- Batik vs Songket Switcher Tabs -->
+        <div id="edu-tabs" class="edu-tabs" role="tablist" aria-label="Pilih Ensiklopedia Kain">
+          <button type="button" class="edu-tab is-active" data-edu-tab="batik" role="tab" aria-selected="true">
+            <span class="edu-tab__dot" style="background:#5E767E"></span>
+            <div>
+              <strong>Kain Batik Nusantara</strong>
+              <small>Warisan UNESCO (2009) • Seni Rintang Malam</small>
+            </div>
+          </button>
+          <button type="button" class="edu-tab" data-edu-tab="songket" role="tab" aria-selected="false">
+            <span class="edu-tab__dot" style="background:#947D4D"></span>
+            <div>
+              <strong>Kain Songket Nusantara</strong>
+              <small>Ratu Segala Kain • Tenun Sungkit Benang Emas</small>
+            </div>
+          </button>
+        </div>
+
+        <!-- Active Fabric Overview Strip -->
+        <div id="edu-overview-header" class="edu-overview">
+          <div>
+            <span id="edu-unesco-badge" class="pill pill--slate">Warisan Budaya Takbenda UNESCO (2 Oktober 2009)</span>
+            <h3 id="edu-fabric-heading" class="edu-overview__title">Kain Batik Nusantara</h3>
+            <p id="edu-fabric-subtitle" class="edu-overview__desc">
+              Seni melukis titik dan garis malam (lilin) di atas helai kain yang merangkum doa, kesabaran, dan pandangan
+              hidup masyarakat Nusantara.
+            </p>
+          </div>
+          <div class="edu-overview__swatch-box">
+            <img
+              id="edu-fabric-swatch-img"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt="Tekstur Kain Nusantara"
+              class="edu-overview__swatch-img"
+            />
+          </div>
+        </div>
+
+        <!-- Cuppa Quote Strip -->
+        <div class="cuppa-guide-card">
+          <div class="cuppa-guide-card__avatar">
+            <img src="assets/images/cuppa-edu.png" alt="Cuppa Membaca Buku Wastra" />
+          </div>
+          <div class="cuppa-guide-card__content">
+            <div class="cuppa-guide-card__top">
+              <span class="pill pill--plum">Catatan Riset Budaya Cuppa</span>
+              <a href="#simulasi-qr" class="link-btn">
+                <i data-lucide="qr-code"></i>
+                <span>Lihat Tag QR Kemasan</span>
+              </a>
+            </div>
+            <blockquote id="edu-cuppa-quote" class="cuppa-guide-card__quote">
+              “Tahukah kamu? Kata ‘Batik’ berakar dari kata Jawa ‘Amba’ dan ‘Titik’!”
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- 4 Story Cards -->
+        <div id="edu-story-cards" class="edu-cards-grid" aria-live="polite"></div>
+
+        <!-- Interactive Motif Philosophy Chips -->
+        <div class="motif-box motif-box--wide">
+          <div class="motif-box__header">
+            <span class="eyebrow">KAMUS CEPAT FILOSOFI MOTIF</span>
+            <h3>Klik Nama Motif untuk Membaca Doa di Baliknya</h3>
+          </div>
+          <div id="motif-chips" class="motif-chips" role="tablist" aria-label="Daftar Motif Nusantara"></div>
+          <div id="motif-detail-panel" class="motif-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: PRODUCT ANATOMY & MATERIAL ENGINEERING (#anatomi-produk)
+    ========================================================== -->
+    <section id="anatomi-produk" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">INFORMASI DETAIL &amp; KONSTRUKSI PRODUK</span>
+          <h2 class="section-title">Bagaimana LOKAKU Mengolah Kain Tradisi Menjadi Produk Harian?</h2>
+          <p class="section-subtitle">
+            Kain Batik dan Songket memiliki karakter serat yang berbeda dari kain biasa. Berikut standar pengerjaan
+            kriya LOKAKU agar setiap produk nyaman dipakai, kokoh, dan tetap ramah di kantong mahasiswa.
+          </p>
+        </div>
+
+        <!-- 4 Detailed Product Anatomy Cards -->
+        <div id="anatomy-grid" class="anatomy-grid">
+          <!-- Populated from PRODUCT_CRAFT_ANATOMY -->
+        </div>
+
+        <!-- Product Lineup Quick Showcase Connected to Fabrics -->
+        <div class="edu-product-showcase">
+          <div class="edu-product-showcase__head">
+            <div>
+              <span class="pill pill--pink">Katalog Terhubung</span>
+              <h3>Lini Produk LOKAKU yang Menggunakan Kain Ini</h3>
+            </div>
+            <div class="edu-product-showcase__links">
+              <a href="index.html#custom-studio" class="btn btn--outline btn--sm">
+                <i data-lucide="wand-2"></i>
+                <span>Buka Custom Studio</span>
+              </a>
+              <a href="index.html#katalog" class="btn btn--primary btn--sm">
+                <i data-lucide="shopping-bag"></i>
+                <span>Semua Katalog</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="edu-linked-products-grid" class="edu-mini-products">
+            <!-- Populated from PRODUCTS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: TECHNICAL COMPARISON (BATIK VS SONGKET)
+    ========================================================== -->
+    <section id="perbandingan-wastra" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">PANDUAN MEMILIH KARAKTER KAIN</span>
+          <h2 class="section-title">Perbandingan Karakter Batik vs Songket di Produk LOKAKU</h2>
+          <p class="section-subtitle">
+            Bingung memilih varian Batik atau Songket untuk koleksi pribadi maupun kado sahabat? Tabel ringkas ini
+            membantu kamu menentukan pilihan yang paling pas.
+          </p>
+        </div>
+
+        <div class="comparison-card">
+          <div class="comparison-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Aspek Penilaian</th>
+                  <th>
+                    <span class="dot dot--batik"></span>
+                    Kain Batik (Scrunchie &amp; Keychain)
+                  </th>
+                  <th>
+                    <span class="dot dot--songket"></span>
+                    Kain Songket (Scrunchie &amp; Keychain)
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody">
+                <!-- Populated from WASTRA_COMPARISON_ROWS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: CARE GUIDE & LIVE QR PACKAGING STUDIO (#perawatan-qr)
+    ========================================================== -->
+    <section id="perawatan-qr" class="section section--alt">
+      <div class="container">
+        <div class="edu-deep-grid">
+          <!-- Care Guide Box with Fabric Switcher -->
+          <div class="care-box">
+            <div class="care-box__header">
+              <span class="eyebrow">PANDUAN PERAWATAN RESMI</span>
+              <h3>Cara Merawat Scrunchie &amp; Keychain Wastra</h3>
+              <p>Pilih jenis kain produkmu untuk melihat langkah perawatan yang tepat:</p>
+              <div class="care-switch-pills">
+                <button type="button" class="chip-toggle is-active" data-care-tab="batik">
+                  Perawatan Kain Batik
+                </button>
+                <button type="button" class="chip-toggle" data-care-tab="songket">
+                  Perawatan Kain Songket
+                </button>
+              </div>
+            </div>
+
+            <div id="care-accordion" class="accordion">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Embedded Live QR Simulator & Print Trigger -->
+          <div id="simulasi-qr" class="qr-studio-box">
+            <span class="eyebrow">PHYGITAL PACKAGING DEMO</span>
+            <h3>Tag QR Edukasi Kemasan LOKAKU</h3>
+            <p>
+              Setiap pembelian satuan (OPP + Backing Card) maupun paket hadiah (Kraft SOS Bag 4–5 pcs) menyertakan kode
+              QR di bawah ini. Pindai langsung dari layar menggunakan kamera ponselmu!
+            </p>
+
+            <div class="qr-inline-grid">
+              <div class="qr-inline-card">
+                <span class="pill pill--slate">QR Produk Batik</span>
+                <div id="inline-qr-batik" class="qr-code-box"></div>
+                <a href="?kain=batik&amp;source=qr" class="btn btn--outline btn--sm btn--full" data-sim-qr="batik">
+                  Simulasikan Scan Batik
+                </a>
+              </div>
+
+              <div class="qr-inline-card">
+                <span class="pill pill--gold">QR Produk Songket</span>
+                <div id="inline-qr-songket" class="qr-code-box"></div>
+                <a href="?kain=songket&amp;source=qr" class="btn btn--outline btn--sm btn--full" data-sim-qr="songket">
+                  Simulasikan Scan Songket
+                </a>
+              </div>
+            </div>
+
+            <button type="button" id="btn-open-qr-sim" class="btn btn--primary btn--full">
+              <i data-lucide="printer"></i>
+              <span>Buka Mode Cetak Lembar Hangtag QR (Tim LOKAKU)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img
+            src="assets/images/logo.png"
+            alt="Lokaku - Lokal Milikku"
+            class="footer__logo"
+            onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
+          />
+          <p class="footer__desc">
+            Portal Edukasi Wastra resmi <strong>LOKAKU (Lokal Milikku)</strong> — menghubungkan produk fesyen harian
+            generasi muda dengan kekayaan literasi Batik &amp; Songket Indonesia.
+          </p>
+          <span class="footer__tagline">“Fear Of Missing One – Lokal Trendy”</span>
+        </div>
+
+        <div class="footer__col">
+          <h4>Eksplorasi Halaman</h4>
+          <ul>
+            <li><a href="index.html">← Beranda Utama</a></li>
+            <li><a href="#atlas-daerah">Atlas 12 Pola Daerah</a></li>
+            <li><a href="#anatomi-produk">Anatomi Produk Lokaku</a></li>
+            <li><a href="#perbandingan-wastra">Tabel Batik vs Songket</a></li>
+            <li><a href="index.html#custom-studio">Custom Studio (WA)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Kanal Resmi Lokaku</h4>
+          <ul class="footer__socials">
+            <li>
+              <a href="https://shopee.co.id/lokaku.official" target="_blank" rel="noopener noreferrer" data-shopee-link>
+                <i data-lucide="shopping-bag"></i>
+                <span>Shopee Official Store</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/lokaku.id" target="_blank" rel="noopener noreferrer" data-ig-link>
+                <i data-lucide="instagram"></i>
+                <span>Instagram @lokaku.id</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@lokaku.id" target="_blank" rel="noopener noreferrer" data-tiktok-link>
+                <i data-lucide="music-2"></i>
+                <span>TikTok @lokaku.id</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" data-wa-link>
+                <i data-lucide="phone-call"></i>
+                <span>WhatsApp Admin Lokaku</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Siap Memilih Karya Lokalmu?</h4>
+          <p class="footer__note">
+            Temukan Scrunchie, Keychain Bunga, Everyday Tag, maupun Paket Hadiah SOS Bag favoritmu di katalog utama.
+          </p>
+          <a href="index.html#katalog" class="btn btn--primary btn--sm">
+            <i data-lucide="compass"></i>
+            <span>Ke Katalog Produk</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 <strong>LOKAKU — Lokal Milikku</strong>. Portal Literasi Budaya &amp; Kriya Nusantara.</p>
+        <p class="footer__bottom-links">
+          <a href="?kain=batik&amp;source=qr" data-sim-qr="batik">Simulasi QR Batik</a>
+          <span>•</span>
+          <a href="?kain=songket&amp;source=qr" data-sim-qr="songket">Simulasi QR Songket</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING CUPPA EDU ASSISTANT
+  ========================================================== -->
+  <div id="cuppa-widget" class="cuppa-widget" aria-live="polite">
+    <div id="cuppa-bubble" class="cuppa-widget__bubble" hidden>
+      <div class="cuppa-widget__bubble-head">
+        <span class="pill pill--pink">Cuppa Edu Guide</span>
+        <button type="button" id="cuppa-bubble-close" class="cuppa-widget__close" aria-label="Tutup pesan Cuppa">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p id="cuppa-tip-text">
+        Sudah ketemu pola daerah favoritmu? Kamu bisa langsung meracik kain pilihanmu di Custom Studio atau lihat produk
+        jadinya di Katalog!
+      </p>
+      <div class="cuppa-widget__quick-links">
+        <a href="index.html#katalog" class="cuppa-chip">Lihat Katalog</a>
+        <a href="index.html#custom-studio" class="cuppa-chip">Custom WA</a>
+        <a href="https://shopee.co.id/lokaku.official" target="_blank" rel="noopener noreferrer" class="cuppa-chip" data-shopee-link>
+          Shopee
+        </a>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="cuppa-toggle-btn"
+      class="cuppa-widget__trigger"
+      aria-expanded="false"
+      aria-controls="cuppa-bubble"
+      aria-label="Buka asisten edukasi Cuppa"
+    >
+      <span class="cuppa-widget__pulse" aria-hidden="true"></span>
+      <img src="assets/images/cuppa-edu.png" alt="Cuppa Edu Assistant" class="cuppa-widget__img" />
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL A: REGIONAL PATTERN DEEP-DIVE + 2.2x PATTERN LOUPE + PAIRED PRODUCTS
+  ========================================================== -->
+  <div
+    id="regional-modal"
+    class="modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reg-modal-title"
+  >
+    <div class="modal__backdrop" data-close-modal="regional-modal"></div>
+    <div class="modal__dialog modal__dialog--product">
+      <button
+        type="button"
+        class="icon-btn modal__close"
+        data-close-modal="regional-modal"
+        aria-label="Tutup detail pola daerah"
+      >
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="product-modal__grid">
+        <!-- Left: High-Res Pattern Swatch + 2.2x Magnifier Lens -->
+        <div class="product-modal__media">
+          <div id="reg-loupe-stage" class="loupe-stage">
+            <img id="reg-modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pola Wastra Daerah" class="loupe-stage__img" />
+            <div id="reg-loupe-lens" class="loupe-lens" aria-hidden="true">
+              <span class="loupe-lens__badge">2.2x Detail Pola</span>
+            </div>
+            <span class="loupe-stage__hint">
+              <i data-lucide="zoom-in"></i>
+              <span>Arahkan kursor / geser jari untuk inspeksi detail 2.2x</span>
+            </span>
+          </div>
+
+          <div class="loupe-toolbar">
+            <button type="button" id="btn-reg-loupe-toggle" class="chip-toggle" aria-pressed="false">
+              <i data-lucide="search"></i>
+              <span>Aktifkan Lensa Geser (Mobile/Desktop)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Regional Origin, Philosophy & Lokaku Product Pairing -->
+        <div class="product-modal__info">
+          <div class="product-modal__badges">
+            <span id="reg-modal-type" class="pill pill--slate">Kain Batik</span>
+            <span id="reg-modal-region" class="pill pill--gold">Yogyakarta</span>
+            <span id="reg-modal-badge" class="pill pill--pink">Klasik Filosofis</span>
+          </div>
+
+          <h3 id="reg-modal-title" class="product-modal__title">Batik Kawung &amp; Ceplok Kraton</h3>
+
+          <dl class="specs-list">
+            <div class="specs-list__row">
+              <dt>Asal Daerah</dt>
+              <dd id="reg-modal-origin">-</dd>
+            </div>
+            <div class="specs-list__row">
+              <dt>Ciri Pola Khas</dt>
+              <dd id="reg-modal-visual">-</dd>
+            </div>
+            <div class="specs-list__row">
+              <dt>Filosofi Luhur</dt>
+              <dd id="reg-modal-philosophy">-</dd>
+            </div>
+            <div class="specs-list__row">
+              <dt>Teknik Kriya</dt>
+              <dd id="reg-modal-craft">-</dd>
+            </div>
+            <div class="specs-list__row">
+              <dt>Di Produk Lokaku</dt>
+              <dd id="reg-modal-app">-</dd>
+            </div>
+          </dl>
+
+          <div class="reg-paired-box">
+            <span class="reg-paired-box__label">Produk LOKAKU dengan Karakter Kain Ini:</span>
+            <div id="reg-modal-paired-products" class="reg-paired-chips"></div>
+          </div>
+
+          <div class="product-modal__ctas">
+            <a id="reg-modal-custom-btn" href="index.html#custom-studio" class="btn btn--primary">
+              <i data-lucide="wand-2"></i>
+              <span>Custom Kain Ini</span>
+            </a>
+            <a id="reg-modal-catalog-btn" href="index.html#katalog" class="btn btn--outline">
+              <i data-lucide="shopping-bag"></i>
+              <span>Lihat di Katalog</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL B: STORY CARD DEEP-DIVE MODAL
+  ========================================================== -->
+  <div id="edu-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edu-modal-title">
+    <div class="modal__backdrop" data-close-modal="edu-modal"></div>
+    <div class="modal__dialog modal__dialog--edu">
+      <button type="button" class="icon-btn modal__close" data-close-modal="edu-modal" aria-label="Tutup cerita budaya">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="edu-modal__content">
+        <div class="edu-modal__header">
+          <img src="assets/images/cuppa-edu.png" alt="Cuppa Edukasi" class="edu-modal__cuppa" />
+          <div>
+            <span id="edu-modal-badge" class="pill pill--gold">Catatan Budaya Lokaku</span>
+            <h3 id="edu-modal-title">Filosofi Wastra Nusantara</h3>
+          </div>
+        </div>
+        <p id="edu-modal-summary" class="edu-modal__lead"></p>
+        <div id="edu-modal-body" class="edu-modal__body"></div>
+        <div class="edu-modal__footer">
+          <button type="button" class="btn btn--primary" data-close-modal="edu-modal">Selesai Membaca</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL C: PRINTABLE QR HANGTAG SHEET MODAL
+  ========================================================== -->
+  <div id="qr-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal__backdrop" data-close-modal="qr-modal"></div>
+    <div class="modal__dialog modal__dialog--qr">
+      <button type="button" class="icon-btn modal__close" data-close-modal="qr-modal" aria-label="Tutup generator QR">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="qr-modal__header">
+        <span class="pill pill--pink">Lembar Cetak Hangtag &amp; Demo Pitching PMW</span>
+        <h3 id="qr-modal-title">Tag QR Halaman Edukasi Wastra LOKAKU</h3>
+        <p>
+          Kode QR di bawah langsung mengarah ke halaman khusus <code>edukasi.html</code> sesuai varian kain kemasan
+          <strong>OPP Satuan</strong> maupun <strong>Kraft SOS Bag</strong>.
+        </p>
+      </div>
+
+      <div class="qr-cards-grid">
+        <div class="qr-print-card">
+          <span class="pill pill--slate">Tag Produk Kain Batik</span>
+          <div id="qr-canvas-batik" class="qr-code-box" aria-label="QR Code Edukasi Batik"></div>
+          <h4>LOKAKU • Cerita Batik</h4>
+          <p>Scan untuk mengenal cerita daerah &amp; perawatan kain Batik produk ini.</p>
+          <code id="qr-url-batik" class="qr-url-text">edukasi.html?kain=batik&amp;source=qr</code>
+          <a id="qr-test-batik" href="edukasi.html?kain=batik&amp;source=qr" class="btn btn--outline btn--sm btn--full">
+            Simulasikan Scan Batik
+          </a>
+        </div>
+
+        <div class="qr-print-card">
+          <span class="pill pill--gold">Tag Produk Kain Songket</span>
+          <div id="qr-canvas-songket" class="qr-code-box" aria-label="QR Code Edukasi Songket"></div>
+          <h4>LOKAKU • Cerita Songket</h4>
+          <p>Scan untuk mengenal kemuliaan tenun Songket daerah di balik produk ini.</p>
+          <code id="qr-url-songket" class="qr-url-text">edukasi.html?kain=songket&amp;source=qr</code>
+          <a id="qr-test-songket" href="edukasi.html?kain=songket&amp;source=qr" class="btn btn--outline btn--sm btn--full">
+            Simulasikan Scan Songket
+          </a>
+        </div>
+      </div>
+
+      <div class="qr-modal__footer">
+        <button type="button" id="btn-print-qr" class="btn btn--primary btn--sm">
+          <i data-lucide="printer"></i>
+          <span>Cetak Lembar Hangtag QR</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" data-close-modal="qr-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Cultural Portal Entry Script -->
+  <script type="module" src="js/edukasi.js"></script>
+</body>
+</html>

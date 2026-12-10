@@ -401,206 +401,550 @@ export const DESIGN_STYLES = [
 ];
 
 /**
- * Centralized Product Catalog (6 Signature Items)
+ * Real Product Photo Collection Folder
+ * Filenames are kept EXACTLY as exported (spaces, en-dash "–", parentheses).
+ * Always pass paths through assetUrl() before using them in src / CSS url().
+ */
+export const KATALOG_DIR = 'assets/images/katalog/';
+
+/**
+ * URL-safe asset path helper — encodes spaces, en-dashes (–) & parentheses so
+ * filenames load reliably on every browser & static host (Vercel, Netlify, GitHub Pages).
+ * Safe to call repeatedly: already-encoded paths are left untouched.
+ */
+export function assetUrl(path = '') {
+  if (!path || typeof path !== 'string') return '';
+  if (/^(data:|blob:|https?:)/i.test(path)) return path;
+  try {
+    const decoded = decodeURI(path);
+    return encodeURI(decoded).replace(/\(/g, '%28').replace(/\)/g, '%29');
+  } catch {
+    return encodeURI(path).replace(/\(/g, '%28').replace(/\)/g, '%29');
+  }
+}
+
+const kat = (file) => `${KATALOG_DIR}${file}`;
+
+const PACKAGING_SATUAN =
+  'Satuan: Plastik OPP transparan + Backing Card Cuppa + Tag QR Edukasi (otomatis kemasan spesial bila beli min. 2 aksesori)';
+const PACKAGING_BUNDLE =
+  'Min. 2 aksesori / paket 4–5 pcs: Kemasan spesial / SOS Bag Kraft berpita + Hangtag QR Edukasi';
+
+/**
+ * Packaging Highlight Banner content (rendered below the Bento Grid)
+ */
+export const PACKAGING_HIGHLIGHT = {
+  image: kat('Packaging pembelian minimal 2 aksesories.jpeg'),
+  tiers: [
+    {
+      id: 'satuan',
+      label: 'Pembelian Satuan',
+      title: 'Plastik OPP Transparan + Backing Card Cuppa',
+      desc: 'Setiap aksesori dikemas plastik OPP transparan, kartu penyangga berilustrasi Cuppa, dan Tag QR Edukasi kain Nusantara.'
+    },
+    {
+      id: 'bundle',
+      label: 'Min. 2 Aksesori / Paket 4–5 pcs',
+      title: 'Kemasan Spesial / SOS Bag Kraft Berpita',
+      desc: 'Beli minimal 2 aksesori dan pesananmu otomatis dikemas spesial dalam SOS Bag Kraft berpita lengkap dengan Hangtag QR Edukasi—siap jadi hadiah.'
+    }
+  ]
+};
+
+/**
+ * Centralized Product Catalog — 12 Real Lokaku Products (Real Studio Photos)
+ *
+ * Field reference:
+ *  - image / gallery / fabricTexture : raw paths inside assets/images/katalog/ (use assetUrl())
+ *  - fallbackImage / fabricTextureFallback : inline SVG used only if a photo fails to load
+ *  - eduId    : 'batik' | 'songket'  → tab in Ensiklopedia Wastra (edukasi.html)
+ *  - motifKey : motif id inside CULTURAL_DATA[eduId].motifs → highlighted motif chip
+ *  - model3dId: 'scrunchie' | 'keychain' | 'sosbag' → mode in #showcase-3d viewer
  */
 export const PRODUCTS = [
   {
     id: 'scrunchie-batik-kawung',
-    name: 'Scrunchie Batik Sekar Kawung',
+    name: 'Scrunchie Batik — Kawung Series',
     category: 'Scrunchie',
     fabric: 'Batik',
     fabricTags: ['Batik'],
+    series: 'Kawung Series',
     style: 'Cute & Playful',
-    price: 18000,
-    priceFormatted: 'Rp 18.000',
     badge: 'Best Seller',
+    price: 18000, // TODO: sesuaikan harga final
     bentoSpan: 'span-7',
-    image: 'assets/images/prod-scrunchie.jpg',
-    secondaryLocalImage: null,
+    image: kat('Scrunchie Batik – Kawung Series.jpeg'),
+    gallery: [
+      kat('Scrunchie Batik – Kawung Series.jpeg'),
+      kat('Batik – Kawung Series(8).jpeg')
+    ],
+    fabricTexture: kat('Batik – Kawung Series(8).jpeg'),
     fallbackImage: createProductIllustrationSVG({
       kind: 'scrunchie',
-      title: 'Scrunchie Batik Sekar Kawung',
-      subtitle: 'Katun Primisima Lembut • Backing Card Cuppa + QR Tag',
+      title: 'Scrunchie Batik — Kawung Series',
+      subtitle: 'Katun Batik Kawung • Karet Elastis Lembut',
       primary: '#862921',
       secondary: '#947D4D'
     }),
-    fabricTexture: 'assets/images/kain-batik.jpg',
     fabricTextureFallback: FALLBACK_TEXTURES.batikClassic,
     shortDesc:
-      'Ikat rambut handmade berbahan katun Batik halus dengan karet elastis lembut anti-pusing, dikemas manis bersama backing card Cuppa & Tag QR cerita motif.',
+      'Ikat rambut handmade berbahan katun Batik motif Kawung klasik dengan karet elastis lembut anti-pusing, memadukan simbol kesucian & keselarasan dalam gaya kasual harian.',
+    fullDesc:
+      'Motif Kawung—empat bulatan simetris yang terinspirasi buah kolang-kaling—sejak dulu dimaknai sebagai lambang hati yang bersih dan hidup yang selaras. Lokaku menghadirkannya dalam scrunchie bervolume manis yang dijahit tangan dari katun Batik halus, sehingga tidak menarik rambut dan nyaman dipakai seharian. Cocok untuk ikat rambut santai ke kampus, kerja, maupun dililit di pergelangan tangan sebagai aksen outfit.',
     specs: {
-      material: 'Katun Primisima Batik Halus & Karet Elastis Premium',
-      hardware: 'Jahitan lipit dalam rapi tanpa sambungan tajam',
-      dimensions: 'Diameter luar ±11,5 cm (nyaman 2–3x ikat rambut)',
-      packaging: 'Satuan: Plastik OPP Bening + Backing Card Cuppa + Tag QR Budaya'
+      material: 'Katun Batik motif Kawung',
+      komponen: 'Karet elastis lembut anti-pusing, jahitan dalam rapi',
+      ukuran: 'Diameter ±11–12 cm (estimasi)',
+      kemasan: PACKAGING_SATUAN
     },
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
-    eduId: 'batik'
+    eduId: 'batik',
+    motifKey: 'kawung',
+    model3dId: 'scrunchie'
   },
   {
-    id: 'keychain-flower-maroon',
-    name: 'Keychain Bunga Mutiara Maroon',
-    category: 'Keychain',
+    id: 'scrunchie-batik-mega-mendung',
+    name: 'Scrunchie Batik — Mega Mendung Series',
+    category: 'Scrunchie',
     fabric: 'Batik',
     fabricTags: ['Batik'],
-    style: 'Cute & Playful',
-    price: 21000,
-    priceFormatted: 'Rp 21.000',
+    series: 'Mega Mendung Series',
+    style: 'Modern Heritage',
     badge: 'Favorit Gen-Z',
+    price: 18000, // TODO: sesuaikan harga final
     bentoSpan: 'span-5',
-    image: 'assets/images/prod-keychain-flower.jpg',
-    secondaryLocalImage: null,
-    fallbackImage: createProductIllustrationSVG({
-      kind: 'flower',
-      title: 'Keychain Bunga Mutiara Maroon',
-      subtitle: 'Kelopak Kain Batik 6 Lapis • Gold Lobster Clasp',
-      primary: '#862921',
-      secondary: '#9F7771'
-    }),
-    fabricTexture: 'assets/images/kain-batik.jpg',
-    fabricTextureFallback: FALLBACK_TEXTURES.batikClassic,
-    shortDesc:
-      'Gantungan kunci kelopak bunga 6 lapis dari kain Batik maroon dengan aksen mutiara di tengah serta kait lobster warna emas yang estetik untuk tas maupun kunci.',
-    specs: {
-      material: 'Kain Batik Pilihan + Mutiara Sintetis Berkualitas',
-      hardware: 'Gold-Plated Lobster Clasp + Ring Putar 360° Anti-Karat',
-      dimensions: 'Diameter bunga ±6,5 cm • Tinggi total ±11 cm',
-      packaging: 'Satuan: Plastik OPP Bening + Backing Card Cuppa + Tag QR Budaya'
-    },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
-    eduId: 'batik'
-  },
-  {
-    id: 'scrunchie-songket-emas',
-    name: 'Scrunchie Songket Mahkota Emas',
-    category: 'Scrunchie',
-    fabric: 'Songket',
-    fabricTags: ['Songket'],
-    style: 'Premium Local',
-    price: 22000,
-    priceFormatted: 'Rp 22.000',
-    badge: 'Edisi Elegan',
-    bentoSpan: 'span-4',
-    image: 'assets/images/prod-scrunchie.jpg',
-    secondaryLocalImage: null,
+    image: kat('Scrunchie Batik – Mega Mendung Series.jpeg'),
+    gallery: [
+      kat('Scrunchie Batik – Mega Mendung Series.jpeg'),
+      kat('Scrunchie Batik - Mega Mendung.jpeg'),
+      kat('Batik – Mega Mendung Series(3).jpeg')
+    ],
+    fabricTexture: kat('Batik – Mega Mendung Series(3).jpeg'),
     fallbackImage: createProductIllustrationSVG({
       kind: 'scrunchie',
-      title: 'Scrunchie Songket Mahkota Emas',
-      subtitle: 'Tenun Motif Songket • Furing Halus Ramah Rambut',
-      primary: '#947D4D',
+      title: 'Scrunchie Batik — Mega Mendung Series',
+      subtitle: 'Motif Awan Cirebon • Ringan Seharian',
+      primary: '#5E767E',
       secondary: '#862921'
     }),
-    fabricTexture: 'assets/images/kain-songket.jpg',
-    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    fabricTextureFallback: FALLBACK_TEXTURES.batikSlate,
     shortDesc:
-      'Scrunchie bervolume anggun dengan kilau tenun motif Songket bernuansa emas-maroon dan lapisan furing lembut agar nyaman dipakai seharian.',
+      'Scrunchie ikonik bermotif awan Mega Mendung khas Cirebon yang melambangkan keteduhan dan kebijaksanaan, tampil mencolok namun tetap ringan dipakai seharian.',
+    fullDesc:
+      'Gradasi lengkung awan Mega Mendung dari pesisir Cirebon membawa pesan untuk tetap tenang dan sabar, seteduh awan yang membawa hujan. Dalam scrunchie Lokaku, motif ini tampil berani dan langsung mencuri perhatian, tetapi bobotnya tetap ringan dan karetnya lembut sehingga tidak meninggalkan bekas pada rambut. Pas untuk kamu yang suka gaya heritage modern dengan sentuhan warna yang hidup.',
     specs: {
-      material: 'Tenun Motif Songket Berpadu Furing Lembut Ramah Rambut',
-      hardware: 'Karet elastis pipih berdaya regang awet',
-      dimensions: 'Diameter luar ±12 cm (volume medium-full)',
-      packaging: 'Satuan: Plastik OPP Bening + Backing Card Cuppa + Tag QR Budaya'
+      material: 'Katun Batik motif Mega Mendung',
+      komponen: 'Karet elastis lembut, jahitan dalam rapi',
+      ukuran: 'Diameter ±11–12 cm (estimasi)',
+      kemasan: PACKAGING_SATUAN
     },
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
-    eduId: 'songket'
+    eduId: 'batik',
+    motifKey: 'mega-mendung',
+    model3dId: 'scrunchie'
   },
   {
-    id: 'keychain-everyday-tag',
-    name: 'Keychain Everyday Wastra Tag',
-    category: 'Keychain',
-    fabric: 'Songket',
-    fabricTags: ['Songket'],
+    id: 'scrunchie-batik-sogan',
+    name: 'Scrunchie Batik — Sogan Series',
+    category: 'Scrunchie',
+    fabric: 'Batik',
+    fabricTags: ['Batik'],
+    series: 'Sogan Series',
     style: 'Minimal Local',
-    price: 19000,
-    priceFormatted: 'Rp 19.000',
-    badge: 'Unisex Pick',
+    badge: 'Everyday Basic',
+    price: 18000, // TODO: sesuaikan harga final
     bentoSpan: 'span-4',
-    image: 'assets/images/prod-keychain-tag.jpg',
-    secondaryLocalImage: null,
+    image: kat('Scrunchie Batik – Sogan Series.jpeg'),
+    gallery: [
+      kat('Scrunchie Batik – Sogan Series.jpeg'),
+      kat('Scrunchie Batik.jpeg'),
+      kat('Scrunchie Batik 2.png')
+    ],
+    fabricTexture: kat('Scrunchie Batik – Sogan Series.jpeg'),
     fallbackImage: createProductIllustrationSVG({
-      kind: 'tag',
-      title: 'Keychain Everyday Wastra Tag',
-      subtitle: 'Strap Tenun Songket Kokoh • Unisex Bag & Key Charm',
+      kind: 'scrunchie',
+      title: 'Scrunchie Batik — Sogan Series',
+      subtitle: 'Nuansa Cokelat Sogan Keraton • Earth-Tone',
       primary: '#633231',
       secondary: '#947D4D'
     }),
-    fabricTexture: 'assets/images/kain-songket.jpg',
+    fabricTextureFallback: FALLBACK_TEXTURES.batikClassic,
+    shortDesc:
+      'Nuansa hangat cokelat sogan khas keraton Jawa yang mudah dipadukan dengan outfit earth-tone, cocok untuk kuliah, kerja, maupun hangout santai.',
+    fullDesc:
+      'Warna sogan—cokelat keemasan dari pewarna kayu soga—adalah ciri batik pedalaman Yogyakarta dan Surakarta yang identik dengan ketenangan dan kesahajaan. Scrunchie Sogan Series membawa palet klasik itu ke gaya minimal masa kini: kalem, tidak berlebihan, dan selalu nyambung dengan outfit beige, cokelat, olive, maupun hitam. Pilihan aman untuk dipakai setiap hari tanpa kehilangan sentuhan budaya.',
+    specs: {
+      material: 'Katun Batik bernuansa sogan',
+      komponen: 'Karet elastis lembut, jahitan dalam rapi',
+      ukuran: 'Diameter ±11–12 cm (estimasi)',
+      kemasan: PACKAGING_SATUAN
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'batik',
+    motifKey: 'sogan',
+    model3dId: 'scrunchie'
+  },
+  {
+    id: 'scrunchie-songket-gold-maroon',
+    name: 'Scrunchie Songket — Gold Maroon Series',
+    category: 'Scrunchie',
+    fabric: 'Songket',
+    fabricTags: ['Songket'],
+    series: 'Gold Maroon Series',
+    style: 'Premium Local',
+    badge: 'Edisi Elegan',
+    price: 22000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-4',
+    image: kat('Scrunchie Songket – Gold Maroon Series.jpeg'),
+    gallery: [
+      kat('Scrunchie Songket – Gold Maroon Series.jpeg'),
+      kat('Songket – Gold Maroon Series.jpeg')
+    ],
+    fabricTexture: kat('Songket – Gold Maroon Series.jpeg'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'scrunchie',
+      title: 'Scrunchie Songket — Gold Maroon Series',
+      subtitle: 'Tenun Songket Maroon • Kilau Benang Emas',
+      primary: '#862921',
+      secondary: '#947D4D'
+    }),
+    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    shortDesc:
+      'Scrunchie bervolume anggun dari tenun Songket maroon berpadu kilau benang emas, menghadirkan sentuhan mewah Nusantara untuk tampilan kasual hingga semi-formal.',
+    fullDesc:
+      'Perpaduan maroon dan emas adalah warna kebesaran Songket Palembang, terinspirasi motif Lepus dan Bungo Pacik yang melambangkan kemuliaan serta keramahan. Lokaku mengolah kain bertekstur tenun ini menjadi scrunchie bervolume penuh yang tetap lembut di rambut. Kilau benang emasnya membuat tampilan sederhana terasa istimewa—cocok untuk kondangan, wisuda, hingga nongkrong sore.',
+    specs: {
+      material: 'Kain motif tenun Songket maroon dengan benang emas',
+      komponen: 'Karet elastis pipih awet, furing dalam lembut',
+      ukuran: 'Diameter ±12 cm, volume medium-full (estimasi)',
+      kemasan: PACKAGING_SATUAN
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'songket',
+    motifKey: 'songket-gold-maroon',
+    model3dId: 'scrunchie'
+  },
+  {
+    id: 'scrunchie-songket-royal-purple',
+    name: 'Scrunchie Songket — Royal Purple Series',
+    category: 'Scrunchie',
+    fabric: 'Songket',
+    fabricTags: ['Songket'],
+    series: 'Royal Purple Series',
+    style: 'Premium Local',
+    badge: 'Bold Pick',
+    price: 22000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-4',
+    image: kat('Scrunchie Songket – Royal Purple Series.jpeg'),
+    gallery: [
+      kat('Scrunchie Songket – Royal Purple Series.jpeg'),
+      kat('Scrunchie Songket.png')
+    ],
+    fabricTexture: kat('Scrunchie Songket – Royal Purple Series.jpeg'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'scrunchie',
+      title: 'Scrunchie Songket — Royal Purple Series',
+      subtitle: 'Ungu Anggun • Aksen Motif Tenun Songket',
+      primary: '#5A4A60',
+      secondary: '#947D4D'
+    }),
     fabricTextureFallback: FALLBACK_TEXTURES.songketPlum,
     shortDesc:
-      'Strap tag kain Songket bergaya minimalis modern yang ringan, kokoh, dan mudah dipadukan pada totebag, ransel kampus, tumbler strap, atau kunci kendaraan.',
+      'Perpaduan warna ungu anggun dengan aksen motif tenun Songket yang memberi karakter berani, manis, dan standout bagi pencinta warna bold.',
+    fullDesc:
+      'Dalam banyak tradisi Nusantara, ungu adalah warna kewibawaan dan keanggunan. Royal Purple Series memadukannya dengan aksen motif tenun Songket sehingga scrunchie ini tampil standout tanpa terlihat norak. Jahitannya rapi dan karetnya lentur, jadi tetap nyaman untuk ikat rambut seharian—pilihan tepat untuk kamu yang percaya diri dengan warna bold.',
     specs: {
-      material: 'Tenun Songket Berpelapis Interfacing Kokoh + Label Woven Lokaku',
-      hardware: 'Ring Pipih + Lobster Clasp Gold Anti-Karat',
-      dimensions: 'Lebar strap ±3,2 cm • Panjang ±12,5 cm',
-      packaging: 'Satuan: Plastik OPP Bening + Backing Card Cuppa + Tag QR Budaya'
+      material: 'Kain motif tenun Songket nuansa ungu',
+      komponen: 'Karet elastis pipih awet, furing dalam lembut',
+      ukuran: 'Diameter ±12 cm, volume medium-full (estimasi)',
+      kemasan: PACKAGING_SATUAN
     },
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
-    eduId: 'songket'
+    eduId: 'songket',
+    motifKey: 'songket-royal',
+    model3dId: 'scrunchie'
   },
   {
-    id: 'keychain-layered-patchwork',
-    name: 'Keychain Patchwork Dwi-Wastra',
+    id: 'scrunchie-songket-emerald',
+    name: 'Scrunchie Songket — Emerald Series',
+    category: 'Scrunchie',
+    fabric: 'Songket',
+    fabricTags: ['Songket'],
+    series: 'Emerald Songket Series',
+    style: 'Modern Heritage',
+    badge: 'Fresh Heritage',
+    price: 22000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-4',
+    image: kat('Scrunchie Songket.png'),
+    gallery: [
+      kat('Scrunchie Songket.png'),
+      kat('Songket – Emerald Songket Series.jpeg'),
+      kat('Songket – Emerald Songket Series(1).jpeg')
+    ],
+    fabricTexture: kat('Songket – Emerald Songket Series.jpeg'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'scrunchie',
+      title: 'Scrunchie Songket — Emerald Series',
+      subtitle: 'Hijau Zamrud • Pesona Wastra Tradisional',
+      primary: '#2F5D50',
+      secondary: '#947D4D'
+    }),
+    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    shortDesc:
+      'Scrunchie Songket bernuansa hijau zamrud yang segar dan elegan, memancarkan pesona wastra tradisional dalam balutan aksesori rambut modern.',
+    fullDesc:
+      'Hijau zamrud dalam kain Songket kerap dimaknai sebagai kesuburan, kesejukan, dan harapan yang terus tumbuh. Emerald Series memadukan warna segar itu dengan kilau motif tenun sehingga terlihat elegan sekaligus youthful. Scrunchie ini mudah dipadukan dengan outfit putih, krem, denim, maupun hitam—membawa pesona wastra tradisional ke gaya rambut sehari-hari.',
+    specs: {
+      material: 'Kain motif tenun Songket nuansa hijau emerald',
+      komponen: 'Karet elastis pipih awet, furing dalam lembut',
+      ukuran: 'Diameter ±12 cm, volume medium-full (estimasi)',
+      kemasan: PACKAGING_SATUAN
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'songket',
+    motifKey: 'songket-emerald',
+    model3dId: 'scrunchie'
+  },
+  {
+    id: 'keychain-bunga-nusantara',
+    name: 'Keychain Bunga Nusantara',
     category: 'Keychain',
     fabric: 'Batik',
-    fabricTags: ['Batik', 'Songket'],
-    style: 'Streetwear Culture',
-    price: 23000,
-    priceFormatted: 'Rp 23.000',
-    badge: 'Zero-Waste Craft',
+    fabricTags: ['Batik'],
+    series: 'Floral Series',
+    style: 'Cute & Playful',
+    badge: 'Favorit Gen-Z',
+    price: 21000, // TODO: sesuaikan harga final
     bentoSpan: 'span-4',
-    image: 'assets/images/prod-keychain-tag.jpg',
-    secondaryLocalImage: null,
+    image: kat('Keychain Bunga.jpeg'),
+    gallery: [
+      kat('Keychain Bunga.jpeg'),
+      kat('Lokaku Floral Bow Keychain Packaging.png')
+    ],
+    fabricTexture: kat('Keychain Bunga.jpeg'),
     fallbackImage: createProductIllustrationSVG({
-      kind: 'patchwork',
-      title: 'Keychain Patchwork Dwi-Wastra',
-      subtitle: 'Kombinasi Kurasi Batik × Songket • Edisi Unik',
-      primary: '#5A4A60',
-      secondary: '#5E767E'
-    }),
-    fabricTexture: 'assets/images/kain-batik.jpg',
-    fabricTextureFallback: FALLBACK_TEXTURES.batikSlate,
-    shortDesc:
-      'Charm berlapis hasil kurasi kreatif potongan kain Batik & Songket pilihan dalam nuansa slate-plum yang unik—tiap keping memiliki letak motif berbeda.',
-    specs: {
-      material: 'Kombinasi Potongan Kurasi Batik & Songket (Upcycled Artisan Cut)',
-      hardware: 'Swivel Clasp Gold + Charm Mini Tag',
-      dimensions: 'Dimensi ±5 cm × 11,5 cm',
-      packaging: 'Satuan: Plastik OPP Bening + Backing Card Cuppa + Tag QR Budaya'
-    },
-    shopeeUrl: 'https://shopee.co.id/lokaku.official',
-    eduId: 'batik'
-  },
-  {
-    id: 'bundle-sosbag-kraft',
-    name: 'Lokaku Heritage Gift Pack (4–5 Pcs + SOS Bag Kraft)',
-    category: 'Bundle SOS Bag',
-    fabric: 'Songket',
-    fabricTags: ['Batik', 'Songket'],
-    style: 'Modern Heritage',
-    price: 79000,
-    priceFormatted: 'Rp 79.000',
-    badge: 'Hemat & Siap Kado',
-    bentoSpan: 'span-12',
-    image: 'assets/images/pack-sosbag.jpg',
-    secondaryLocalImage: 'assets/images/hero-mockup.jpg',
-    fallbackImage: createProductIllustrationSVG({
-      kind: 'sosbag',
-      title: 'Lokaku Heritage Gift Pack (4–5 Pcs)',
-      subtitle: 'Kraft SOS Bag + Pita Satin Dusty Rose + Hangtag QR',
+      kind: 'flower',
+      title: 'Keychain Bunga Nusantara',
+      subtitle: 'Kelopak Kain Handmade • Aksen Mutiara • Kait Emas',
       primary: '#862921',
       secondary: '#9F7771'
     }),
-    fabricTexture: 'assets/images/kain-songket.jpg',
-    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    fabricTextureFallback: FALLBACK_TEXTURES.batikClassic,
     shortDesc:
-      'Paket spesial berisi 4–5 pcs kombinasi Scrunchie & Fabric Keychain Batik/Songket pilihanmu, dikemas eksklusif dalam Kraft SOS Bag berpita satin Dusty Rose & Kartu Cerita QR Nusantara.',
+      'Gantungan kunci berbentuk kelopak bunga kain buatan tangan dengan aksen mutiara di tengah dan kait lobster emas, manis sebagai pemanis tas maupun kunci.',
+    fullDesc:
+      'Setiap kelopak dibentuk dan dijahit satu per satu dari kain Batik pilihan, lalu dipusatkan dengan mutiara kecil yang membuatnya tampak manis dan feminin. Terinspirasi motif bunga dalam Batik seperti Sekar Jagad yang merayakan keindahan keberagaman, keychain ini jadi pemanis tas, pouch, maupun kunci motor. Kait lobster warna emas dan ring putarnya kokoh untuk dipakai harian.',
     specs: {
-      material: 'Bebas pilih 4–5 pcs (Scrunchie / Keychain Bunga / Keychain Tag)',
-      hardware: 'Termasuk Kartu Cerita Wastra Cetak + Hangtag Bulat Thank You QR',
-      dimensions: 'Kemasan Kraft SOS Bag ±15 × 9 × 21 cm berpita satin',
-      packaging: 'Paket 4–5 pcs: Kraft SOS Bag + Pita Dusty Rose + Tali Rami + Kartu QR'
+      material: 'Kain Batik pilihan + mutiara sintetis',
+      komponen: 'Kait lobster warna emas + ring gantungan',
+      ukuran: 'Diameter bunga ±6–7 cm, panjang total ±11 cm (estimasi)',
+      kemasan: PACKAGING_SATUAN
     },
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
-    eduId: 'songket'
+    eduId: 'batik',
+    motifKey: 'sekar-jagad',
+    model3dId: 'keychain'
+  },
+  {
+    id: 'keychain-floral-bow',
+    name: 'Keychain Floral Bow Edition',
+    category: 'Keychain',
+    fabric: 'Batik',
+    fabricTags: ['Batik'],
+    series: 'Floral Series',
+    style: 'Cute & Playful',
+    badge: 'Siap Kado',
+    price: 22000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-4',
+    image: kat('Lokaku Floral Bow Keychain Packaging.png'),
+    gallery: [
+      kat('Lokaku Floral Bow Keychain Packaging.png'),
+      kat('Keychain Bunga.jpeg')
+    ],
+    fabricTexture: kat('Lokaku Floral Bow Keychain Packaging.png'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'flower',
+      title: 'Keychain Floral Bow Edition',
+      subtitle: 'Pita Kain Feminin • Backing Card Lokaku + Tag QR',
+      primary: '#9F7771',
+      secondary: '#862921'
+    }),
+    fabricTextureFallback: FALLBACK_TEXTURES.batikClassic,
+    shortDesc:
+      'Gantungan kunci pita kain bergaya feminin lengkap dengan backing card estetik Lokaku dan Tag QR cerita kain Nusantara.',
+    fullDesc:
+      'Floral Bow Edition memadukan pita kain bergaya feminin dengan detail bunga yang lembut, lalu dipasang rapi pada backing card estetik Lokaku. Di balik kemasannya ada Tag QR yang membawamu ke cerita kain Nusantara, jadi keychain ini bukan sekadar aksesori—tapi juga kado kecil yang punya makna. Cocok untuk hadiah ulang tahun, suvenir acara, maupun self-reward.',
+    specs: {
+      material: 'Kain Batik pilihan dibentuk pita & bunga',
+      komponen: 'Kait lobster warna emas + ring gantungan',
+      ukuran: 'Panjang total ±10–12 cm (estimasi)',
+      kemasan: 'Backing card estetik Lokaku + Tag QR cerita kain Nusantara (kemasan spesial bila beli min. 2 aksesori)'
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'batik',
+    motifKey: 'sekar-jagad',
+    model3dId: 'keychain'
+  },
+  {
+    id: 'keychain-multifungsi-songket',
+    name: 'Keychain Multifungsi Songket',
+    category: 'Keychain',
+    fabric: 'Songket',
+    fabricTags: ['Songket'],
+    series: 'Multifungsi',
+    style: 'Streetwear Culture',
+    badge: 'Multifungsi',
+    price: 23000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-4',
+    image: kat('Keychain Multifungsi Songket.png'),
+    gallery: [
+      kat('Keychain Multifungsi Songket.png'),
+      kat('Songket – Gold Maroon Series.jpeg')
+    ],
+    fabricTexture: kat('Keychain Multifungsi Songket.png'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'tag',
+      title: 'Keychain Multifungsi Songket',
+      subtitle: 'Praktis & Kokoh • Tas, Kunci & Barang Kecil',
+      primary: '#633231',
+      secondary: '#947D4D'
+    }),
+    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    shortDesc:
+      'Aksesori gantungan multifungsi berbahan kain Songket yang praktis dan kokoh untuk tas ransel, totebag, kunci, sekaligus tempat penyimpanan barang kecil harian.',
+    fullDesc:
+      'Dirancang untuk gaya hidup yang serba cepat, keychain ini memadukan tekstur kain Songket dengan bentuk fungsional yang bisa menyimpan barang kecil seperti earphone, koin, atau lip balm. Gantungkan di ransel kampus, totebag, maupun kunci motor—tampilannya tetap streetwear, tapi membawa cerita tenun Nusantara di setiap langkah.',
+    specs: {
+      material: 'Kain motif tenun Songket dengan lapisan penguat',
+      komponen: 'Ring & kait logam kokoh, ruang simpan barang kecil',
+      ukuran: 'Estimasi ±8 × 11 cm',
+      kemasan: PACKAGING_SATUAN
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'songket',
+    motifKey: 'songket-gold-maroon',
+    model3dId: 'keychain'
+  },
+  {
+    id: 'keychain-songket-gold-maroon',
+    name: 'Keychain Songket — Gold Maroon',
+    category: 'Keychain',
+    fabric: 'Songket',
+    fabricTags: ['Songket'],
+    series: 'Gold Maroon Series',
+    style: 'Minimal Local',
+    badge: 'Unisex Pick',
+    price: 19000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-4',
+    image: kat('Keychain SongketGold Maroon.jpeg'),
+    gallery: [
+      kat('Keychain SongketGold Maroon.jpeg'),
+      kat('Songket – Gold Maroon Series.jpeg')
+    ],
+    fabricTexture: kat('Songket – Gold Maroon Series.jpeg'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'tag',
+      title: 'Keychain Songket — Gold Maroon',
+      subtitle: 'Maroon Keemasan • Ring Logam Kokoh • Unisex',
+      primary: '#862921',
+      secondary: '#947D4D'
+    }),
+    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    shortDesc:
+      'Keychain Songket bernuansa maroon keemasan dengan finishing jahitan rapi dan ring logam kokoh—ringan, unisex, dan penuh karakter budaya Palembang.',
+    fullDesc:
+      'Warna maroon dan emas adalah identitas klasik Songket Palembang yang melambangkan kemuliaan dan keberanian. Keychain ini mengemasnya dalam bentuk ringkas dan minimalis dengan jahitan tepi yang rapi, sehingga cocok dipakai siapa saja—baik untuk kunci kos, kunci motor, maupun aksen tas kerja.',
+    specs: {
+      material: 'Kain motif tenun Songket maroon-emas',
+      komponen: 'Ring logam kokoh + jahitan tepi rapi',
+      ukuran: 'Estimasi ±3 × 12 cm',
+      kemasan: PACKAGING_SATUAN
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'songket',
+    motifKey: 'songket-gold-maroon',
+    model3dId: 'keychain'
+  },
+  {
+    id: 'keychain-songket-emerald-gold',
+    name: 'Keychain Songket — Emerald Gold',
+    category: 'Keychain',
+    fabric: 'Songket',
+    fabricTags: ['Songket'],
+    series: 'Emerald Songket Series',
+    style: 'Premium Local',
+    badge: 'Everyday Charm',
+    price: 19000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-4',
+    image: kat('Keychain Songket Emerald Gold.jpeg'),
+    gallery: [
+      kat('Keychain Songket Emerald Gold.jpeg'),
+      kat('Songket – Emerald Songket Series.jpeg'),
+      kat('Songket – Emerald Songket Series(1).jpeg')
+    ],
+    fabricTexture: kat('Songket – Emerald Songket Series.jpeg'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'tag',
+      title: 'Keychain Songket — Emerald Gold',
+      subtitle: 'Hijau Emerald • Aksen Benang Emas',
+      primary: '#2F5D50',
+      secondary: '#947D4D'
+    }),
+    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    shortDesc:
+      'Perpaduan warna hijau emerald dan aksen benang emas yang eksklusif, dirancang sebagai everyday charm yang elegan dan mudah dipadukan dengan berbagai warna tas.',
+    fullDesc:
+      'Hijau emerald yang sejuk bertemu kilau benang emas, menghasilkan keychain yang terasa eksklusif tanpa terlihat berlebihan. Ukurannya ringkas dan ringan, jadi pas sebagai everyday charm di tas berwarna netral maupun cerah. Sentuhan kecil yang membuat barang harianmu punya cerita wastra Nusantara.',
+    specs: {
+      material: 'Kain motif tenun Songket emerald dengan benang emas',
+      komponen: 'Ring logam kokoh + jahitan tepi rapi',
+      ukuran: 'Estimasi ±3 × 12 cm',
+      kemasan: PACKAGING_SATUAN
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'songket',
+    motifKey: 'songket-emerald',
+    model3dId: 'keychain'
+  },
+  {
+    id: 'bundle-lokaku-keychain-set',
+    name: 'Lokaku Fabric Keychain Set & Packaging Bundle',
+    category: 'Bundle',
+    fabric: 'Batik & Songket',
+    fabricTags: ['Batik', 'Songket'],
+    series: 'Bundle Set',
+    style: 'Modern Heritage',
+    badge: 'Hemat Bundle',
+    price: 45000, // TODO: sesuaikan harga final
+    bentoSpan: 'span-12',
+    image: kat('Lokaku Fabric Keychain Set.png'),
+    gallery: [
+      kat('Lokaku Fabric Keychain Set.png'),
+      kat('Packaging pembelian minimal 2 aksesories.jpeg')
+    ],
+    fabricTexture: kat('Lokaku Fabric Keychain Set.png'),
+    fallbackImage: createProductIllustrationSVG({
+      kind: 'sosbag',
+      title: 'Lokaku Fabric Keychain Set & Packaging Bundle',
+      subtitle: 'Min. 2 Aksesori / Isi 4–5 pcs • Kemasan Spesial + Tag QR',
+      primary: '#862921',
+      secondary: '#9F7771'
+    }),
+    fabricTextureFallback: FALLBACK_TEXTURES.songketGold,
+    shortDesc:
+      'Paket hemat koleksi aksesori Lokaku (minimal 2 aksesori atau set isi 4–5 pcs) dengan kemasan spesial siap hadiah plus kartu Tag QR edukasi budaya Nusantara.',
+    fullDesc:
+      'Tidak bisa memilih satu? Ambil paketnya! Bundle ini berisi kombinasi aksesori Batik & Songket Lokaku—mulai dari minimal 2 aksesori hingga set isi 4–5 pcs—yang langsung dikemas spesial dalam SOS Bag Kraft berpita. Setiap paket dilengkapi Hangtag QR Edukasi yang mengajak penerima mengenal cerita kain di balik aksesorinya. Hemat untuk diri sendiri, istimewa untuk hadiah.',
+    specs: {
+      material: 'Kombinasi aksesori kain Batik & Songket pilihan',
+      komponen: 'Isi min. 2 aksesori atau set 4–5 pcs (scrunchie / keychain)',
+      ukuran: 'Kemasan SOS Bag Kraft ±15 × 9 × 21 cm (estimasi)',
+      kemasan: PACKAGING_BUNDLE
+    },
+    shopeeUrl: 'https://shopee.co.id/lokaku.official',
+    eduId: 'songket',
+    motifKey: 'songket-gold-maroon',
+    model3dId: 'sosbag'
   }
 ];
 
@@ -754,7 +1098,8 @@ export const CULTURAL_DATA = {
         meaning:
           'Terinspirasi dari buah kolang-kaling (pohon aren) yang tersusun empat penjuru simetris. Melambangkan pengendalian diri, hati yang bersih, dan harapan agar pemakainya bermanfaat dari ujung ke ujung layaknya pohon aren.',
         lokakuNote:
-          'Menjadi inspirasi utama Scrunchie Batik Sekar Kawung & Keychain Bunga Maroon Lokaku.'
+          'Hadir langsung pada Scrunchie Batik — Kawung Series, lengkap dengan foto close-up kain Kawung asli.',
+        image: 'assets/images/katalog/Batik – Kawung Series(8).jpeg'
       },
       {
         id: 'parang',
@@ -764,7 +1109,7 @@ export const CULTURAL_DATA = {
         meaning:
           'Jalinan garis diagonal berkesinambungan bagaikan ombak samudra yang tak pernah lelah menerjang karang. Mengingatkan generasi muda untuk terus bertumbuh, belajar, dan pantang menyerah.',
         lokakuNote:
-          'Sangat populer untuk lini Keychain Everyday Tag bergaya Minimal Local & Streetwear.'
+          'Garis diagonalnya menginspirasi karakter tegas lini Streetwear Culture Lokaku.'
       },
       {
         id: 'mega-mendung',
@@ -774,7 +1119,19 @@ export const CULTURAL_DATA = {
         meaning:
           'Tujuh gradasi lengkung awan pembawa hujan kesejukan. Mengajarkan kebijaksanaan untuk tetap tenang, sabar, dan menyejukkan suasana di tengah kesibukan kuliah maupun kerja.',
         lokakuNote:
-          'Dipadukan dengan palet Slate Batik (#5E767E) pada seri Batik Modern Lokaku.'
+          'Tampil ikonik pada Scrunchie Batik — Mega Mendung Series bergaya Modern Heritage.',
+        image: 'assets/images/katalog/Batik – Mega Mendung Series(3).jpeg'
+      },
+      {
+        id: 'sogan',
+        name: 'Batik Sogan',
+        origin: 'Keraton Yogyakarta & Surakarta',
+        keywords: ['Kesahajaan', 'Ketenangan', 'Membumi'],
+        meaning:
+          'Sogan merujuk pada warna cokelat keemasan hasil pewarna alami kulit kayu soga yang menjadi ciri batik pedalaman keraton Jawa. Palet hangat ini melambangkan kesahajaan, ketenangan batin, dan sikap rendah hati yang tetap berwibawa.',
+        lokakuNote:
+          'Menjadi jiwa Scrunchie Batik — Sogan Series yang kalem dan mudah dipadukan dengan outfit earth-tone.',
+        image: 'assets/images/katalog/Scrunchie Batik – Sogan Series.jpeg'
       },
       {
         id: 'sekar-jagad',
@@ -784,7 +1141,7 @@ export const CULTURAL_DATA = {
         meaning:
           'Berasal dari kata "Sekar" (bunga) dan "Jagad" (dunia)—merayakan betapa indahnya perpaduan berbagai motif dan karakter yang bersatu secara harmonis.',
         lokakuNote:
-          'Mewakili filosofi utama koleksi Patchwork ramah lingkungan dari Lokaku.'
+          'Semangat bunga Sekar Jagad hidup dalam Floral Series: Keychain Bunga Nusantara & Keychain Floral Bow Edition.'
       }
     ],
     careGuide: [
@@ -866,6 +1223,39 @@ export const CULTURAL_DATA = {
     ],
     motifs: [
       {
+        id: 'songket-gold-maroon',
+        name: 'Songket Gold Maroon (Lepus / Bungo Pacik)',
+        origin: 'Palembang, Sumatera Selatan',
+        keywords: ['Kemuliaan', 'Keberanian', 'Keramahan'],
+        meaning:
+          'Paduan dasar merah maroon dengan sungkitan benang emas adalah wajah klasik Songket Palembang. Ragam Lepus menutup bidang kain dengan emas yang rapat sebagai lambang kemuliaan, sementara Bungo Pacik menghadirkan bunga-bunga kecil yang melambangkan keramahan dan budi pekerti.',
+        lokakuNote:
+          'Dipakai pada Scrunchie Songket — Gold Maroon Series, Keychain Songket — Gold Maroon, Keychain Multifungsi Songket & Bundle Set.',
+        image: 'assets/images/katalog/Songket – Gold Maroon Series.jpeg'
+      },
+      {
+        id: 'songket-emerald',
+        name: 'Songket Emerald',
+        origin: 'Sumatera & Semenanjung Melayu',
+        keywords: ['Kesuburan', 'Kesejukan', 'Harapan'],
+        meaning:
+          'Warna hijau dalam kain Songket kerap dikaitkan dengan alam yang subur, kesejukan, dan harapan yang terus tumbuh. Kilau benang emas di atas dasar hijau zamrud menciptakan kesan segar namun tetap agung.',
+        lokakuNote:
+          'Hadir pada Scrunchie Songket — Emerald Series & Keychain Songket — Emerald Gold.',
+        image: 'assets/images/katalog/Songket – Emerald Songket Series.jpeg'
+      },
+      {
+        id: 'songket-royal',
+        name: 'Songket Royal Purple',
+        origin: 'Tradisi Songket Nusantara',
+        keywords: ['Kewibawaan', 'Keanggunan', 'Percaya Diri'],
+        meaning:
+          'Ungu sejak lama diasosiasikan dengan kewibawaan dan keanggunan. Dalam balutan motif tenun Songket, warna ini memberi karakter berani yang tetap halus—simbol kepercayaan diri untuk tampil berbeda.',
+        lokakuNote:
+          'Menjadi karakter utama Scrunchie Songket — Royal Purple Series bagi pencinta warna bold.',
+        image: 'assets/images/katalog/Scrunchie Songket – Royal Purple Series.jpeg'
+      },
+      {
         id: 'songket-lepus',
         name: 'Songket Lepus',
         origin: 'Palembang, Sumatera Selatan',
@@ -873,7 +1263,7 @@ export const CULTURAL_DATA = {
         meaning:
           '"Lepus" berarti menutupi hampir seluruh bidang kain dengan anyaman benang emas geometris yang rapat dan megah. Melambangkan ketuntasan berkarya, kehormatan, dan kualitas terbaik.',
         lokakuNote:
-          'Menjadi inspirasi palet Gold Songket (#947D4D) & Maroon (#862921) pada identitas visual Lokaku.'
+          'Menjadi inspirasi palet Gold Songket (#947D4D) & Maroon (#862921) serta seri Gold Maroon Lokaku.'
       },
       {
         id: 'bungo-pacik',
@@ -883,7 +1273,7 @@ export const CULTURAL_DATA = {
         meaning:
           'Susunan bunga bintang simetris berpadu benang kapas putih/krem dan emas yang tampak manis tanpa berlebihan. Melambangkan keramahan tutur kata dan keharuman budi pekerti.',
         lokakuNote:
-          'Tampil menawan pada Scrunchie Songket Mahkota Emas & Paket Gift SOS Bag Lokaku.'
+          'Nuansa bunganya tercermin pada Scrunchie Songket — Gold Maroon Series & Bundle Set Lokaku.'
       },
       {
         id: 'pucuk-rebung',
@@ -893,7 +1283,7 @@ export const CULTURAL_DATA = {
         meaning:
           'Melambangkan tunas bambu muda yang tumbuh lurus ke atas dan lentur menghadapi terpaan angin—simbol semangat generasi muda yang adaptif namun tetap berakar kuat pada budayanya.',
         lokakuNote:
-          'Motif geometris segitiga favorit pada ujung Keychain Everyday Wastra Tag.'
+          'Semangat tumbuhnya mewakili generasi muda pemakai Keychain Multifungsi Songket.'
       },
       {
         id: 'nago-besaung',
@@ -952,7 +1342,7 @@ export const CUPPA_SECTION_TIPS = {
   katalog: {
     badge: 'Info Hemat Cuppa',
     message:
-      'Beli satuan hemat pakai kemasan OPP Cuppa, atau ambil 4–5 pcs langsung gratis Gift SOS Bag Kraft berpita!',
+      'Beli satuan hemat pakai kemasan OPP + Backing Card Cuppa, atau ambil minimal 2 aksesori untuk kemasan spesial SOS Bag Kraft berpita!',
     ctaLabel: 'Ke Shopee?',
     ctaTarget: 'shopee'
   },
@@ -978,3 +1368,588 @@ export const CUPPA_SECTION_TIPS = {
     ctaTarget: 'shopee'
   }
 };
+
+
+/* ==========================================================================
+   EXPANDED REGIONAL WASTRA ATLAS & PRODUCT ANATOMY (DEDICATED EDUKASI PAGE)
+   12 Authentic Regional Batik & Songket Varieties + Bespoke SVG Pattern Engine
+   ========================================================================== */
+
+/**
+ * Generates 12 distinct, high-resolution regional Batik & Songket SVG textile artworks
+ * inspired by authentic Indonesian regional geometry & palettes.
+ */
+export function createRegionalPatternSVG(patternId) {
+  let defs = '';
+  let body = '';
+
+  switch (patternId) {
+    case 'batik-jogja-kawung':
+      defs = `
+        <pattern id="pJogja" width="96" height="96" patternUnits="userSpaceOnUse">
+          <rect width="96" height="96" fill="#F6E7D4"/>
+          <path d="M0 48 Q24 22 48 48 Q24 74 0 48 Z M48 48 Q72 22 96 48 Q72 74 48 48 Z M48 0 Q74 24 48 48 Q22 24 48 0 Z M48 48 Q74 72 48 96 Q22 72 48 48 Z" fill="#862921"/>
+          <path d="M10 48 Q24 35 38 48 Q24 61 10 48 Z M58 48 Q72 35 86 48 Q72 61 58 48 Z M48 10 Q61 24 48 38 Q35 24 48 10 Z M48 58 Q61 72 48 86 Q35 72 48 58 Z" fill="#F6E7D4"/>
+          <circle cx="24" cy="48" r="3" fill="#633231"/>
+          <circle cx="72" cy="48" r="3" fill="#633231"/>
+          <circle cx="48" cy="24" r="3" fill="#633231"/>
+          <circle cx="48" cy="72" r="3" fill="#633231"/>
+          <circle cx="48" cy="48" r="7" fill="#947D4D"/>
+          <circle cx="48" cy="48" r="3" fill="#FFF9F2"/>
+          <polygon points="16,16 22,12 20,20" fill="#633231" opacity="0.55"/>
+          <polygon points="80,16 74,12 76,20" fill="#633231" opacity="0.55"/>
+          <polygon points="16,80 22,84 20,76" fill="#633231" opacity="0.55"/>
+          <polygon points="80,80 74,84 76,76" fill="#633231" opacity="0.55"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pJogja)"/>`;
+      break;
+
+    case 'batik-solo-parang':
+      defs = `
+        <pattern id="pSolo" width="88" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+          <rect width="88" height="88" fill="#EBD3B3"/>
+          <rect y="0" width="88" height="14" fill="#633231"/>
+          <polygon points="8,7 14,2 20,7 14,12" fill="#EBD3B3"/>
+          <polygon points="30,7 36,2 42,7 36,12" fill="#947D4D"/>
+          <polygon points="52,7 58,2 64,7 58,12" fill="#EBD3B3"/>
+          <polygon points="74,7 80,2 86,7 80,12" fill="#947D4D"/>
+          <path d="M0 24 C16 18, 28 38, 14 50 C0 62, 18 80, 34 74 C46 68, 36 46, 52 36 C68 26, 58 18, 88 24 L88 82 C68 88, 56 68, 44 80 C28 90, 12 78, 0 82 Z" fill="#862921" opacity="0.9"/>
+          <path d="M6 34 Q22 44 12 62 M44 34 Q60 44 50 62 M74 36 Q86 46 78 64" stroke="#F8EBD8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="50" r="3" fill="#EBD3B3"/>
+          <circle cx="64" cy="52" r="3" fill="#EBD3B3"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pSolo)"/>`;
+      break;
+
+    case 'batik-cirebon-megamendung':
+      defs = `
+        <pattern id="pCirebon" width="160" height="110" patternUnits="userSpaceOnUse">
+          <rect width="160" height="110" fill="#394E56"/>
+          <g transform="translate(8, 12)">
+            <path d="M18 68 C4 68 2 48 18 44 C20 24 48 18 62 32 C76 14 110 18 116 40 C134 40 138 68 116 68 Z" fill="#5E767E" stroke="#EBD8C2" stroke-width="1.5"/>
+            <path d="M26 63 C16 63 16 49 28 46 C30 31 50 27 62 38 C73 25 98 28 103 44 C117 44 119 63 103 63 Z" fill="#7D98A1"/>
+            <path d="M36 58 C28 58 29 49 38 47 C40 37 54 35 62 42 C70 34 88 36 92 46 C101 46 102 58 91 58 Z" fill="#B2C7CE"/>
+            <path d="M46 53 L82 53 C86 53 84 45 76 45 C72 39 58 39 54 46 C46 46 43 53 46 53 Z" fill="#FFF7EE"/>
+          </g>
+          <circle cx="144" cy="24" r="5" fill="#862921"/>
+          <circle cx="22" cy="92" r="4" fill="#FFD0D0" opacity="0.65"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pCirebon)"/>`;
+      break;
+
+    case 'batik-pekalongan-buketan':
+      defs = `
+        <pattern id="pPekalongan" width="120" height="120" patternUnits="userSpaceOnUse">
+          <rect width="120" height="120" fill="#FCF1EA"/>
+          <circle cx="20" cy="20" r="12" fill="none" stroke="#B2A092" stroke-width="1" stroke-dasharray="2 3"/>
+          <path d="M22 98 Q48 64 92 26" stroke="#675F4F" stroke-width="2.6" fill="none"/>
+          <path d="M46 76 Q30 66 36 52 Q50 58 46 76 Z M68 54 Q84 62 90 46 Q74 40 68 54 Z" fill="#675F4F" opacity="0.8"/>
+          <g transform="translate(60, 58)">
+            <circle cx="0" cy="-16" r="11" fill="#9F7771"/>
+            <circle cx="15" cy="-5" r="11" fill="#FFD0D0"/>
+            <circle cx="10" cy="13" r="11" fill="#9F7771"/>
+            <circle cx="-10" cy="13" r="11" fill="#FFD0D0"/>
+            <circle cx="-15" cy="-5" r="11" fill="#862921" opacity="0.85"/>
+            <circle cx="0" cy="0" r="8" fill="#FFF9F2" stroke="#947D4D" stroke-width="2"/>
+          </g>
+          <g transform="translate(96, 94)">
+            <circle cx="0" cy="-8" r="6" fill="#862921"/>
+            <circle cx="8" cy="0" r="6" fill="#862921"/>
+            <circle cx="0" cy="8" r="6" fill="#862921"/>
+            <circle cx="-8" cy="0" r="6" fill="#862921"/>
+            <circle cx="0" cy="0" r="4" fill="#FFD0D0"/>
+          </g>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pPekalongan)"/>`;
+      break;
+
+    case 'batik-lasem-tiganegeri':
+      defs = `
+        <pattern id="pLasem" width="108" height="108" patternUnits="userSpaceOnUse">
+          <rect width="108" height="108" fill="#7D221C"/>
+          <path d="M0 54 Q27 28 54 54 T108 54 M54 0 Q80 27 54 54 T54 108" stroke="#EBD8C2" stroke-width="1.4" fill="none" opacity="0.55"/>
+          <circle cx="54" cy="54" r="28" fill="#5A4A60" stroke="#EBD8C2" stroke-width="2"/>
+          <circle cx="54" cy="54" r="18" fill="#947D4D" fill-opacity="0.45" stroke="#FFD0D0" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <circle cx="54" cy="54" r="7" fill="#EBD8C2"/>
+          <circle cx="16" cy="18" r="4.5" fill="#EBD8C2"/>
+          <circle cx="24" cy="14" r="3.5" fill="#FFD0D0"/>
+          <circle cx="14" cy="27" r="3.5" fill="#FFD0D0"/>
+          <circle cx="90" cy="88" r="4.5" fill="#EBD8C2"/>
+          <circle cx="82" cy="92" r="3.5" fill="#FFD0D0"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pLasem)"/>`;
+      break;
+
+    case 'batik-madura-gentongan':
+      defs = `
+        <pattern id="pMadura" width="96" height="96" patternUnits="userSpaceOnUse">
+          <rect width="96" height="96" fill="#2A1515"/>
+          <polygon points="48,4 92,48 48,92 4,48" fill="#862921" stroke="#EBD8C2" stroke-width="2"/>
+          <polygon points="48,18 78,48 48,78 18,48" fill="#2A1515" stroke="#947D4D" stroke-width="1.8"/>
+          <path d="M32 48 L48 32 L64 48 L48 64 Z" fill="#EBD8C2"/>
+          <circle cx="48" cy="48" r="5" fill="#862921"/>
+          <path d="M4 12 L18 6 M92 12 L78 6 M4 84 L18 90 M92 84 L78 90" stroke="#FFD0D0" stroke-width="2.2" stroke-linecap="round"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pMadura)"/>`;
+      break;
+
+    case 'songket-palembang-lepus':
+      defs = `
+        <pattern id="pPalembang" width="88" height="88" patternUnits="userSpaceOnUse">
+          <rect width="88" height="88" fill="#7B211B"/>
+          <path d="M0 22 H88 M0 44 H88 M0 66 H88 M22 0 V88 M44 0 V88 M66 0 V88" stroke="#D9B772" stroke-width="0.6" opacity="0.38"/>
+          <polygon points="44,4 84,44 44,84 4,44" fill="none" stroke="#E2C383" stroke-width="2.2"/>
+          <polygon points="44,14 74,44 44,74 14,44" fill="#947D4D" fill-opacity="0.28" stroke="#FFF4DF" stroke-width="1.2" stroke-dasharray="4 2"/>
+          <g transform="translate(44,44)" fill="#E7C888">
+            <polygon points="0,-20 5,-6 20,0 5,6 0,20 -5,6 -20,0 -5,-6"/>
+            <polygon points="0,-14 4,-4 14,0 4,4 0,14 -4,4 -14,0 -4,-4" transform="rotate(45)" fill="#FFF4DF"/>
+            <circle r="4.5" fill="#7B211B"/>
+          </g>
+          <circle cx="0" cy="0" r="6" fill="#E2C383"/>
+          <circle cx="88" cy="0" r="6" fill="#E2C383"/>
+          <circle cx="0" cy="88" r="6" fill="#E2C383"/>
+          <circle cx="88" cy="88" r="6" fill="#E2C383"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pPalembang)"/>`;
+      break;
+
+    case 'songket-minang-pucukrebung':
+      defs = `
+        <pattern id="pMinang" width="96" height="120" patternUnits="userSpaceOnUse">
+          <rect width="96" height="120" fill="#2E1617"/>
+          <rect y="102" width="96" height="10" fill="#862921"/>
+          <polygon points="48,10 88,96 8,96" fill="none" stroke="#DFBE7B" stroke-width="2.4"/>
+          <polygon points="48,24 76,88 20,88" fill="#862921" fill-opacity="0.55" stroke="#F7E6C4" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <polygon points="48,40 64,80 32,80" fill="#DFBE7B" fill-opacity="0.35" stroke="#DFBE7B" stroke-width="1.6"/>
+          <line x1="48" y1="10" x2="48" y2="96" stroke="#F7E6C4" stroke-width="1.5"/>
+          <circle cx="48" cy="66" r="5" fill="#FFF7E8"/>
+          <circle cx="16" cy="24" r="4" fill="#DFBE7B"/>
+          <circle cx="80" cy="24" r="4" fill="#DFBE7B"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pMinang)"/>`;
+      break;
+
+    case 'songket-lombok-subahnale':
+      defs = `
+        <pattern id="pLombok" width="104" height="90" patternUnits="userSpaceOnUse">
+          <rect width="104" height="90" fill="#4E3B54"/>
+          <polygon points="52,4 96,26 96,64 52,86 8,64 8,26" fill="#862921" fill-opacity="0.68" stroke="#E5C687" stroke-width="2.2"/>
+          <polygon points="52,15 84,31 84,59 52,75 20,59 20,31" fill="none" stroke="#FFE3DF" stroke-width="1.3"/>
+          <g transform="translate(52,45)">
+            <polygon points="0,-16 14,0 0,16 -14,0" fill="#E5C687"/>
+            <circle r="5" fill="#4E3B54"/>
+            <circle cx="-20" cy="0" r="3" fill="#FFF6EA"/>
+            <circle cx="20" cy="0" r="3" fill="#FFF6EA"/>
+          </g>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pLombok)"/>`;
+      break;
+
+    case 'songket-bali-sidemen':
+      defs = `
+        <pattern id="pBali" width="100" height="100" patternUnits="userSpaceOnUse">
+          <rect width="100" height="100" fill="#683848"/>
+          <path d="M0 50 H100 M50 0 V100" stroke="#9F7771" stroke-width="1" stroke-dasharray="3 3"/>
+          <g transform="translate(50,50)">
+            <path d="M0,-36 C12,-22 12,-8 0,0 C-12,-8 -12,-22 0,-36 Z" fill="#E3C17E"/>
+            <path d="M0,-36 C12,-22 12,-8 0,0 C-12,-8 -12,-22 0,-36 Z" fill="#FFD0D0" transform="rotate(90)"/>
+            <path d="M0,-36 C12,-22 12,-8 0,0 C-12,-8 -12,-22 0,-36 Z" fill="#E3C17E" transform="rotate(180)"/>
+            <path d="M0,-36 C12,-22 12,-8 0,0 C-12,-8 -12,-22 0,-36 Z" fill="#FFD0D0" transform="rotate(270)"/>
+            <path d="M0,-28 C9,-18 9,-6 0,0 C-9,-6 -9,-18 0,-28 Z" fill="#947D4D" transform="rotate(45)"/>
+            <path d="M0,-28 C9,-18 9,-6 0,0 C-9,-6 -9,-18 0,-28 Z" fill="#947D4D" transform="rotate(135)"/>
+            <path d="M0,-28 C9,-18 9,-6 0,0 C-9,-6 -9,-18 0,-28 Z" fill="#947D4D" transform="rotate(225)"/>
+            <path d="M0,-28 C9,-18 9,-6 0,0 C-9,-6 -9,-18 0,-28 Z" fill="#947D4D" transform="rotate(315)"/>
+            <circle r="8" fill="#FFF7EB" stroke="#683848" stroke-width="2"/>
+          </g>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pBali)"/>`;
+      break;
+
+    case 'songket-sambas-awanberarak':
+      defs = `
+        <pattern id="pSambas" width="112" height="96" patternUnits="userSpaceOnUse">
+          <rect width="112" height="96" fill="#425961"/>
+          <path d="M0 16 H112 M0 80 H112" stroke="#E4C482" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <polygon points="56,22 96,48 56,74 16,48" fill="#5E767E" stroke="#E4C482" stroke-width="2"/>
+          <path d="M36 48 Q46 34 56 48 T76 48" stroke="#FFF8ED" stroke-width="2.6" fill="none"/>
+          <circle cx="56" cy="48" r="4" fill="#E4C482"/>
+          <polygon points="12,48 20,42 20,54" fill="#FFD0D0"/>
+          <polygon points="100,48 92,42 92,54" fill="#FFD0D0"/>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pSambas)"/>`;
+      break;
+
+    case 'songket-riau-tampukmanggis':
+    default:
+      defs = `
+        <pattern id="pRiau" width="96" height="96" patternUnits="userSpaceOnUse">
+          <rect width="96" height="96" fill="#5F2026"/>
+          <polyline points="0,16 16,4 32,16 48,4 64,16 80,4 96,16" fill="none" stroke="#E2C17E" stroke-width="1.8"/>
+          <g transform="translate(48,54)">
+            <rect x="-22" y="-22" width="44" height="44" rx="10" transform="rotate(45)" fill="none" stroke="#E2C17E" stroke-width="2"/>
+            <circle cx="0" cy="-11" r="7" fill="#E2C17E"/>
+            <circle cx="11" cy="0" r="7" fill="#E2C17E"/>
+            <circle cx="0" cy="11" r="7" fill="#E2C17E"/>
+            <circle cx="-11" cy="0" r="7" fill="#E2C17E"/>
+            <circle r="7" fill="#FFF7EB"/>
+            <circle r="3" fill="#5F2026"/>
+          </g>
+        </pattern>`;
+      body = `<rect width="640" height="420" fill="url(#pRiau)"/>`;
+      break;
+  }
+
+  return svgToDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+      <defs>${defs}</defs>
+      ${body}
+    </svg>
+  `);
+}
+
+export const WASTRA_REGION_FILTERS = [
+  { id: 'all', label: 'Semua Daerah (12)' },
+  { id: 'jawa-keraton', label: 'Jawa Keraton (Jogja & Solo)' },
+  { id: 'jawa-pesisir', label: 'Jawa Pesisir & Madura' },
+  { id: 'sumatera-melayu', label: 'Sumatera & Melayu' },
+  { id: 'bali-nusra-kalimantan', label: 'Bali, Lombok & Kalimantan' }
+];
+
+export const REGIONAL_WASTRA_VARIETIES = [
+  // ================= 6 VARIASI KAIN BATIK DAERAH =================
+  {
+    id: 'batik-jogja-kawung',
+    type: 'batik',
+    typeLabel: 'Kain Batik',
+    regionCluster: 'jawa-keraton',
+    city: 'Yogyakarta',
+    province: 'DI Yogyakarta',
+    patternName: 'Batik Kawung & Ceplok Kraton',
+    badge: 'Klasik Filosofis',
+    dominantColors: ['#F6E7D4', '#862921', '#633231'],
+    patternSvg: createRegionalPatternSVG('batik-jogja-kawung'),
+    visualTrait: 'Susunan empat elips buah aren simetris dengan titik cecek presisi di atas dasar putih-krem bersih.',
+    philosophy:
+      'Melambangkan kesucian niat, pengendalian diri, dan harapan agar manusia bermanfaat menyeluruh seperti pohon aren dari akar hingga buahnya.',
+    craftingMethod: 'Batik Tulis / Cap Tembaga Malam Soga Kraton',
+    lokakuApplication:
+      'Digunakan pada Scrunchie Batik Sekar Kawung & Keychain Bunga Mutiara karena kontras krem-maroonnya tampak cerah di rambut maupun tas kanvas.',
+    pairedProductIds: ['scrunchie-batik-kawung', 'scrunchie-batik-sogan'],
+    customizerFabricId: 'batik-klasik'
+  },
+  {
+    id: 'batik-solo-parang',
+    type: 'batik',
+    typeLabel: 'Kain Batik',
+    regionCluster: 'jawa-keraton',
+    city: 'Surakarta (Solo)',
+    province: 'Jawa Tengah',
+    patternName: 'Batik Parang Sogan & Mlinjon',
+    badge: 'Simbol Ketangguhan',
+    dominantColors: ['#EBD3B3', '#633231', '#947D4D'],
+    patternSvg: createRegionalPatternSVG('batik-solo-parang'),
+    visualTrait: 'Garis lereng diagonal 45° menyerupai gulungan ombak samudra berpadu warna cokelat soga keemasan hangat.',
+    philosophy:
+      'Mengajarkan semangat pantang menyerah, kesinambungan perjuangan belajar, dan keteguhan prinsip generasi muda.',
+    craftingMethod: 'Batik Cap & Kombinasi Tulis Pewarnaan Soga Hangat',
+    lokakuApplication:
+      'Menjadi pilihan favorit untuk potongan memanjang pada Keychain Everyday Strap dan Scrunchie bergaya Minimal Local.',
+    pairedProductIds: ['scrunchie-batik-sogan', 'keychain-bunga-nusantara'],
+    customizerFabricId: 'batik-klasik'
+  },
+  {
+    id: 'batik-cirebon-megamendung',
+    type: 'batik',
+    typeLabel: 'Kain Batik',
+    regionCluster: 'jawa-pesisir',
+    city: 'Cirebon',
+    province: 'Jawa Barat',
+    patternName: 'Batik Mega Mendung Pesisir',
+    badge: 'Ikonik Kontemporer',
+    dominantColors: ['#394E56', '#5E767E', '#EBD8C2'],
+    patternSvg: createRegionalPatternSVG('batik-cirebon-megamendung'),
+    visualTrait: 'Lengkung awan berlapis 5–7 gradasi warna biru slate teduh dengan garis kontur tegas.',
+    philosophy:
+      'Awan mendung yang menyejukkan terik matahari—simbol kebijaksanaan, kesabaran emosi, dan pembawa ketenangan.',
+    craftingMethod: 'Batik Pesisir Gradasi Celup Bertingkat',
+    lokakuApplication:
+      'Sangat digemari pelanggan pria maupun wanita (unisex) untuk Keychain Patchwork Dwi-Wastra dan tas ransel kuliah.',
+    pairedProductIds: ['scrunchie-batik-mega-mendung'],
+    customizerFabricId: 'batik-modern'
+  },
+  {
+    id: 'batik-pekalongan-buketan',
+    type: 'batik',
+    typeLabel: 'Kain Batik',
+    regionCluster: 'jawa-pesisir',
+    city: 'Pekalongan',
+    province: 'Jawa Tengah',
+    patternName: 'Batik Buketan & Jlamprang',
+    badge: 'Kota Kreatif UNESCO',
+    dominantColors: ['#FCF1EA', '#9F7771', '#FFD0D0'],
+    patternSvg: createRegionalPatternSVG('batik-pekalongan-buketan'),
+    visualTrait: 'Rangkaian buket bunga mekar berpadu titik geometris Jlamprang dalam rona dusty rose, pink pastel, dan olive.',
+    philosophy:
+      'Mencerminkan keceriaan, keterbukaan budaya maritim, serta mekarnya harapan manis di masa muda.',
+    craftingMethod: 'Batik Pesisir Kaya Isen-Isen Flora Halus',
+    lokakuApplication:
+      'Inspirasi utama karakter gaya "Cute & Playful" Lokaku pada Keychain Bunga 6 Kelopak berinti mutiara.',
+    pairedProductIds: ['keychain-bunga-nusantara', 'keychain-floral-bow'],
+    customizerFabricId: 'batik-modern'
+  },
+  {
+    id: 'batik-lasem-tiganegeri',
+    type: 'batik',
+    typeLabel: 'Kain Batik',
+    regionCluster: 'jawa-pesisir',
+    city: 'Lasem, Rembang',
+    province: 'Jawa Tengah',
+    patternName: 'Batik Tiga Negeri & Latohan',
+    badge: 'Harmoni Akulturasi',
+    dominantColors: ['#7D221C', '#5A4A60', '#EBD8C2'],
+    patternSvg: createRegionalPatternSVG('batik-lasem-tiganegeri'),
+    visualTrait: 'Merah maroon pekat khas Lasem ("getih pithik") berpadu ungu plum dan untaian buah latohan (anggur laut).',
+    philosophy:
+      'Bukti indah kerukunan akulturasi budaya Jawa dan Tionghoa pesisir selama berabad-abad dalam sehelai kain.',
+    craftingMethod: 'Pewarnaan Berlapis Merah Lasem, Biru Nila, & Soga',
+    lokakuApplication:
+      'Memberikan rona maroon mendalam yang menjadi warna identitas utama (--maroon-primary #862921) brand Lokaku.',
+    pairedProductIds: ['keychain-floral-bow', 'bundle-lokaku-keychain-set'],
+    customizerFabricId: 'batik-klasik'
+  },
+  {
+    id: 'batik-madura-gentongan',
+    type: 'batik',
+    typeLabel: 'Kain Batik',
+    regionCluster: 'jawa-pesisir',
+    city: 'Tanjung Bumi, Madura',
+    province: 'Jawa Timur',
+    patternName: 'Batik Gentongan & Belah Ketupat',
+    badge: 'Bold & Ekspresif',
+    dominantColors: ['#2A1515', '#862921', '#947D4D'],
+    patternSvg: createRegionalPatternSVG('batik-madura-gentongan'),
+    visualTrait: 'Tarikan garis tegas berani dengan kontras gelap-terang tinggi antara espresso tua, merah marun, dan krem.',
+    philosophy:
+      'Melambangkan ketegasan sikap, keberanian merantau, dan karakter jujur apa adanya.',
+    craftingMethod: 'Rendam Warna Gentong Gerabah Tradisional',
+    lokakuApplication:
+      'Cocok untuk lini gaya "Streetwear Culture" Lokaku—tampil standout saat dikaitkan pada celana denim atau tas hitam.',
+    pairedProductIds: ['scrunchie-batik-mega-mendung', 'bundle-lokaku-keychain-set'],
+    customizerFabricId: 'mix-batik-songket'
+  },
+
+  // ================= 6 VARIASI KAIN SONGKET DAERAH =================
+  {
+    id: 'songket-palembang-lepus',
+    type: 'songket',
+    typeLabel: 'Kain Songket',
+    regionCluster: 'sumatera-melayu',
+    city: 'Palembang',
+    province: 'Sumatera Selatan',
+    patternName: 'Songket Lepus & Bungo Pacik',
+    badge: 'Ratu Segala Kain',
+    dominantColors: ['#7B211B', '#D9B772', '#FFF4DF'],
+    patternSvg: createRegionalPatternSVG('songket-palembang-lepus'),
+    visualTrait: 'Permukaan kain merah maroon Sriwijaya yang diselimuti tenunan geometris benang emas rapat dan bunga bintang.',
+    philosophy:
+      'Melambangkan kemuliaan budi, kejayaan peradaban, serta keramahan tulus dalam menyambut sahabat.',
+    craftingMethod: 'Tenun Sungkit Benang Emas & Kapas Pilihan',
+    lokakuApplication:
+      'Digunakan pada Scrunchie Songket Mahkota Emas (dilengkapi furing dalam lembut) & Paket Gift SOS Bag.',
+    pairedProductIds: ['scrunchie-songket-gold-maroon', 'keychain-songket-gold-maroon'],
+    customizerFabricId: 'songket-palembang'
+  },
+  {
+    id: 'songket-minang-pucukrebung',
+    type: 'songket',
+    typeLabel: 'Kain Songket',
+    regionCluster: 'sumatera-melayu',
+    city: 'Pandai Sikek & Silungkang',
+    province: 'Sumatera Barat',
+    patternName: 'Songket Pucuk Rebung & Sajamba',
+    badge: 'Falsafah Alam Minang',
+    dominantColors: ['#2E1617', '#DFBE7B', '#862921'],
+    patternSvg: createRegionalPatternSVG('songket-minang-pucukrebung'),
+    visualTrait: 'Siluet segitiga bertingkat menyerupai tunas bambu emas yang berdiri tegak di atas dasar hitam-espresso.',
+    philosophy:
+      '"Berguna sejak muda (rebung) hingga dewasa (bambu)"—simbol anak muda yang tumbuh berdaya guna tanpa melupakan akar adat.',
+    craftingMethod: 'Tenun Tangan Panta / Gedogan Benang Makao Emas',
+    lokakuApplication:
+      'Pola segitiga vertikalnya sangat presisi ketika dibentuk menjadi Keychain Everyday Wastra Tag Lokaku.',
+    pairedProductIds: ['keychain-multifungsi-songket', 'scrunchie-songket-emerald'],
+    customizerFabricId: 'songket-palembang'
+  },
+  {
+    id: 'songket-riau-tampukmanggis',
+    type: 'songket',
+    typeLabel: 'Kain Songket',
+    regionCluster: 'sumatera-melayu',
+    city: 'Pekanbaru & Siak',
+    province: 'Riau & Kepulauan Melayu',
+    patternName: 'Songket Tampuk Manggis & Siku Keluang',
+    badge: 'Simbol Kejujuran',
+    dominantColors: ['#5F2026', '#E2C17E', '#FFF7EB'],
+    patternSvg: createRegionalPatternSVG('songket-riau-tampukmanggis'),
+    visualTrait: 'Medali kelopak tampuk buah manggis di dalam bingkai belah ketupat dengan tepian zig-zag siku keluang.',
+    philosophy:
+      'Pada buah manggis, jumlah kelopak tampuk di luar selalu sama dengan jumlah isi putih di dalamnya—lambang kejujuran antara ucapan dan hati.',
+    craftingMethod: 'Tenun Melayu Benang Emas Berpola Simetris',
+    lokakuApplication:
+      'Motif medali tengahnya menjadi fokus visual elegan pada potongan tengah strap gantungan kunci & suvenir wisuda.',
+    pairedProductIds: ['keychain-songket-emerald-gold', 'scrunchie-songket-royal-purple'],
+    customizerFabricId: 'songket-palembang'
+  },
+  {
+    id: 'songket-lombok-subahnale',
+    type: 'songket',
+    typeLabel: 'Kain Songket',
+    regionCluster: 'bali-nusra-kalimantan',
+    city: 'Desa Sukarara, Lombok',
+    province: 'Nusa Tenggara Barat',
+    patternName: 'Songket Subahnale Sasak',
+    badge: 'Kriya Penuh Syukur',
+    dominantColors: ['#4E3B54', '#862921', '#E5C687'],
+    patternSvg: createRegionalPatternSVG('songket-lombok-subahnale'),
+    visualTrait: 'Kisi geometris segi enam (heksagonal) padat menyerupai sarang lebah berisi ragam flora dalam warna plum, maroon, dan emas.',
+    philosophy:
+      'Konon keindahannya membuat penenun berdecak mengucap "Subhanallah" saat kain selesai ditenun—simbol rasa syukur atas ketekunan.',
+    craftingMethod: 'Tenun Alat Tradisional Sesek Khas Suku Sasak',
+    lokakuApplication:
+      'Menginspirasi perpaduan warna Plum Accent (#5A4A60) pada koleksi Patchwork & syal maskot Cuppa!',
+    pairedProductIds: ['scrunchie-songket-royal-purple', 'bundle-lokaku-keychain-set'],
+    customizerFabricId: 'mix-batik-songket'
+  },
+  {
+    id: 'songket-bali-sidemen',
+    type: 'songket',
+    typeLabel: 'Kain Songket',
+    regionCluster: 'bali-nusra-kalimantan',
+    city: 'Sidemen, Karangasem',
+    province: 'Bali',
+    patternName: 'Songket Sidemen Patra Sari',
+    badge: 'Estetika Harmoni Bali',
+    dominantColors: ['#683848', '#9F7771', '#E3C17E'],
+    patternSvg: createRegionalPatternSVG('songket-bali-sidemen'),
+    visualTrait: 'Mandala kelopak teratai delapan penjuru berpadu warna dusty rose, berry plum, dan benang emas hangat.',
+    philosophy:
+      'Merefleksikan keseimbangan hidup Tri Hita Karana—harmoni antara manusia, sesama, dan keindahan alam semesta.',
+    craftingMethod: 'Tenun Cagcag Tradisional Bali dengan Pakan Warna Beragam',
+    lokakuApplication:
+      'Menghadirkan nuansa feminin anggun untuk kado sahabat pada varian Premium Local & Cute Playful.',
+    pairedProductIds: ['scrunchie-songket-emerald', 'bundle-lokaku-keychain-set'],
+    customizerFabricId: 'songket-palembang'
+  },
+  {
+    id: 'songket-sambas-awanberarak',
+    type: 'songket',
+    typeLabel: 'Kain Songket',
+    regionCluster: 'bali-nusra-kalimantan',
+    city: 'Sambas',
+    province: 'Kalimantan Barat',
+    patternName: 'Songket Sambas Awan Berarak',
+    badge: 'Permata Borneo',
+    dominantColors: ['#425961', '#5E767E', '#E4C482'],
+    patternSvg: createRegionalPatternSVG('songket-sambas-awanberarak'),
+    visualTrait: 'Perpaduan warna biru-hijau sungai (slate) dengan belah ketupat benang emas dan gelombang awan berarak lembut.',
+    philosophy:
+      'Melambangkan persaudaraan yang teduh, keluwesan beradaptasi di perantauan, dan kemakmuran bersama.',
+    craftingMethod: 'Tenun Lungsin Tambahan Tiga Dimensi Khas Sambas',
+    lokakuApplication:
+      'Memberikan alternatif warna sejuk (cool-tone) bagi pencinta Songket yang menyukai nuansa biru-emas modern.',
+    pairedProductIds: ['keychain-songket-emerald-gold', 'keychain-multifungsi-songket'],
+    customizerFabricId: 'mix-batik-songket'
+  }
+];
+
+/**
+ * Product Craftsmanship & Material Anatomy (Connecting Wastra Knowledge -> Actual Lokaku Products)
+ */
+export const PRODUCT_CRAFT_ANATOMY = [
+  {
+    id: 'anat-scrunchie',
+    icon: 'sparkles',
+    badge: 'Anatomi Scrunchie Lokaku',
+    title: 'Nyaman di Rambut Tanpa Merusak Serat Wastra',
+    subtitle: 'Dirancang khusus untuk pemakaian 8+ jam kuliah, kerja, maupun kondangan.',
+    points: [
+      'Lapisan Luar Kurasi: Potongan kain Batik katun primisima adem atau tenun Songket pilihan dengan rasio kerut 2.4x agar gelombang lipit bervolume penuh.',
+      'Rahasia Furing Halus (Varian Songket): Bagian dalam Scrunchie Songket dilapisi kain pelindung lembut agar tekstur benang emas tidak tersangkut di helaian rambut.',
+      'Inti Karet Pipih Anti-Pusing: Menggunakan elastic band lebar berkualitas yang mencengkeram mantap dalam 2–3 ikatan tanpa menarik kulit kepala.'
+    ],
+    ctaText: 'Lihat Koleksi Scrunchie',
+    ctaHref: 'index.html#katalog'
+  },
+  {
+    id: 'anat-keychain-flower',
+    icon: 'flower-2',
+    badge: 'Anatomi Keychain Bunga Mutiara',
+    title: 'Konstruksi 6 Kelopak Kokoh & Jahit Kunci Ganda',
+    subtitle: 'Bukan sekadar tempelan lem—dibuat tahan guncangan di tas maupun kunci harian.',
+    points: [
+      'Teknik Lipat Kelopak Presisi: Enam kelopak kain Batik dipilih pada titik motif terbaik lalu diserut melingkar dengan benang nilon ekstra kuat.',
+      'Inti Mutiara Jahit Silang: Mutiara putih di pusat bunga dijahit tembus mengunci ke dasar kain (bukan hanya lem bakar) sehingga tidak mudah lepas.',
+      'Hardware Lobster Clasp Putar 360°: Kait logam warna emas berkilau yang mudah dipasang ke resleting tas, totebag, pouch, hingga gantungan kunci motor.'
+    ],
+    ctaText: 'Custom Keychain Bunga',
+    ctaHref: 'index.html#custom-studio'
+  },
+  {
+    id: 'anat-keychain-strap',
+    icon: 'key-round',
+    badge: 'Anatomi Everyday Tag & Patchwork',
+    title: 'Tegas, Unisex, & Zero-Waste Artisan Cut',
+    subtitle: 'Mengubah setiap sentimeter kain berharga menjadi aksesoris berkarakter.',
+    points: [
+      'Lapisan Interfacing Dalam: Strap kain Songket & Batik diperkuat lapisan pengeras kain di bagian dalam agar bentuk tag tetap tegak dan tidak mudah kusut.',
+      'Pola Zero-Waste Dwi-Wastra: Potongan kain sisa pola Scrunchie dikurasi ulang secara estetis menjadi edisi Layered Patchwork yang tiada duanya.',
+      'Jahit Tepi Rapi (Edge-Lock): Menjaga tepi benang tenun Songket tetap rapat dan awet dipakai bertahun-tahun.'
+    ],
+    ctaText: 'Eksplorasi Mode 3D',
+    ctaHref: 'index.html#showcase-3d'
+  },
+  {
+    id: 'anat-packaging-qr',
+    icon: 'qr-code',
+    badge: 'Ekosistem Kemasan & Tag QR Phygital',
+    title: 'Harga Satuan Ramah Pelajar, Paket Kado Siap Berikan',
+    subtitle: 'Strategi dua lapis kemasan cerdas yang sama-sama menyertakan edukasi budaya.',
+    points: [
+      'Satuan Hemat (1–3 pcs): Dikemas bersih dalam Plastik OPP tebal + Die-Cut Backing Card ilustrasi Cuppa + Tag QR Budaya agar harga tetap ramah di kantong.',
+      'Paket Hadiah (4–5 pcs): Otomatis dikemas dalam Kraft SOS Bag ramah lingkungan + Pita Satin Dusty Rose + Hangtag Bulat QR + Kartu Cerita Wastra.',
+      'Jembatan Digital QR: Sekali pindai dari kemasan langsung mengarahkan pembeli ke halaman Ensiklopedia ini sesuai jenis kain produknya!'
+    ],
+    ctaText: 'Coba Simulasi Scan QR',
+    ctaHref: '#simulasi-qr'
+  }
+];
+
+/**
+ * Technical Comparison Matrix: Batik vs Songket in Lokaku Products
+ */
+export const WASTRA_COMPARISON_ROWS = [
+  {
+    aspect: 'Teknik Pembuatan Asli',
+    batik: 'Rintang warna menggunakan malam (lilin hangat) lewat canting tulis atau cap tembaga.',
+    songket: 'Tenun tangan dengan teknik menyungkit benang dasar untuk menyelipkan benang emas/perak.'
+  },
+  {
+    aspect: 'Karakter & Tekstur Kain',
+    batik: 'Permukaan halus, rata, ringan, menyerap keringat, dan motif tampak jelas di kedua sisi.',
+    songket: 'Bertekstur timbul 3D pada bagian benang emas, berkilau mewah saat terkena cahaya, lebih berstruktur.'
+  },
+  {
+    aspect: 'Kesan Gaya di Produk Lokaku',
+    batik: 'Kasual, manis, artsy, cocok untuk gaya ngampus, ngantor, dan hangout harian.',
+    songket: 'Anggun, berkelas, standout untuk acara spesial, kondangan modern, maupun hampers hadiah.'
+  },
+  {
+    aspect: 'Perlakuan Jahit Khusus Tim Lokaku',
+    batik: 'Dipotong mengikuti sumbu simetri bunga/kawung agar motif tetap utuh saat berkerut.',
+    songket: 'Ditambahkan lapisan furing pelindung dalam & pengunci tepi ekstra agar benang emas tidak terurai.'
+  },
+  {
+    aspect: 'Perawatan Utama',
+    batik: 'Cuci celup lembut suhu ruang (handwash singkat), jemur di tempat teduh berangin.',
+    songket: 'Cukup spot-clean dengan kain lembap halus tanpa disikat/diperas, simpan di tempat kering.'
+  }
+];

@@ -592,19 +592,21 @@ export function initScrollReveals() {
     }
   });
 
-  // Cultural Education Hub
-  window.gsap.from(['.cuppa-guide-card', '.edu-tabs', '.edu-overview'], {
-    y: 26,
-    opacity: 0,
-    duration: 0.72,
-    stagger: 0.1,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: '#edukasi',
-      start: 'top 82%',
-      once: true
-    }
-  });
+  // Cultural Education Gateway Section
+  const eduGateway = document.querySelector('.edu-gateway');
+  if (eduGateway) {
+    window.gsap.from(eduGateway, {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#edukasi',
+        start: 'top 82%',
+        once: true
+      }
+    });
+  }
 
   // Brand Story & SDG Impact Badges
   window.gsap.from('.story-card', {

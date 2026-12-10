@@ -1,49 +1,33 @@
 /**
- * LOKAKU ("Lokal Milikku") — Bento Grid Catalog, Animated Filter, Product Modal & 2.2x Fabric Loupe
- * Pure ES6 Module — Seamless Fallback Alternatives When Local Studio Photos Are Not Yet Uploaded
+ * LOKAKU ("Lokal Milikku") — Bento Grid Catalog, Animated Filter, Product Modal,
+ * Gallery Thumbnails & 2.4x Fabric Loupe
+ * Pure ES6 Module — Real studio photos from assets/images/katalog/ with graceful fallbacks.
  */
 
 import {
   PRODUCTS,
   BRAND_LINKS,
+  CULTURAL_DATA,
+  PACKAGING_HIGHLIGHT,
   formatRupiah,
-  applyImageFallback
+  assetUrl
 } from './data.js';
 
-const LOUPE_ZOOM = 2.2;
-const assetAvailabilityCache = new Map();
+const LOUPE_ZOOM = 2.4;
 
-/**
- * Quietly verify if a local image exists on the server so we load crisp SVG/Mockup alternatives
- * first without triggering broken icons or console 404 noise.
- */
-async function resolveAvailableAsset(primaryPath, secondaryPath, fallbackDataUri) {
-  const checkSingle = async (path) => {
-    if (!path) return false;
-    if (path.startsWith('data:')) return true;
-    if (typeof window === 'undefined' || window.location.protocol === 'file:') return false;
-    if (assetAvailabilityCache.has(path)) return assetAvailabilityCache.get(path);
+/* --------------------------------------------------------------------------
+   HELPERS
+   -------------------------------------------------------------------------- */
 
-    try {
-      const res = await fetch(path, { method: 'HEAD', cache: 'force-cache' });
-      const contentType = res.headers.get('content-type') || '';
-      const ok = res.ok && !contentType.includes('text/html');
-      assetAvailabilityCache.set(path, ok);
-      return ok;
-    } catch {
-      assetAvailabilityCache.set(path, false);
-      return false;
-    }
-  };
+/** Escape text before injecting into innerHTML templates */
+const esc = (value = '') =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 
-  if (await checkSingle(primaryPath)) return primaryPath;
-  if (secondaryPath && (await checkSingle(secondaryPath))) return secondaryPath;
-  return fallbackDataUri;
-}
-
-/**
- * Determine if a product matches the active filter pill
- */
+/** Determine if a product matches the active filter pill */
 function matchesFilter(product, filterValue) {
   if (!filterValue || filterValue === 'all') return true;
   if (product.category === filterValue) return true;
@@ -52,8 +36,49 @@ function matchesFilter(product, filterValue) {
   return false;
 }
 
+/** Look up the cultural motif linked to a product */
+function findMotif(product) {
+  const fabric = CULTURAL_DATA[product?.eduId];
+  if (!fabric) return null;
+  return fabric.motifs.find((m) => m.id === product.motifKey) || null;
+}
+
+/** Unique gallery list (gallery photos first, fabric close-up appended if not already present) */
+function buildGalleryList(product) {
+  const list = [...(product.gallery || []), product.image, product.fabricTexture].filter(Boolean);
+  return [...new Set(list)];
+}
+
+/** Human-friendly label for each gallery thumbnail */
+function labelForGalleryItem(path, index, product) {
+  if (index === 0) return 'Produk';
+  if (/packaging|kemasan/i.test(path)) return 'Kemasan';
+  if (path === product.fabricTexture || /^(Batik|Songket) –/.test(path.split('/').pop())) {
+    return 'Motif Kain';
+  }
+  return 'Detail';
+}
+
 /**
- * Initialize Bento Grid Catalog, Category/Fabric Filters, Product Detail Modal & 2.2x Fabric Loupe
+ * Graceful fallback: if a real photo is missing, swap to the product's SVG card
+ * and mark its wrapper so CSS can show a subtle "foto segera hadir" note.
+ */
+function attachPhotoFallback(imgEl, product, wrapperEl = null) {
+  if (!imgEl) return;
+  imgEl.onerror = () => {
+    imgEl.onerror = null;
+    imgEl.src = product.fallbackImage;
+    imgEl.classList.add('is-fallback-visual');
+    wrapperEl?.classList.add('is-missing-photo');
+  };
+}
+
+/* --------------------------------------------------------------------------
+   INIT
+   -------------------------------------------------------------------------- */
+
+/**
+ * Initialize Bento Grid Catalog, Filters, Packaging Banner, Product Detail Modal & 2.4x Fabric Loupe
  */
 export function initCatalog(helpers = {}) {
   const {
@@ -79,9 +104,13 @@ export function initCatalog(helpers = {}) {
     currentFilter = filterKey;
     const items = PRODUCTS.filter((p) => matchesFilter(p, filterKey));
 
-    // Asymmetric 12-col spans on "all", clean even grid when filtered
     gridEl.classList.toggle('is-filtered', filterKey !== 'all');
     gridEl.innerHTML = '';
+
+    if (!items.length) {
+      gridEl.innerHTML = `<p class="bento-grid__empty">Belum ada produk untuk filter ini.</p>`;
+      return;
+    }
 
     items.forEach((product) => {
       const card = document.createElement('article');
@@ -92,36 +121,37 @@ export function initCatalog(helpers = {}) {
       card.setAttribute('aria-label', `Buka detail ${product.name}`);
       card.dataset.productId = product.id;
 
-      // Immediate alternative image (hero-mockup.jpg for bundle, or crisp SVG product card)
-      const initialImgSrc = product.secondaryLocalImage || product.fallbackImage;
-      const fabricPillClass = product.fabric === 'Songket' ? 'pill--gold' : 'pill--slate';
-      const fabricBadgeText =
-        product.fabricTags && product.fabricTags.length > 1
-          ? 'Batik & Songket'
-          : product.fabric;
+      const fabricPillClass =
+        product.fabric === 'Songket'
+          ? 'pill--gold'
+          : product.fabric === 'Batik & Songket'
+            ? 'pill--plum'
+            : 'pill--slate';
 
       card.innerHTML = `
         <div class="card-glare" aria-hidden="true"></div>
         <div class="bento-card__media">
           <img
-            src="${initialImgSrc}"
-            alt="${product.name}"
+            src="${assetUrl(product.image)}"
+            alt="${esc(product.name)}"
             class="bento-card__img"
             loading="lazy"
+            decoding="async"
           />
+          <span class="bento-card__missing-note" aria-hidden="true">Foto produk segera hadir</span>
           <div class="bento-card__badges">
-            <span class="pill pill--cream">${product.badge}</span>
-            <span class="pill ${fabricPillClass}">${fabricBadgeText}</span>
+            <span class="pill pill--cream">${esc(product.badge)}</span>
+            <span class="pill ${fabricPillClass}">${esc(product.fabric)}</span>
           </div>
         </div>
         <div class="bento-card__body">
           <div class="bento-card__meta">
-            <span>${product.category}</span>
+            <span>${esc(product.category)}</span>
             <span>•</span>
-            <span>${product.style}</span>
+            <span>${esc(product.series)}</span>
           </div>
-          <h3 class="bento-card__title">${product.name}</h3>
-          <p class="bento-card__desc">${product.shortDesc}</p>
+          <h3 class="bento-card__title">${esc(product.name)}</h3>
+          <p class="bento-card__desc">${esc(product.shortDesc)}</p>
           <div class="bento-card__footer">
             <strong class="bento-card__price">${formatRupiah(product.price)}</strong>
             <span class="btn btn--primary btn--sm">
@@ -132,16 +162,10 @@ export function initCatalog(helpers = {}) {
         </div>
       `;
 
-      const imgEl = card.querySelector('.bento-card__img');
-      applyImageFallback(imgEl, product.fallbackImage);
-
-      // Upgrade seamlessly if primary local product photo exists
-      resolveAvailableAsset(product.image, product.secondaryLocalImage, product.fallbackImage).then(
-        (bestSrc) => {
-          if (imgEl && bestSrc && imgEl.src !== bestSrc) {
-            imgEl.src = bestSrc;
-          }
-        }
+      attachPhotoFallback(
+        card.querySelector('.bento-card__img'),
+        product,
+        card.querySelector('.bento-card__media')
       );
 
       const openDetail = () => openProductModal(product);
@@ -201,12 +225,27 @@ export function initCatalog(helpers = {}) {
   }
 
   /* ------------------------------------------------------------------------
-     3. PRODUCT DETAIL MODAL & CONVERSION LINKS
+     3. PACKAGING HIGHLIGHT BANNER IMAGE (safe-encoded path + fallback)
+     ------------------------------------------------------------------------ */
+  const packagingImg = document.getElementById('packaging-highlight-img');
+  if (packagingImg && PACKAGING_HIGHLIGHT?.image) {
+    packagingImg.src = assetUrl(PACKAGING_HIGHLIGHT.image);
+    packagingImg.onerror = () => {
+      packagingImg.onerror = null;
+      packagingImg.closest('.packaging-highlight__media')?.classList.add('is-missing-photo');
+      packagingImg.removeAttribute('src');
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     4. PRODUCT DETAIL MODAL, GALLERY & CONVERSION LINKS
      ------------------------------------------------------------------------ */
   const modalImg = document.getElementById('modal-product-img');
+  const modalThumbs = document.getElementById('modal-gallery-thumbs');
   const modalCategory = document.getElementById('modal-product-category');
   const modalFabric = document.getElementById('modal-product-fabric');
   const modalStyle = document.getElementById('modal-product-style');
+  const modalSeries = document.getElementById('modal-product-series');
   const modalTitle = document.getElementById('modal-product-title');
   const modalPrice = document.getElementById('modal-product-price');
   const modalDesc = document.getElementById('modal-product-desc');
@@ -218,6 +257,7 @@ export function initCatalog(helpers = {}) {
 
   const btnShopee = document.getElementById('modal-btn-shopee');
   const btnWa = document.getElementById('modal-btn-wa');
+  const btn3d = document.getElementById('modal-btn-3d');
   const btnLearnFabric = document.getElementById('modal-btn-learn-fabric');
   const learnFabricLabel = document.getElementById('modal-learn-fabric-label');
 
@@ -225,38 +265,95 @@ export function initCatalog(helpers = {}) {
   const loupeLens = document.getElementById('fabric-loupe-lens');
   const btnToggleLoupe = document.getElementById('btn-toggle-loupe');
 
-  async function openProductModal(product) {
+  /** Current image shown in the loupe stage (encoded URL) */
+  let activeImageUrl = '';
+
+  const setLoupeSource = (url) => {
+    if (loupeLens) loupeLens.style.backgroundImage = url ? `url("${url}")` : 'none';
+  };
+
+  /** Switch the main modal image (and loupe source) to a gallery item */
+  const setActiveGalleryImage = (rawPath, product) => {
+    if (!modalImg) return;
+    const url = assetUrl(rawPath);
+    activeImageUrl = url;
+    modalImg.classList.remove('is-fallback-visual');
+
+    modalImg.onerror = () => {
+      modalImg.onerror = null;
+      modalImg.src = product.fallbackImage;
+      modalImg.classList.add('is-fallback-visual');
+      activeImageUrl = product.fallbackImage;
+      setLoupeSource(product.fabricTextureFallback || product.fallbackImage);
+    };
+
+    modalImg.src = url;
+    modalImg.alt = `${product.name} — ${labelForGalleryItem(rawPath, buildGalleryList(product).indexOf(rawPath), product)}`;
+    setLoupeSource(url);
+
+    modalThumbs?.querySelectorAll('.gallery-thumb').forEach((t) => {
+      const isActive = t.dataset.src === rawPath;
+      t.classList.toggle('is-active', isActive);
+      t.setAttribute('aria-pressed', String(isActive));
+    });
+  };
+
+  const renderGalleryThumbs = (product) => {
+    if (!modalThumbs) return;
+    const list = buildGalleryList(product);
+    modalThumbs.innerHTML = '';
+    modalThumbs.hidden = list.length < 2;
+
+    list.forEach((rawPath, idx) => {
+      const label = labelForGalleryItem(rawPath, idx, product);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gallery-thumb';
+      btn.dataset.src = rawPath;
+      btn.setAttribute('aria-label', `Lihat foto ${label}`);
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = `
+        <img src="${assetUrl(rawPath)}" alt="" loading="lazy" decoding="async" />
+        <span class="gallery-thumb__label">${esc(label)}</span>
+      `;
+      const thumbImg = btn.querySelector('img');
+      thumbImg.onerror = () => {
+        thumbImg.onerror = null;
+        thumbImg.src = product.fallbackImage;
+      };
+      btn.addEventListener('click', () => setActiveGalleryImage(rawPath, product));
+      modalThumbs.appendChild(btn);
+    });
+  };
+
+  function openProductModal(product) {
     activeProduct = product;
     loupePinnedMobile = false;
     loupeStage?.classList.remove('is-loupe-visible');
     btnToggleLoupe?.setAttribute('aria-pressed', 'false');
     btnToggleLoupe?.classList.remove('is-active');
 
-    // Populate Badges & Copy
+    // Badges & Copy
     if (modalCategory) modalCategory.textContent = product.category;
     if (modalFabric) {
-      const label =
-        product.fabricTags && product.fabricTags.length > 1
-          ? 'Batik & Songket'
-          : `Kain ${product.fabric}`;
-      modalFabric.textContent = label;
-      modalFabric.className = `pill ${product.fabric === 'Songket' ? 'pill--gold' : 'pill--slate'}`;
+      modalFabric.textContent =
+        product.fabric === 'Batik & Songket' ? 'Batik & Songket' : `Kain ${product.fabric}`;
+      modalFabric.className = `pill ${product.fabric === 'Songket' ? 'pill--gold' : product.fabric === 'Batik & Songket' ? 'pill--plum' : 'pill--slate'}`;
     }
     if (modalStyle) modalStyle.textContent = product.style;
+    if (modalSeries) modalSeries.textContent = `${product.series} • ${product.badge}`;
     if (modalTitle) modalTitle.textContent = product.name;
     if (modalPrice) modalPrice.textContent = formatRupiah(product.price);
-    if (modalDesc) modalDesc.textContent = product.shortDesc;
+    if (modalDesc) modalDesc.textContent = product.fullDesc || product.shortDesc;
 
-    // Populate Craftsmanship & Packaging Specs
+    // Specs (material, komponen, ukuran, kemasan)
     if (specMaterial) specMaterial.textContent = product.specs?.material || '-';
-    if (specHardware) specHardware.textContent = product.specs?.hardware || '-';
-    if (specDimensions) specDimensions.textContent = product.specs?.dimensions || '-';
-    if (specPackaging) specPackaging.textContent = product.specs?.packaging || '-';
+    if (specHardware) specHardware.textContent = product.specs?.komponen || '-';
+    if (specDimensions) specDimensions.textContent = product.specs?.ukuran || '-';
+    if (specPackaging) specPackaging.textContent = product.specs?.kemasan || '-';
 
-    // Direct Shopee CTA
-    if (btnShopee) {
-      btnShopee.setAttribute('href', product.shopeeUrl || BRAND_LINKS.shopee);
-    }
+    // Shopee CTA
+    btnShopee?.setAttribute('href', product.shopeeUrl || BRAND_LINKS.shopee);
 
     // Pre-formatted Polite Indonesian WhatsApp Inquiry CTA
     if (btnWa) {
@@ -264,10 +361,11 @@ export function initCatalog(helpers = {}) {
         `Halo Kak Admin Lokaku! 👋`,
         `Saya tertarik dengan produk di website Lokaku:`,
         `• Produk: *${product.name}*`,
+        `• Seri: ${product.series}`,
         `• Kategori / Kain: ${product.category} (${product.fabric})`,
         `• Harga Katalog: ${formatRupiah(product.price)}`,
         ``,
-        `Apakah stok motif untuk produk ini masih tersedia Kak? Terima kasih! 🙏`
+        `Apakah stok untuk produk ini masih tersedia Kak? Terima kasih! 🙏`
       ].join('\n');
       btnWa.setAttribute(
         'href',
@@ -275,78 +373,75 @@ export function initCatalog(helpers = {}) {
       );
     }
 
-    // Cultural Education Deep Link Button
+    // 3D Showcase shortcut (only when the product has a matching 3D model)
+    if (btn3d) btn3d.hidden = !product.model3dId;
+
+    // Motif deep link label
     if (learnFabricLabel) {
-      const fabricTitle = product.eduId === 'songket' ? 'Kain Songket' : 'Kain Batik';
-      learnFabricLabel.textContent = `Pelajari Filosofi ${fabricTitle} Produk Ini`;
+      const motif = findMotif(product);
+      const fabricTitle = product.eduId === 'songket' ? 'Songket' : 'Batik';
+      learnFabricLabel.textContent = motif
+        ? `Pelajari Cerita Motif Ini: ${motif.name}`
+        : `Pelajari Cerita Kain ${fabricTitle} Produk Ini`;
     }
 
-    // Set Modal Main Visual (Alternative first, upgrade if local photo exists)
-    if (modalImg) {
-      modalImg.src = product.secondaryLocalImage || product.fallbackImage;
-      modalImg.alt = product.name;
-      applyImageFallback(modalImg, product.fallbackImage);
-
-      resolveAvailableAsset(product.image, product.secondaryLocalImage, product.fallbackImage).then(
-        (resolvedImg) => {
-          if (activeProduct?.id === product.id && modalImg) {
-            modalImg.src = resolvedImg;
-          }
-        }
-      );
-    }
-
-    // Set 2.2x Fabric Loupe Texture (High-res SVG weave alternative first, upgrade if kain-*.jpg exists)
-    if (loupeLens) {
-      loupeLens.style.backgroundImage = `url("${product.fabricTextureFallback}")`;
-      resolveAvailableAsset(product.fabricTexture, null, product.fabricTextureFallback).then(
-        (resolvedTex) => {
-          if (activeProduct?.id === product.id && loupeLens) {
-            loupeLens.style.backgroundImage = `url("${resolvedTex}")`;
-          }
-        }
-      );
-    }
+    // Gallery + main visual
+    renderGalleryThumbs(product);
+    setActiveGalleryImage(buildGalleryList(product)[0] || product.image, product);
 
     openModal('product-modal');
   }
 
-  // "Pelajari Kain Produk Ini" closes modal & smoothly scrolls to matching fabric in #edukasi
-  btnLearnFabric?.addEventListener('click', () => {
-    const targetEduId = activeProduct?.eduId || 'batik';
+  // "Lihat di 3D Showcase" → close modal, scroll to the stage and activate that exact model
+  btn3d?.addEventListener('click', () => {
+    const mode = activeProduct?.model3dId;
+    if (!mode) return;
     closeModal('product-modal');
-
-    // Notify edukasi.js (Chunk 4) via custom event + trigger matching tab button directly
-    window.dispatchEvent(
-      new CustomEvent('lokaku:select-fabric', { detail: { fabric: targetEduId } })
-    );
-    const matchingTab = document.querySelector(`[data-edu-tab="${targetEduId}"]`);
-    matchingTab?.click();
-
+    smoothScrollTo('#showcase-3d');
     setTimeout(() => {
-      smoothScrollTo('#edukasi');
-    }, 120);
+      const modeBtn = document.querySelector(`.mode-btn[data-3d-mode="${mode}"]`);
+      if (modeBtn && !modeBtn.classList.contains('is-active')) modeBtn.click();
+    }, 420);
+  });
+
+  // "Pelajari Cerita Motif Ini" → Ensiklopedia Wastra with matching tab + motif chip pre-selected
+  btnLearnFabric?.addEventListener('click', () => {
+    const params = new URLSearchParams({
+      kain: activeProduct?.eduId || 'batik',
+      motif: activeProduct?.motifKey || '',
+      produk: activeProduct?.id || ''
+    });
+    closeModal('product-modal');
+    window.location.href = `edukasi.html?${params.toString()}#ensiklopedia-inti`;
   });
 
   /* ------------------------------------------------------------------------
-     4. INTERACTIVE 2.2x FABRIC LOUPE MAGNIFIER (DESKTOP HOVER + MOBILE DRAG)
+     5. INTERACTIVE 2.4x FABRIC LOUPE (DESKTOP HOVER + MOBILE DRAG)
+     Maps the lens to the real rendered image area (object-fit: cover aware).
      ------------------------------------------------------------------------ */
+  const getRenderedImageBox = (rect) => {
+    const nw = modalImg?.naturalWidth || rect.width;
+    const nh = modalImg?.naturalHeight || rect.height;
+    const scale = Math.max(rect.width / nw, rect.height / nh);
+    const w = nw * scale;
+    const h = nh * scale;
+    return { w, h, ox: (rect.width - w) / 2, oy: (rect.height - h) / 2 };
+  };
+
   const updateLoupePosition = (clientX, clientY) => {
     if (!loupeStage || !loupeLens) return;
     const rect = loupeStage.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    // Clamp lens center cleanly inside image bounds
-    const rawX = clientX - rect.left;
-    const rawY = clientY - rect.top;
-    const x = Math.max(16, Math.min(rect.width - 16, rawX));
-    const y = Math.max(16, Math.min(rect.height - 16, rawY));
+    const x = Math.max(16, Math.min(rect.width - 16, clientX - rect.left));
+    const y = Math.max(16, Math.min(rect.height - 16, clientY - rect.top));
 
     const lensRadius = loupeLens.offsetWidth / 2 || 77;
-    const bgWidth = rect.width * LOUPE_ZOOM;
-    const bgHeight = rect.height * LOUPE_ZOOM;
-    const bgPosX = -(x * LOUPE_ZOOM - lensRadius);
-    const bgPosY = -(y * LOUPE_ZOOM - lensRadius);
+    const box = getRenderedImageBox(rect);
+    const bgWidth = box.w * LOUPE_ZOOM;
+    const bgHeight = box.h * LOUPE_ZOOM;
+    const bgPosX = -((x - box.ox) * LOUPE_ZOOM - lensRadius);
+    const bgPosY = -((y - box.oy) * LOUPE_ZOOM - lensRadius);
 
     loupeLens.style.left = `${x}px`;
     loupeLens.style.top = `${y}px`;
@@ -355,9 +450,8 @@ export function initCatalog(helpers = {}) {
   };
 
   if (loupeStage && loupeLens) {
-    // Pointer move handles both desktop mouse hover & touch drag smoothly
     loupeStage.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') {
+      if (e.pointerType === 'mouse' && activeImageUrl) {
         loupeStage.classList.add('is-loupe-visible');
         updateLoupePosition(e.clientX, e.clientY);
       }
@@ -384,7 +478,6 @@ export function initCatalog(helpers = {}) {
     });
   }
 
-  // Toggle button for mobile users (or desktop pin) to inspect 2.2x weave effortlessly
   btnToggleLoupe?.addEventListener('click', () => {
     loupePinnedMobile = !loupePinnedMobile;
     btnToggleLoupe.setAttribute('aria-pressed', String(loupePinnedMobile));
