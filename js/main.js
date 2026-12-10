@@ -23,7 +23,9 @@ import {
   initThreeScenes,
   switch3DModel,
   set3DAutoRotate,
-  reset3DCamera
+  reset3DCamera,
+  zoom3DCamera,
+  set3DLightingTheme
 } from './three-scene.js';
 
 import { initCatalog } from './catalog.js';
@@ -300,45 +302,74 @@ function init3DStageControls() {
   const titleEl = document.getElementById('stage-info-title');
   const descEl = document.getElementById('stage-info-desc');
   const listEl = document.getElementById('stage-info-highlights');
+  const eduBtn = document.getElementById('stage-btn-edu');
 
   const autoRotateBtn = document.getElementById('toggle-autorotate');
   const resetCamBtn = document.getElementById('reset-3d-camera');
+  const zoomInBtn = document.getElementById('zoom-3d-in');
+  const zoomOutBtn = document.getElementById('zoom-3d-out');
+  const lightingBtn = document.getElementById('toggle-3d-lighting');
+  const lightingLabel = document.getElementById('lighting-3d-label');
+
+  const syncStageUI = (modeId, meta, animateCard = true) => {
+    modeButtons.forEach((b) => {
+      const isMatch = b.getAttribute('data-3d-mode') === modeId;
+      b.classList.toggle('is-active', isMatch);
+      b.setAttribute('aria-selected', String(isMatch));
+    });
+
+    if (!meta) return;
+    if (badgeEl) badgeEl.textContent = meta.badge;
+    if (tagEl) {
+      tagEl.textContent = meta.tag || meta.fabric;
+      tagEl.className = `pill ${meta.eduId === 'songket' ? 'pill--gold' : 'pill--slate'}`;
+    }
+    if (titleEl) titleEl.textContent = meta.title;
+    if (descEl) descEl.textContent = meta.desc;
+
+    if (eduBtn && meta.eduId) {
+      const params = new URLSearchParams({
+        kain: meta.eduId,
+        motif: meta.motifKey || '',
+        produk: meta.catalogId || ''
+      });
+      eduBtn.setAttribute('href', `edukasi.html?${params.toString()}#ensiklopedia-inti`);
+    }
+
+    if (listEl && Array.isArray(meta.highlights)) {
+      listEl.innerHTML = meta.highlights
+        .map(
+          (item) => `
+          <li>
+            <i data-lucide="check-circle-2"></i>
+            <span>${item}</span>
+          </li>
+        `
+        )
+        .join('');
+      refreshIcons(listEl);
+    }
+
+    if (animateCard && window.gsap) {
+      window.gsap.fromTo(
+        '#stage-info-card > *',
+        { y: 10, opacity: 0.35 },
+        { y: 0, opacity: 1, duration: 0.36, stagger: 0.05, ease: 'power2.out' }
+      );
+    }
+  };
 
   modeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-3d-mode') || 'keychain';
-      modeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-
-      const meta = switch3DModel(mode);
-      if (!meta) return;
-
-      if (badgeEl) badgeEl.textContent = meta.badge;
-      if (tagEl) tagEl.textContent = meta.tag;
-      if (titleEl) titleEl.textContent = meta.title;
-      if (descEl) descEl.textContent = meta.desc;
-
-      if (listEl && Array.isArray(meta.highlights)) {
-        listEl.innerHTML = meta.highlights
-          .map(
-            (item) => `
-            <li>
-              <i data-lucide="check-circle-2"></i>
-              <span>${item}</span>
-            </li>
-          `
-          )
-          .join('');
-        refreshIcons(listEl);
-      }
-
-      if (window.gsap) {
-        window.gsap.fromTo(
-          '#stage-info-card > *',
-          { y: 10, opacity: 0.35 },
-          { y: 0, opacity: 1, duration: 0.36, stagger: 0.05, ease: 'power2.out' }
-        );
-      }
+      const mode = btn.getAttribute('data-3d-mode') || 'scrunchie-songket';
+      switch3DModel(mode);
     });
+  });
+
+  // Sync HUD pills & info card whenever switch3DModel is called (from pills OR Catalog modal)
+  window.addEventListener('lokaku:3d-model-change', (e) => {
+    const { id, meta } = e.detail || {};
+    syncStageUI(id, meta, true);
   });
 
   autoRotateBtn?.addEventListener('click', () => {
@@ -350,6 +381,27 @@ function init3DStageControls() {
 
   resetCamBtn?.addEventListener('click', () => {
     reset3DCamera();
+  });
+
+  zoomInBtn?.addEventListener('click', () => zoom3DCamera('in'));
+  zoomOutBtn?.addEventListener('click', () => zoom3DCamera('out'));
+
+  lightingBtn?.addEventListener('click', () => {
+    const isDark = lightingBtn.getAttribute('aria-pressed') === 'true';
+    const nextTheme = set3DLightingTheme(isDark ? 'light' : 'dark');
+    const nowDark = nextTheme === 'dark';
+    lightingBtn.setAttribute('aria-pressed', String(nowDark));
+    lightingBtn.classList.toggle('is-active', nowDark);
+    if (lightingLabel) {
+      lightingLabel.textContent = nowDark ? 'Dramatis Gelap' : 'Studio Terang';
+    }
+    const iconEl = lightingBtn.querySelector('i, svg');
+    if (iconEl) {
+      const nextIcon = document.createElement('i');
+      nextIcon.setAttribute('data-lucide', nowDark ? 'moon' : 'sun');
+      iconEl.replaceWith(nextIcon);
+      refreshIcons(lightingBtn);
+    }
   });
 }
 

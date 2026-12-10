@@ -4121,3 +4121,156 @@ h4 {
     outline: 2px solid var(--maroon-primary);
   }
 }
+
+/* ==========================================================================
+   3D PBR STUDIO STAGE — Loader Overlay, Fallback Badge, Zoom & Dramatic Mode
+   ========================================================================== */
+
+.stage-card {
+  transition: background var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.stage-card.is-dramatic-lighting {
+  background: radial-gradient(circle at 50% 40%, #3A2022 0%, #1B1012 100%);
+  border-color: rgba(212, 180, 117, 0.36);
+}
+
+.stage-card.is-dramatic-lighting .stage-pill {
+  background: rgba(31, 18, 18, 0.72);
+  color: #EBD8C2;
+  border-color: rgba(235, 216, 194, 0.22);
+}
+
+.stage-card.is-dramatic-lighting .stage-controls {
+  border-top-color: rgba(235, 216, 194, 0.16);
+}
+
+/* Sleek 0%-100% GLB loading overlay */
+.stage-loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(247, 237, 224, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.stage-loader[hidden] {
+  display: none;
+}
+
+[data-theme='dark'] .stage-loader,
+.stage-card.is-dramatic-lighting .stage-loader {
+  background: rgba(27, 16, 18, 0.62);
+}
+
+.stage-loader__card {
+  width: min(290px, 84%);
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.stage-loader__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-heading);
+  margin-bottom: 0.5rem;
+}
+
+.stage-loader__meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage-loader__meta strong {
+  color: var(--maroon-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='dark'] .stage-loader__meta strong {
+  color: var(--pink-pastel);
+}
+
+.stage-loader__track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(148, 125, 77, 0.24);
+  overflow: hidden;
+}
+
+.stage-loader__bar {
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--maroon-primary), var(--gold-songket));
+  transition: width 160ms ease-out;
+}
+
+/* Subtle non-intrusive Preview Mode fallback badge */
+.stage-fallback-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.36rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgba(31, 18, 18, 0.78);
+  color: #FFF8F2;
+  font-size: 0.72rem;
+  font-weight: 600;
+  max-width: calc(100% - 1.5rem);
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.stage-fallback-badge[hidden] {
+  display: none;
+}
+
+.stage-fallback-badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--pink-pastel);
+  flex-shrink: 0;
+}
+
+/* Zoom +/- compact icon group */
+.stage-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.chip-toggle--icon {
+  padding: 0.48rem 0.62rem;
+}
+
+@media (max-width: 640px) {
+  .stage-modes {
+    width: 100%;
+  }
+
+  .mode-btn {
+    padding: 0.44rem 0.74rem;
+    font-size: 0.78rem;
+  }
+
+  .stage-toggles {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

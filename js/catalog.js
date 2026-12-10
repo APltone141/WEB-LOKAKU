@@ -392,16 +392,20 @@ export function initCatalog(helpers = {}) {
     openModal('product-modal');
   }
 
-  // "Lihat di 3D Showcase" → close modal, scroll to the stage and activate that exact model
+  // "Lihat di 3D Showcase" → close modal, scroll to #showcase-3d, and load the exact .glb via window.lokaku3D
   btn3d?.addEventListener('click', () => {
     const mode = activeProduct?.model3dId;
     if (!mode) return;
     closeModal('product-modal');
     smoothScrollTo('#showcase-3d');
     setTimeout(() => {
-      const modeBtn = document.querySelector(`.mode-btn[data-3d-mode="${mode}"]`);
-      if (modeBtn && !modeBtn.classList.contains('is-active')) modeBtn.click();
-    }, 420);
+      if (window.lokaku3D?.switchModel) {
+        window.lokaku3D.switchModel(mode);
+      } else {
+        const modeBtn = document.querySelector(`.mode-btn[data-3d-mode="${mode}"]`);
+        if (modeBtn && !modeBtn.classList.contains('is-active')) modeBtn.click();
+      }
+    }, 320);
   });
 
   // "Pelajari Cerita Motif Ini" → Ensiklopedia Wastra with matching tab + motif chip pre-selected

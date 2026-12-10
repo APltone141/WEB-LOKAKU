@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta
-    name="description"
-    content="LOKAKU (Lokal Milikku) — Brand aksesoris fesyen kreatif Indonesia: Scrunchie & Fabric Keychain berbahan Batik dan Songket dilengkapi Tag QR Edukasi Budaya Nusantara. Fear Of Missing One – Lokal Trendy."
-  />
+  <meta name="description"
+    content="LOKAKU (Lokal Milikku) — Brand aksesoris fesyen kreatif Indonesia: Scrunchie & Fabric Keychain berbahan Batik dan Songket dilengkapi Tag QR Edukasi Budaya Nusantara. Fear Of Missing One – Lokal Trendy." />
   <meta name="theme-color" content="#EBD8C2" />
   <title>LOKAKU — Lokal Milikku | Fear Of Missing One – Lokal Trendy</title>
 
@@ -18,18 +17,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
 
-  <!-- Import Map for Modular Three.js r162+ (Zero Build Step) -->
+  <!-- Import Map for Modular Three.js 0.169.0 (Zero Build Step) -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
       }
     }
   </script>
@@ -41,6 +39,7 @@
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
+
 <body>
   <!-- =========================================================
        PRELOADER CURTAIN
@@ -48,12 +47,8 @@
   <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Memuat pengalaman Lokaku">
     <div class="preloader__inner">
       <div class="preloader__logo-wrap">
-        <img
-          src="assets/images/logo.png"
-          alt="Logo Lokaku - Lokal Milikku"
-          class="preloader__logo"
-          onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
-        />
+        <img src="assets/images/logo.png" alt="Logo Lokaku - Lokal Milikku" class="preloader__logo"
+          onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}" />
       </div>
       <p class="preloader__caption">Merajut Cerita Batik &amp; Songket Nusantara...</p>
       <div class="preloader__track" aria-hidden="true">
@@ -92,12 +87,8 @@
   <header id="navbar" class="navbar">
     <div class="navbar__container container">
       <a href="#hero" class="navbar__brand" aria-label="Beranda Lokaku">
-        <img
-          src="assets/images/logo.png"
-          alt="Lokaku Logo"
-          class="navbar__logo"
-          onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
-        />
+        <img src="assets/images/logo.png" alt="Lokaku Logo" class="navbar__logo"
+          onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}" />
       </a>
 
       <nav class="navbar__nav" aria-label="Navigasi Utama">
@@ -109,36 +100,20 @@
       </nav>
 
       <div class="navbar__actions">
-        <button
-          type="button"
-          id="theme-toggle"
-          class="icon-btn navbar__theme-btn"
-          aria-label="Ubah mode tampilan Terang atau Gelap"
-          title="Mode Terang / Gelap"
-        >
+        <button type="button" id="theme-toggle" class="icon-btn navbar__theme-btn"
+          aria-label="Ubah mode tampilan Terang atau Gelap" title="Mode Terang / Gelap">
           <i data-lucide="moon" class="theme-icon theme-icon--dark"></i>
           <i data-lucide="sun" class="theme-icon theme-icon--light"></i>
         </button>
 
-        <a
-          href="https://shopee.co.id/lokaku.official"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--primary navbar__cta"
-          data-shopee-link
-        >
+        <a href="https://id.shp.ee/TP7xAFLo" target="_blank" rel="noopener noreferrer"
+          class="btn btn--primary navbar__cta" data-shopee-link>
           <i data-lucide="shopping-bag"></i>
           <span>Belanja di Shopee</span>
         </a>
 
-        <button
-          type="button"
-          id="mobile-menu-toggle"
-          class="icon-btn navbar__burger"
-          aria-expanded="false"
-          aria-controls="mobile-nav-drawer"
-          aria-label="Buka menu navigasi"
-        >
+        <button type="button" id="mobile-menu-toggle" class="icon-btn navbar__burger" aria-expanded="false"
+          aria-controls="mobile-nav-drawer" aria-label="Buka menu navigasi">
           <i data-lucide="menu" class="burger-icon--open"></i>
           <i data-lucide="x" class="burger-icon--close"></i>
         </button>
@@ -168,13 +143,8 @@
           <span>Cerita Lokaku &amp; Kontak</span>
           <i data-lucide="heart-handshake"></i>
         </a>
-        <a
-          href="https://shopee.co.id/lokaku.official"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--primary btn--full"
-          data-shopee-link
-        >
+        <a href="https://shopee.co.id/lokaku.official" target="_blank" rel="noopener noreferrer"
+          class="btn btn--primary btn--full" data-shopee-link>
           <i data-lucide="shopping-bag"></i>
           <span>Belanja Resmi di Shopee</span>
         </a>
@@ -253,11 +223,9 @@
               <span>Dilengkapi Kartu Cerita QR</span>
             </div>
 
-            <img
-              src="assets/images/hero-mockup.jpg"
+            <img src="assets/images/hero-mockup.jpg"
               alt="Koleksi Lokaku: Scrunchie Batik, Kraft SOS Bag berpita dusty rose, Tag QR, dan Fabric Keychain Bunga Maroon"
-              class="hero__mockup-img"
-            />
+              class="hero__mockup-img" />
 
             <div class="hero__frame-caption">
               <div>
@@ -273,11 +241,7 @@
 
           <!-- Floating Cuppa Greeting Badge -->
           <div class="cuppa-hero-badge" role="note" aria-label="Sapaan Maskot Cuppa">
-            <img
-              src="assets/images/cuppa-main.png"
-              alt="Maskot Cuppa Lokaku"
-              class="cuppa-hero-badge__img"
-            />
+            <img src="assets/images/cuppa-main.png" alt="Maskot Cuppa Lokaku" class="cuppa-hero-badge__img" />
             <div class="cuppa-hero-badge__bubble">
               <span class="cuppa-hero-badge__tag">Hai, Aku Cuppa!</span>
               <p>Si gulungan benang bersyal Nusantara yang siap menemanimu kenal cerita di balik tiap motif!</p>
@@ -303,59 +267,89 @@
 
         <div class="stage-layout">
           <!-- Main 3D Canvas Stage -->
-          <div class="stage-card">
+          <div id="stage-card" class="stage-card">
             <div class="stage-card__hud-top">
               <span class="stage-pill">
                 <i data-lucide="hand"></i>
                 <span>Geser 360° • Cubit / Scroll untuk Zoom</span>
               </span>
-              <span id="stage-active-badge" class="pill pill--gold">Mode: Keychain 3D Tag</span>
+              <span id="stage-active-badge" class="pill pill--gold">3D GLB: Songket Palembang</span>
             </div>
 
             <div class="stage-canvas-wrap">
               <canvas id="product-3d-canvas" aria-label="Kanvas 3D Interaktif Produk Lokaku"></canvas>
+
+              <!-- Sleek Percentage Loading Bar Overlay -->
+              <div id="stage-loader" class="stage-loader" hidden role="status" aria-live="polite">
+                <div class="stage-loader__card">
+                  <div class="stage-loader__meta">
+                    <span id="stage-loader-label">Memuat model 3D...</span>
+                    <strong id="stage-loader-percent">0%</strong>
+                  </div>
+                  <div class="stage-loader__track" aria-hidden="true">
+                    <div id="stage-loader-bar" class="stage-loader__bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subtle Non-Intrusive Fallback Status Badge -->
+              <div id="stage-fallback-badge" class="stage-fallback-badge" hidden role="status">
+                <i data-lucide="info"></i>
+                <span>Preview Mode — jalankan via Local Server / cek path .glb</span>
+              </div>
             </div>
 
             <!-- Bottom Mode Switcher & Controls -->
             <div class="stage-controls" role="toolbar" aria-label="Kontrol Mode Objek 3D">
-              <div class="stage-modes">
-                <button type="button" class="mode-btn is-active" data-3d-mode="keychain">
-                  <i data-lucide="key-round"></i>
-                  <span>Keychain</span>
-                </button>
-                <button type="button" class="mode-btn" data-3d-mode="scrunchie">
+              <div class="stage-modes" role="tablist" aria-label="Pilihan Model 3D Lokaku">
+                <button type="button" class="mode-btn is-active" data-3d-mode="scrunchie-songket" role="tab"
+                  aria-selected="true">
                   <i data-lucide="sparkles"></i>
-                  <span>Scrunchie</span>
+                  <span>Scrunchie Songket</span>
                 </button>
-                <button type="button" class="mode-btn" data-3d-mode="sosbag">
+                <button type="button" class="mode-btn" data-3d-mode="scrunchie-batik" role="tab" aria-selected="false">
+                  <i data-lucide="cloud"></i>
+                  <span>Scrunchie Batik</span>
+                </button>
+                <button type="button" class="mode-btn" data-3d-mode="keychain-bunga" role="tab" aria-selected="false">
+                  <i data-lucide="flower-2"></i>
+                  <span>Keychain Bunga</span>
+                </button>
+                <button type="button" class="mode-btn" data-3d-mode="keychain-multifungsi" role="tab"
+                  aria-selected="false">
+                  <i data-lucide="key-round"></i>
+                  <span>Keychain Songket</span>
+                </button>
+                <button type="button" class="mode-btn" data-3d-mode="sosbag" role="tab" aria-selected="false">
                   <i data-lucide="shopping-bag"></i>
                   <span>SOS Bag</span>
-                </button>
-                <button type="button" class="mode-btn" data-3d-mode="swatch">
-                  <i data-lucide="layers"></i>
-                  <span>Fabric Swatch</span>
                 </button>
               </div>
 
               <div class="stage-toggles">
-                <button
-                  type="button"
-                  id="toggle-autorotate"
-                  class="chip-toggle is-active"
-                  aria-pressed="true"
-                  title="Putar Otomatis 360 Derajat"
-                >
+                <button type="button" id="toggle-autorotate" class="chip-toggle is-active" aria-pressed="true"
+                  title="Putar Otomatis 360 Derajat">
                   <i data-lucide="refresh-cw"></i>
                   <span>Auto-Rotate</span>
                 </button>
-                <button
-                  type="button"
-                  id="reset-3d-camera"
-                  class="chip-toggle"
-                  title="Kembalikan Posisi Kamera"
-                >
+                <button type="button" id="reset-3d-camera" class="chip-toggle" title="Kembalikan Posisi Kamera">
                   <i data-lucide="focus"></i>
-                  <span>Reset Sudut</span>
+                  <span>Reset</span>
+                </button>
+                <div class="stage-zoom-group" role="group" aria-label="Kontrol Zoom Kamera 3D">
+                  <button type="button" id="zoom-3d-in" class="chip-toggle chip-toggle--icon" title="Perbesar (Zoom In)"
+                    aria-label="Perbesar objek 3D">
+                    <i data-lucide="zoom-in"></i>
+                  </button>
+                  <button type="button" id="zoom-3d-out" class="chip-toggle chip-toggle--icon"
+                    title="Perkecil (Zoom Out)" aria-label="Perkecil objek 3D">
+                    <i data-lucide="zoom-out"></i>
+                  </button>
+                </div>
+                <button type="button" id="toggle-3d-lighting" class="chip-toggle" aria-pressed="false"
+                  title="Ganti Pencahayaan Studio">
+                  <i data-lucide="sun"></i>
+                  <span id="lighting-3d-label">Studio Terang</span>
                 </button>
               </div>
             </div>
@@ -363,21 +357,21 @@
 
           <!-- Side Craftsmanship Detail Card -->
           <aside id="stage-info-card" class="stage-info">
-            <span class="pill pill--slate" id="stage-info-tag">Kriya Fungsional</span>
-            <h3 id="stage-info-title" class="stage-info__title">Fabric Keychain &amp; Charm</h3>
+            <span class="pill pill--gold" id="stage-info-tag">Songket Palembang</span>
+            <h3 id="stage-info-title" class="stage-info__title">Scrunchie Songket — Gold Maroon</h3>
             <p id="stage-info-desc" class="stage-info__desc">
-              Dirancang dengan lapisan penguat dalam yang kokoh, pengait logam emas putar 360°, serta potongan motif
-              Batik &amp; Songket pilihan yang membuat tas atau kuncimu tampil beda.
+              Scrunchie bervolume anggun dari tenun Songket maroon berpadu kilau benang emas, menghadirkan sentuhan
+              mewah Nusantara untuk tampilan kasual hingga semi-formal.
             </p>
 
             <ul id="stage-info-highlights" class="stage-info__list">
               <li>
                 <i data-lucide="check-circle-2"></i>
-                <span>Hardware Gold Clasp anti-karat &amp; mudah dikaitkan</span>
+                <span>Lipatan kerut 360° memperlihatkan kilau benang emas Songket</span>
               </li>
               <li>
                 <i data-lucide="check-circle-2"></i>
-                <span>Jahitan tepi rapi agar serat wastra tidak mudah terurai</span>
+                <span>Karet elastis lembut dengan furing dalam ramah rambut</span>
               </li>
               <li>
                 <i data-lucide="check-circle-2"></i>
@@ -386,12 +380,13 @@
             </ul>
 
             <div class="stage-info__actions">
-              <a href="#custom-studio" class="btn btn--primary btn--full">
-                <i data-lucide="wand-2"></i>
-                <span>Racik Versi Custom-mu</span>
+              <a id="stage-btn-edu" href="edukasi.html?kain=songket&motif=songket-gold-maroon#ensiklopedia-inti"
+                class="btn btn--primary btn--full">
+                <i data-lucide="book-open-check"></i>
+                <span>Pelajari Kain Produk Ini</span>
               </a>
               <a href="#katalog" class="btn btn--ghost btn--full">
-                <span>Lihat Harga di Katalog</span>
+                <span>Lihat Detail &amp; Harga di Katalog</span>
                 <i data-lucide="arrow-down"></i>
               </a>
             </div>
@@ -429,13 +424,16 @@
             <button type="button" class="filter-pill" data-filter="Bundle" role="tab" aria-selected="false">
               Bundle
             </button>
-            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Batik" role="tab" aria-selected="false">
+            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Batik" role="tab"
+              aria-selected="false">
               <span class="dot dot--batik"></span>Batik
             </button>
-            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Songket" role="tab" aria-selected="false">
+            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Songket" role="tab"
+              aria-selected="false">
               <span class="dot dot--songket"></span>Songket
             </button>
-            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Batik & Songket" role="tab" aria-selected="false">
+            <button type="button" class="filter-pill filter-pill--fabric" data-filter="Batik & Songket" role="tab"
+              aria-selected="false">
               <span class="dot dot--batik"></span><span class="dot dot--songket"></span>Batik &amp; Songket
             </button>
           </div>
@@ -447,13 +445,10 @@
         <!-- Packaging Highlight Banner (real packaging photo + 2 packaging tiers) -->
         <div class="packaging-strip packaging-highlight" id="packaging-highlight">
           <figure class="packaging-highlight__media">
-            <img
-              id="packaging-highlight-img"
+            <img id="packaging-highlight-img"
               src="assets/images/katalog/Packaging%20pembelian%20minimal%202%20aksesories.jpeg"
               alt="Kemasan spesial Lokaku untuk pembelian minimal 2 aksesori: SOS Bag Kraft berpita dengan Hangtag QR Edukasi"
-              loading="lazy"
-              decoding="async"
-            />
+              loading="lazy" decoding="async" />
             <figcaption class="packaging-highlight__missing">Foto kemasan segera hadir</figcaption>
           </figure>
 
@@ -647,13 +642,8 @@
                 <span class="step-num">05</span>
                 <span>Catatan Tambahan / Ucapan Kado (Opsional)</span>
               </label>
-              <textarea
-                id="custom-note"
-                class="studio-textarea"
-                rows="3"
-                maxlength="220"
-                placeholder="Contoh: Kak, request dominan warna maroon untuk kado sidang sahabat ya, tulis ucapan 'Selamat Wisuda Rania!'..."
-              ></textarea>
+              <textarea id="custom-note" class="studio-textarea" rows="3" maxlength="220"
+                placeholder="Contoh: Kak, request dominan warna maroon untuk kado sidang sahabat ya, tulis ucapan 'Selamat Wisuda Rania!'..."></textarea>
             </div>
           </form>
 
@@ -670,17 +660,9 @@
               </div>
 
               <div class="preview-ticket__visual">
-                <img
-                  id="preview-illustration"
-                  src="assets/images/hero-mockup.jpg"
-                  alt="Pratinjau Custom Lokaku"
-                  class="preview-ticket__img"
-                />
-                <img
-                  src="assets/images/cuppa-main.png"
-                  alt="Cuppa Studio"
-                  class="preview-ticket__cuppa"
-                />
+                <img id="preview-illustration" src="assets/images/hero-mockup.jpg" alt="Pratinjau Custom Lokaku"
+                  class="preview-ticket__img" />
+                <img src="assets/images/cuppa-main.png" alt="Cuppa Studio" class="preview-ticket__cuppa" />
               </div>
 
               <div class="preview-ticket__body">
@@ -705,13 +687,8 @@
                 </div>
 
                 <div class="preview-ticket__actions">
-                  <a
-                    id="btn-order-wa"
-                    href="https://wa.me/6281234567890"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn--primary btn--full btn--lg"
-                  >
+                  <a id="btn-order-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+                    class="btn btn--primary btn--full btn--lg">
                     <i data-lucide="message-circle-heart"></i>
                     <span>Pesan Custom via WhatsApp</span>
                   </a>
@@ -738,7 +715,7 @@
             <h2 class="section-title">Cerita 12 Daerah Batik &amp; Songket di Balik Produkmu</h2>
             <p class="section-subtitle">
               Ingin tahu bedanya <em>Batik Kawung Yogyakarta</em>, <em>Mega Mendung Cirebon</em>, <em>Songket Lepus
-              Palembang</em>, hingga <em>Songket Subahnale Lombok</em>? Kami telah menyiapkan halaman khusus berisi
+                Palembang</em>, hingga <em>Songket Subahnale Lombok</em>? Kami telah menyiapkan halaman khusus berisi
               atlas 12 pola khas daerah, anatomi jahitan produk LOKAKU, serta panduan perawatan lengkap.
             </p>
 
@@ -821,8 +798,7 @@
           <div class="story-card__aside">
             <div class="story-mascot-frame">
               <img src="assets/images/logo.png" alt="Logo Lengkap Lokaku bersama Cuppa" class="story-logo-img"
-                onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
-              />
+                onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}" />
               <div class="story-quote-pill">
                 <i data-lucide="sparkles"></i>
                 <span>Satu karya kecil, sejuta apresiasi untuk budaya sendiri.</span>
@@ -845,12 +821,8 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img
-            src="assets/images/logo.png"
-            alt="Lokaku - Lokal Milikku"
-            class="footer__logo"
-            onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}"
-          />
+          <img src="assets/images/logo.png" alt="Lokaku - Lokal Milikku" class="footer__logo"
+            onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='assets/images/logo-lokaku.png';}" />
           <p class="footer__desc">
             <strong>LOKAKU (Lokal Milikku)</strong> — Brand aksesoris fesyen budaya Indonesia yang memadukan keanggunan
             Batik &amp; Songket dengan pengalaman edukasi digital QR Code.
@@ -940,20 +912,15 @@
       <div class="cuppa-widget__quick-links">
         <a id="cuppa-primary-action" href="#custom-studio" class="cuppa-chip">Mau custom?</a>
         <a href="edukasi.html?kain=songket" class="cuppa-chip">Cerita Songket</a>
-        <a href="https://shopee.co.id/lokaku.official" target="_blank" rel="noopener noreferrer" class="cuppa-chip" data-shopee-link>
+        <a href="https://shopee.co.id/lokaku.official" target="_blank" rel="noopener noreferrer" class="cuppa-chip"
+          data-shopee-link>
           Ke Shopee
         </a>
       </div>
     </div>
 
-    <button
-      type="button"
-      id="cuppa-toggle-btn"
-      class="cuppa-widget__trigger"
-      aria-expanded="false"
-      aria-controls="cuppa-bubble"
-      aria-label="Buka asisten budaya Cuppa"
-    >
+    <button type="button" id="cuppa-toggle-btn" class="cuppa-widget__trigger" aria-expanded="false"
+      aria-controls="cuppa-bubble" aria-label="Buka asisten budaya Cuppa">
       <span class="cuppa-widget__pulse" aria-hidden="true"></span>
       <img src="assets/images/cuppa-main.png" alt="Cuppa Assistant" class="cuppa-widget__img" />
     </button>
@@ -962,22 +929,11 @@
   <!-- =========================================================
        MODAL 1: PRODUCT DETAIL + INTERACTIVE FABRIC LOUPE
   ========================================================== -->
-  <div
-    id="product-modal"
-    class="modal"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-product-title"
-  >
+  <div id="product-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
     <div class="modal__backdrop" data-close-modal="product-modal"></div>
     <div class="modal__dialog modal__dialog--product">
-      <button
-        type="button"
-        class="icon-btn modal__close"
-        data-close-modal="product-modal"
-        aria-label="Tutup detail produk"
-      >
+      <button type="button" class="icon-btn modal__close" data-close-modal="product-modal"
+        aria-label="Tutup detail produk">
         <i data-lucide="x"></i>
       </button>
 
@@ -985,7 +941,8 @@
         <!-- Left: Product Visual + 2.2x Fabric Loupe Lens -->
         <div class="product-modal__media">
           <div id="loupe-container" class="loupe-stage">
-            <img id="modal-product-img" src="assets/images/hero-mockup.jpg" alt="Detail Produk Lokaku" class="loupe-stage__img" />
+            <img id="modal-product-img" src="assets/images/hero-mockup.jpg" alt="Detail Produk Lokaku"
+              class="loupe-stage__img" />
             <div id="fabric-loupe-lens" class="loupe-lens" aria-hidden="true">
               <span class="loupe-lens__badge">2.4x Serat Kain</span>
             </div>
@@ -1041,23 +998,13 @@
           </dl>
 
           <div class="product-modal__ctas">
-            <a
-              id="modal-btn-shopee"
-              href="https://shopee.co.id/lokaku.official"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--primary"
-            >
+            <a id="modal-btn-shopee" href="https://shopee.co.id/lokaku.official" target="_blank"
+              rel="noopener noreferrer" class="btn btn--primary">
               <i data-lucide="shopping-bag"></i>
               <span>Beli di Shopee</span>
             </a>
-            <a
-              id="modal-btn-wa"
-              href="https://wa.me/6281234567890"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--outline"
-            >
+            <a id="modal-btn-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+              class="btn btn--outline">
               <i data-lucide="message-circle"></i>
               <span>Tanya via WhatsApp</span>
             </a>
@@ -1082,22 +1029,10 @@
   <!-- =========================================================
        MODAL 2: EDUCATION STORY DEEP-DIVE MODAL
   ========================================================== -->
-  <div
-    id="edu-modal"
-    class="modal"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="edu-modal-title"
-  >
+  <div id="edu-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edu-modal-title">
     <div class="modal__backdrop" data-close-modal="edu-modal"></div>
     <div class="modal__dialog modal__dialog--edu">
-      <button
-        type="button"
-        class="icon-btn modal__close"
-        data-close-modal="edu-modal"
-        aria-label="Tutup cerita budaya"
-      >
+      <button type="button" class="icon-btn modal__close" data-close-modal="edu-modal" aria-label="Tutup cerita budaya">
         <i data-lucide="x"></i>
       </button>
 
@@ -1123,22 +1058,10 @@
   <!-- =========================================================
        MODAL 3: BUILT-IN QR TAG GENERATOR & TEAM PRINT PREVIEW
   ========================================================== -->
-  <div
-    id="qr-modal"
-    class="modal"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="qr-modal-title"
-  >
+  <div id="qr-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
     <div class="modal__backdrop" data-close-modal="qr-modal"></div>
     <div class="modal__dialog modal__dialog--qr">
-      <button
-        type="button"
-        class="icon-btn modal__close"
-        data-close-modal="qr-modal"
-        aria-label="Tutup generator QR"
-      >
+      <button type="button" class="icon-btn modal__close" data-close-modal="qr-modal" aria-label="Tutup generator QR">
         <i data-lucide="x"></i>
       </button>
 
@@ -1194,4 +1117,5 @@
   ========================================================== -->
   <script type="module" src="js/main.js"></script>
 </body>
+
 </html>

@@ -1,16 +1,146 @@
 /**
- * LOKAKU ("Lokal Milikku") — 3D WebGL Engine (Three.js r162+)
+ * LOKAKU ("Lokal Milikku") — 3D WebGL PBR Studio Engine (Three.js 0.169.0)
  * Scene A: Hero Procedural 3D Flowing Nusantara Fabric (#hero-fabric-canvas)
- * Scene B: Interactive 360° Product Showcase with Procedural Wastra Fallbacks (#product-3d-canvas)
+ * Scene B: Interactive 360° Real .GLB Product Showcase with PBR Studio Lighting (#product-3d-canvas)
  */
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { LOKAKU_PALETTE } from './data.js';
 
+const DRACO_DECODER_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
+const NORMALIZE_TARGET_SIZE = 2.3;
+
 /* ==========================================================================
-   MODULE STATE & METADATA
+   1. EXACT .GLB MODEL REGISTRY (Tweak initialRotation / scaleMultiplier anytime)
+   ========================================================================== */
+export const MODEL_3D_CATALOG = {
+  'scrunchie-songket': {
+    id: 'scrunchie-songket',
+    title: 'Scrunchie Songket — Gold Maroon',
+    fabric: 'Songket Palembang',
+    badge: '3D GLB • Songket Palembang',
+    tag: 'Songket Palembang',
+    path: './assets/models/scrunchie-songket-maroon.glb',
+    catalogId: 'scrunchie-songket-gold-maroon',
+    eduId: 'songket',
+    motifKey: 'songket-gold-maroon',
+    proceduralFallback: 'scrunchie',
+    // Easy-to-edit orientation & scale tweaks (radians)
+    initialRotation: { x: 0, y: 0, z: 0 },
+    scaleMultiplier: 1.0,
+    // Elevated 3/4 view (~55° polar) so hollow ring & woven gold folds shine
+    camera: { polarDeg: 55, azimuthDeg: 24, distance: 4.1 },
+    desc: 'Scrunchie bervolume anggun dari tenun Songket maroon berpadu kilau benang emas, menghadirkan sentuhan mewah Nusantara untuk tampilan kasual hingga semi-formal.',
+    highlights: [
+      'Lipatan kerut 360° memperlihatkan kilau benang emas Songket',
+      'Karet elastis lembut dengan furing dalam ramah rambut',
+      'Dilengkapi Backing Card Cuppa & Tag QR Cerita Kain'
+    ]
+  },
+  'scrunchie-batik': {
+    id: 'scrunchie-batik',
+    title: 'Scrunchie Batik — Mega Mendung',
+    fabric: 'Batik Cirebon',
+    badge: '3D GLB • Batik Cirebon',
+    tag: 'Batik Cirebon',
+    path: './assets/models/scrunchie-batik-megamendung.glb',
+    catalogId: 'scrunchie-batik-mega-mendung',
+    eduId: 'batik',
+    motifKey: 'mega-mendung',
+    proceduralFallback: 'scrunchie',
+    initialRotation: { x: 0, y: 0, z: 0 },
+    scaleMultiplier: 1.0,
+    camera: { polarDeg: 55, azimuthDeg: 24, distance: 4.1 },
+    desc: 'Scrunchie ikonik bermotif awan Mega Mendung khas Cirebon yang melambangkan keteduhan dan kebijaksanaan, tampil mencolok namun tetap ringan dipakai seharian.',
+    highlights: [
+      'Motif awan Mega Mendung khas pesisir Cirebon penuh karakter',
+      'Katun Batik adem dengan karet elastis anti-pusing',
+      'Dilengkapi Backing Card Cuppa & Tag QR Edukasi Batik'
+    ]
+  },
+  'keychain-bunga': {
+    id: 'keychain-bunga',
+    title: 'Keychain Bunga Nusantara',
+    fabric: 'Batik Floral',
+    badge: '3D GLB • Batik Floral',
+    tag: 'Batik Floral',
+    path: './assets/models/keychain-bunga.glb',
+    catalogId: 'keychain-bunga-nusantara',
+    eduId: 'batik',
+    motifKey: 'sekar-jagad',
+    proceduralFallback: 'keychain',
+    initialRotation: { x: 0, y: 0, z: 0 },
+    scaleMultiplier: 1.0,
+    // Front-slight-3/4 view (~80° polar) showcasing 5 petals, pearl bead & gold clasp
+    camera: { polarDeg: 80, azimuthDeg: 18, distance: 4.1 },
+    desc: 'Gantungan kunci berbentuk kelopak bunga kain buatan tangan dengan aksen mutiara di tengah dan kait lobster emas, manis sebagai pemanis tas maupun kunci.',
+    highlights: [
+      'Kelopak bunga kain jahitan tangan dengan pusat mutiara berkilau',
+      'Hardware Gold Lobster Clasp & ring putar kokoh anti-karat',
+      'Ringan dan manis untuk totebag, pouch, maupun kunci harian'
+    ]
+  },
+  'keychain-multifungsi': {
+    id: 'keychain-multifungsi',
+    title: 'Keychain Multifungsi Songket',
+    fabric: 'Songket Gold Maroon',
+    badge: '3D GLB • Songket Gold Maroon',
+    tag: 'Songket Gold Maroon',
+    path: './assets/models/keychain-multifungsi-songket.glb',
+    catalogId: 'keychain-multifungsi-songket',
+    eduId: 'songket',
+    motifKey: 'songket-gold-maroon',
+    proceduralFallback: 'keychain',
+    initialRotation: { x: 0, y: 0, z: 0 },
+    scaleMultiplier: 1.0,
+    // Front-slight-3/4 view (~80° polar) showcasing Songket strap, woven tag & gold charm
+    camera: { polarDeg: 80, azimuthDeg: 20, distance: 4.1 },
+    desc: 'Aksesori gantungan multifungsi berbahan kain Songket yang praktis dan kokoh untuk tas ransel, totebag, kunci, sekaligus tempat penyimpanan barang kecil harian.',
+    highlights: [
+      'Strap tenun Songket Gold Maroon berlapis penguat dalam kokoh',
+      'Label woven Lokaku & pengait logam emas siap aktivitas harian',
+      'Praktis sekaligus membawa cerita budaya Palembang ke mana saja'
+    ]
+  },
+  sosbag: {
+    id: 'sosbag',
+    title: 'Kraft SOS Gift Bag + Pita Dusty Rose',
+    fabric: 'Kemasan Bundling',
+    badge: '3D Packaging • Min. 2 Aksesori',
+    tag: 'Kemasan Spesial Bundling',
+    // Set path: './assets/models/sos-bag.glb' if you add a .glb export later
+    path: null,
+    catalogId: 'bundle-lokaku-keychain-set',
+    eduId: 'songket',
+    motifKey: 'songket-gold-maroon',
+    proceduralFallback: 'sosbag',
+    initialRotation: { x: 0, y: 0, z: 0 },
+    scaleMultiplier: 1.0,
+    camera: { polarDeg: 78, azimuthDeg: 22, distance: 4.3 },
+    desc: 'Kemasan spesial untuk pembelian minimal 2 aksesori atau paket 4–5 pcs: paperbag kraft ramah lingkungan lengkap dengan pita satin dusty rose dan hangtag QR.',
+    highlights: [
+      'Kertas Kraft tebal kokoh dengan lipatan gusset presisi',
+      'Pita satin Dusty Rose (#9F7771) + Hangtag QR Edukasi',
+      'Siap dijadikan hampers/kado sahabat tanpa bungkus ulang'
+    ]
+  }
+};
+
+// Backwards-compatible aliases
+const MODEL_ALIASES = {
+  scrunchie: 'scrunchie-songket',
+  keychain: 'keychain-multifungsi',
+  swatch: 'scrunchie-songket'
+};
+
+export const STAGE_MODE_META = MODEL_3D_CATALOG;
+
+/* ==========================================================================
+   MODULE STATE
    ========================================================================== */
 const stageState = {
   scene: null,
@@ -19,62 +149,28 @@ const stageState = {
   controls: null,
   rootGroup: null,
   activeMeshGroup: null,
-  glbTemplate: null,
-  currentMode: 'keychain',
+  gltfLoader: null,
+  glbCache: new Map(),
+  loadRequestId: 0,
+  currentMode: 'scrunchie-songket',
   isTransitioning: false,
   isVisible: true,
+  rafId: null,
+  clock: null,
+  autoRotatePreferred: true,
+  autoRotateResumeTimer: null,
+  lightingTheme: 'light',
+  lights: {
+    key: null,
+    fill: null,
+    rim: null,
+    shadowPlane: null
+  },
   textures: {
     songket: null,
     batik: null,
     kraft: null,
     bump: null
-  }
-};
-
-export const STAGE_MODE_META = {
-  keychain: {
-    badge: 'Mode: Keychain 3D Tag',
-    tag: 'Kriya Fungsional',
-    title: 'Fabric Keychain & Bag Charm',
-    desc: 'Strap gantungan kunci wastra berlapis kanvas penguat dalam dengan ring logam emas putar 360° dan label tenun eksklusif Lokaku.',
-    highlights: [
-      'Hardware Gold Lobster Clasp & Ring anti-karat',
-      'Motif Songket & Batik bertekstur timbul di kedua sisi',
-      'Dikemas rapi dengan Backing Card Cuppa & Tag QR Edukasi'
-    ]
-  },
-  scrunchie: {
-    badge: 'Mode: Scrunchie 3D Ring',
-    tag: 'Nyaman Seharian',
-    title: 'Scrunchie Lipat Lembut Nusantara',
-    desc: 'Ikat rambut bervolume dengan lipatan kerut organik dari kain Batik adem serta karet elastis empuk yang ramah pada helaian rambut.',
-    highlights: [
-      'Gelombang lipatan kain 360° bervolume natural & ringan',
-      'Karet inti elastis 2.5x stretch tanpa membuat pusing',
-      'Pilihan motif Sekar Kawung, Parang, hingga Songket Emas'
-    ]
-  },
-  sosbag: {
-    badge: 'Mode: SOS Bag Kraft 3D',
-    tag: 'Kemasan Paket 4–5 Pcs',
-    title: 'Kraft SOS Gift Bag + Pita Dusty Rose',
-    desc: 'Kemasan spesial untuk pembelian bundling 4–5 pcs: paperbag kraft ramah lingkungan lengkap dengan pita satin dusty rose dan hangtag QR.',
-    highlights: [
-      'Kertas Kraft tebal kokoh dengan lipatan gusset presisi',
-      'Pita satin Dusty Rose (#9F7771) + Hangtag Bulat QR Code',
-      'Siap dijadikan hampers/kado sahabat tanpa bungkus ulang'
-    ]
-  },
-  swatch: {
-    badge: 'Mode: Dwi-Wastra Swatch',
-    tag: 'Eksplorasi Tekstur Kain',
-    title: 'Lembaran Tenun Songket & Batik Pilihan',
-    desc: 'Perbandingan visual dua wastra kebanggaan Indonesia: kilau benang emas geometris Songket Palembang bersanding dengan kehalusan titik malam Batik.',
-    highlights: [
-      'Tenun Songket motif Bungo Pacik & Lepus keemasan',
-      'Katun Batik motif Sekar Kawung krem-maroon klasik',
-      'Setiap potongan kain dikurasi agar minim limbah tekstil'
-    ]
   }
 };
 
@@ -1011,8 +1107,284 @@ function disposeGroup(group) {
 }
 
 /* ==========================================================================
-   SCENE B — INTERACTIVE 3D PRODUCT SHOWCASE (#product-3d-canvas)
+   SCENE B — INTERACTIVE 3D PBR STUDIO SHOWCASE (#product-3d-canvas)
    ========================================================================== */
+
+/** Resolve any model ID or legacy alias into a valid MODEL_3D_CATALOG key */
+function resolveModelId(id) {
+  if (id && MODEL_3D_CATALOG[id]) return id;
+  if (id && MODEL_ALIASES[id]) return MODEL_ALIASES[id];
+  return 'scrunchie-songket';
+}
+
+/** Convert tailored polar/azimuth/distance config to Cartesian camera coordinates */
+function getCameraCoordsForConfig(config) {
+  const cam = config?.camera || { polarDeg: 75, azimuthDeg: 20, distance: 4.1 };
+  const phi = THREE.MathUtils.degToRad(cam.polarDeg ?? 75);
+  const theta = THREE.MathUtils.degToRad(cam.azimuthDeg ?? 20);
+  const r = cam.distance ?? 4.1;
+  return {
+    x: r * Math.sin(phi) * Math.sin(theta),
+    y: r * Math.cos(phi),
+    z: r * Math.sin(phi) * Math.cos(theta)
+  };
+}
+
+/** Update the sleek percentage loading bar overlay on #showcase-3d */
+function setStageLoader(visible, percent = 0, label = 'Memuat model 3D...') {
+  const loaderEl = document.getElementById('stage-loader');
+  const barEl = document.getElementById('stage-loader-bar');
+  const pctEl = document.getElementById('stage-loader-percent');
+  const lblEl = document.getElementById('stage-loader-label');
+  if (!loaderEl) return;
+
+  if (!visible) {
+    loaderEl.setAttribute('hidden', '');
+    return;
+  }
+
+  const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+  loaderEl.removeAttribute('hidden');
+  if (barEl) barEl.style.width = `${clamped}%`;
+  if (pctEl) pctEl.textContent = `${clamped}%`;
+  if (lblEl) lblEl.textContent = label;
+}
+
+/** Show or hide the subtle non-intrusive Preview Mode fallback badge */
+function setFallbackBadgeVisible(visible) {
+  const badgeEl = document.getElementById('stage-fallback-badge');
+  if (!badgeEl) return;
+  if (visible) {
+    badgeEl.removeAttribute('hidden');
+  } else {
+    badgeEl.setAttribute('hidden', '');
+  }
+}
+
+/**
+ * Auto-Normalize Pipeline (`normalizeModel(gltfScene, config)`):
+ * - Applies easy-to-edit `config.initialRotation`
+ * - Computes bounding box via `THREE.Box3().setFromObject(root)`
+ * - Shifts geometric center exactly to `(0, 0, 0)`
+ * - Uniformly scales largest dimension to `2.3` world units * `config.scaleMultiplier`
+ * - Enables shadow casting/receiving, high texture anisotropy, and DoubleSide for thin fabrics
+ */
+function normalizeModel(gltfScene, config = {}) {
+  const wrapper = new THREE.Group();
+  wrapper.name = `normalized-${config.id || 'model'}`;
+  wrapper.userData.isCachedGlb = true;
+
+  const rot = config.initialRotation || { x: 0, y: 0, z: 0 };
+  gltfScene.rotation.set(rot.x || 0, rot.y || 0, rot.z || 0);
+  gltfScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(gltfScene);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+
+  // Shift geometric center to exact origin (0, 0, 0)
+  gltfScene.position.sub(center);
+
+  // Uniformly fit largest dimension to 2.3 world units * scaleMultiplier
+  const targetScale = (NORMALIZE_TARGET_SIZE / maxDim) * (config.scaleMultiplier ?? 1.0);
+  wrapper.add(gltfScene);
+  wrapper.scale.setScalar(targetScale);
+
+  const maxAnisotropy = stageState.renderer
+    ? Math.min(8, stageState.renderer.capabilities.getMaxAnisotropy())
+    : 4;
+
+  const textureSlots = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'bumpMap'];
+
+  gltfScene.traverse((child) => {
+    if (!child.isMesh) return;
+    child.castShadow = true;
+    child.receiveShadow = true;
+
+    const materials = Array.isArray(child.material) ? child.material : [child.material];
+    materials.forEach((mat) => {
+      if (!mat) return;
+      mat.side = THREE.DoubleSide;
+      if ('envMapIntensity' in mat && (mat.envMapIntensity === undefined || mat.envMapIntensity === 1)) {
+        mat.envMapIntensity = 1.0;
+      }
+      textureSlots.forEach((slot) => {
+        if (mat[slot]) {
+          mat[slot].anisotropy = maxAnisotropy;
+          mat[slot].needsUpdate = true;
+        }
+      });
+      mat.needsUpdate = true;
+    });
+  });
+
+  return wrapper;
+}
+
+/** Mount a 3D mesh group onto rootGroup with smooth GSAP scale-in & gentle Y-spin */
+function mountActiveMesh(nextGroup, animate = true) {
+  const { rootGroup } = stageState;
+  if (!rootGroup || !nextGroup) return;
+
+  const swapMesh = () => {
+    if (stageState.activeMeshGroup) {
+      rootGroup.remove(stageState.activeMeshGroup);
+      // Never dispose cached GLB scenes so re-selecting them stays instant
+      if (!stageState.activeMeshGroup.userData?.isCachedGlb) {
+        disposeGroup(stageState.activeMeshGroup);
+      }
+    }
+    rootGroup.add(nextGroup);
+    stageState.activeMeshGroup = nextGroup;
+  };
+
+  if (animate && window.gsap) {
+    window.gsap.killTweensOf(rootGroup.scale);
+    window.gsap.killTweensOf(rootGroup.rotation);
+    stageState.isTransitioning = true;
+
+    window.gsap.to(rootGroup.scale, {
+      x: 0.12,
+      y: 0.12,
+      z: 0.12,
+      duration: 0.2,
+      ease: 'power2.in',
+      onComplete: () => {
+        swapMesh();
+        rootGroup.rotation.y -= Math.PI * 0.45;
+        window.gsap.to(rootGroup.rotation, {
+          y: rootGroup.rotation.y + Math.PI * 0.45,
+          duration: 0.62,
+          ease: 'expo.out'
+        });
+        window.gsap.to(rootGroup.scale, {
+          x: 1,
+          y: 1,
+          z: 1,
+          duration: 0.52,
+          ease: 'back.out(1.35)',
+          onComplete: () => {
+            stageState.isTransitioning = false;
+          }
+        });
+      }
+    });
+  } else {
+    rootGroup.scale.set(1, 1, 1);
+    swapMesh();
+  }
+}
+
+/** Smoothly move camera to the active model's tailored polar elevation & distance */
+function animateCameraToConfig(config, duration = 0.65) {
+  const { camera, controls } = stageState;
+  if (!camera || !controls) return;
+  const targetCoords = getCameraCoordsForConfig(config);
+
+  if (window.gsap && duration > 0) {
+    window.gsap.killTweensOf(camera.position);
+    window.gsap.to(camera.position, {
+      x: targetCoords.x,
+      y: targetCoords.y,
+      z: targetCoords.z,
+      duration,
+      ease: 'power3.out',
+      onUpdate: () => controls.update()
+    });
+  } else {
+    camera.position.set(targetCoords.x, targetCoords.y, targetCoords.z);
+  }
+  controls.target.set(0, 0, 0);
+  controls.update();
+}
+
+/** Load a .glb model (with Map cache, progress bar & procedural fallback) */
+function loadModelForConfig(config, animate = true) {
+  const requestId = ++stageState.loadRequestId;
+
+  // Procedural-only entry (e.g. SOS Bag without a .glb yet)
+  if (!config.path) {
+    setStageLoader(false);
+    setFallbackBadgeVisible(false);
+    const procGroup = buildModelForMode(config.proceduralFallback || 'sosbag');
+    mountActiveMesh(procGroup, animate);
+    return;
+  }
+
+  // Instant hit from Map cache
+  if (stageState.glbCache.has(config.id)) {
+    setStageLoader(false);
+    setFallbackBadgeVisible(false);
+    mountActiveMesh(stageState.glbCache.get(config.id), animate);
+    return;
+  }
+
+  // Fetch & decode .glb with sleek 0%-100% progress bar
+  setFallbackBadgeVisible(false);
+  setStageLoader(true, 6, `Memuat ${config.title}...`);
+
+  stageState.gltfLoader.load(
+    config.path,
+    (gltf) => {
+      if (requestId !== stageState.loadRequestId) return; // Superseded by newer click
+      setStageLoader(true, 100, `Menyiapkan ${config.title}...`);
+      const normalized = normalizeModel(gltf.scene, config);
+      stageState.glbCache.set(config.id, normalized);
+      mountActiveMesh(normalized, animate);
+      setTimeout(() => {
+        if (requestId === stageState.loadRequestId) setStageLoader(false);
+      }, 160);
+    },
+    (xhr) => {
+      if (requestId !== stageState.loadRequestId) return;
+      if (xhr.lengthComputable && xhr.total > 0) {
+        const pct = Math.min(98, Math.round((xhr.loaded / xhr.total) * 100));
+        setStageLoader(true, pct, `Memuat ${config.title}...`);
+      } else {
+        setStageLoader(true, 55, `Memuat ${config.title}...`);
+      }
+    },
+    (error) => {
+      if (requestId !== stageState.loadRequestId) return;
+      console.warn(
+        `[Lokaku 3D] Gagal memuat "${config.path}". Jika membuka file HTML langsung (file://), jalankan via Local Server (mis. Live Server / npx serve). Fallback ke mesh prosedural aktif.`,
+        error
+      );
+      setStageLoader(false);
+      setFallbackBadgeVisible(true);
+      const fallbackGroup = buildModelForMode(config.proceduralFallback || 'scrunchie');
+      mountActiveMesh(fallbackGroup, animate);
+    }
+  );
+}
+
+/** Start or pause the stage requestAnimationFrame loop (called by IntersectionObserver) */
+function startStageLoop() {
+  if (stageState.rafId !== null || !stageState.renderer) return;
+  const tick = () => {
+    if (!stageState.isVisible) {
+      stageState.rafId = null;
+      return;
+    }
+    stageState.rafId = requestAnimationFrame(tick);
+    const t = stageState.clock.getElapsedTime();
+    if (stageState.rootGroup) {
+      stageState.rootGroup.position.y = Math.sin(t * 1.45) * 0.055;
+    }
+    stageState.controls.update();
+    stageState.renderer.render(stageState.scene, stageState.camera);
+  };
+  stageState.rafId = requestAnimationFrame(tick);
+}
+
+function stopStageLoop() {
+  if (stageState.rafId !== null) {
+    cancelAnimationFrame(stageState.rafId);
+    stageState.rafId = null;
+  }
+}
+
 function initProductStageScene() {
   const canvas = document.getElementById('product-3d-canvas');
   if (!canvas) return;
@@ -1024,39 +1396,53 @@ function initProductStageScene() {
     powerPreference: 'high-performance'
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-  camera.position.set(0, 0.25, 4.9);
 
-  // Studio Lighting Setup
-  scene.add(new THREE.AmbientLight('#FFF5E8', 1.45));
+  // Studio PBR Environment Map via PMREMGenerator + RoomEnvironment (for metallic gold & pearl sheen)
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = 0.85;
+  pmremGenerator.dispose();
 
-  const keyLight = new THREE.DirectionalLight('#FFFBF4', 2.1);
-  keyLight.position.set(4, 5, 5);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+
+  // Realistic Studio 3-Point Lighting (Warm Key + Soft Fill + Maroon/Gold Rim)
+  const keyLight = new THREE.DirectionalLight('#FFF6EC', 1.65);
+  keyLight.position.set(3.8, 5.2, 4.6);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.bias = -0.0004;
   scene.add(keyLight);
 
-  const goldRim = new THREE.DirectionalLight('#E2BF78', 1.55);
-  goldRim.position.set(-4.5, 2.5, -3.5);
-  scene.add(goldRim);
+  const fillLight = new THREE.DirectionalLight('#F7E8D8', 0.72);
+  fillLight.position.set(-4.2, 2.2, 3.2);
+  scene.add(fillLight);
 
-  const warmBounce = new THREE.PointLight(LOKAKU_PALETTE.pinkPastel, 0.9, 12);
-  warmBounce.position.set(0, -3, 2.5);
-  scene.add(warmBounce);
+  const rimLight = new THREE.DirectionalLight('#947D4D', 1.15);
+  rimLight.position.set(-3.5, 3.0, -4.2);
+  scene.add(rimLight);
 
-  // Subtle circular studio shadow pedestal disk
+  // Soft grounded contact shadow disc underneath the active model
   const shadowCanvas = document.createElement('canvas');
   shadowCanvas.width = 256;
   shadowCanvas.height = 256;
   const sCtx = shadowCanvas.getContext('2d');
-  const radGrad = sCtx.createRadialGradient(128, 128, 12, 128, 128, 120);
-  radGrad.addColorStop(0, 'rgba(99, 50, 49, 0.24)');
-  radGrad.addColorStop(1, 'rgba(99, 50, 49, 0)');
+  const radGrad = sCtx.createRadialGradient(128, 128, 14, 128, 128, 122);
+  radGrad.addColorStop(0, 'rgba(65, 30, 28, 0.30)');
+  radGrad.addColorStop(0.55, 'rgba(65, 30, 28, 0.11)');
+  radGrad.addColorStop(1, 'rgba(65, 30, 28, 0)');
   sCtx.fillStyle = radGrad;
   sCtx.fillRect(0, 0, 256, 256);
 
   const shadowPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.2, 3.2),
+    new THREE.PlaneGeometry(3.1, 3.1),
     new THREE.MeshBasicMaterial({
       map: new THREE.CanvasTexture(shadowCanvas),
       transparent: true,
@@ -1064,99 +1450,59 @@ function initProductStageScene() {
     })
   );
   shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.y = -1.62;
+  shadowPlane.position.y = -1.32;
   scene.add(shadowPlane);
 
-  // OrbitControls (360° touch-friendly, damped inertia)
+  // OrbitControls (smooth damping, touch-friendly, auto-pauses briefly when user drags)
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.065;
+  controls.dampingFactor = 0.06;
   controls.enablePan = false;
-  controls.minDistance = 3.1;
-  controls.maxDistance = 7.2;
+  controls.minDistance = 1.8;
+  controls.maxDistance = 6.5;
   controls.autoRotate = true;
-  controls.autoRotateSpeed = 1.65;
+  controls.autoRotateSpeed = 1.2;
 
-  // Shared Procedural Fallback Textures Ready Immediately
+  controls.addEventListener('start', () => {
+    if (stageState.autoRotateResumeTimer) {
+      clearTimeout(stageState.autoRotateResumeTimer);
+      stageState.autoRotateResumeTimer = null;
+    }
+    controls.autoRotate = false;
+  });
+
+  controls.addEventListener('end', () => {
+    if (!stageState.autoRotatePreferred) return;
+    stageState.autoRotateResumeTimer = setTimeout(() => {
+      if (stageState.autoRotatePreferred && stageState.controls) {
+        stageState.controls.autoRotate = true;
+      }
+    }, 2600);
+  });
+
+  // Procedural Fallback Textures Ready Immediately (for SOS Bag & error fallback)
   stageState.textures.songket = createProceduralSongketTexture();
   stageState.textures.batik = createProceduralBatikTexture();
   stageState.textures.kraft = createKraftBagFrontTexture();
   stageState.textures.bump = createWeaveBumpTexture();
 
-  // Optional upgrades if local kain-batik.jpg or kain-songket.jpg are later added
-  const texLoader = new THREE.TextureLoader();
-  checkOptionalAssetExists('assets/images/kain-songket.jpg').then((exists) => {
-    if (!exists) return;
-    texLoader.load('assets/images/kain-songket.jpg', (tex) => {
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      tex.colorSpace = THREE.SRGBColorSpace;
-      stageState.textures.songket = tex;
-      if (stageState.currentMode === 'keychain' || stageState.currentMode === 'swatch') {
-        switch3DModel(stageState.currentMode);
-      }
-    });
-  });
+  // GLTFLoader + DRACOLoader
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath(DRACO_DECODER_PATH);
+  const gltfLoader = new GLTFLoader();
+  gltfLoader.setDRACOLoader(dracoLoader);
 
-  checkOptionalAssetExists('assets/images/kain-batik.jpg').then((exists) => {
-    if (!exists) return;
-    texLoader.load('assets/images/kain-batik.jpg', (tex) => {
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      tex.colorSpace = THREE.SRGBColorSpace;
-      stageState.textures.batik = tex;
-      if (stageState.currentMode === 'scrunchie' || stageState.currentMode === 'swatch') {
-        switch3DModel(stageState.currentMode);
-      }
-    });
-  });
-
-  // Root Floating Group + Initial Procedural Keychain Model
   const rootGroup = new THREE.Group();
   scene.add(rootGroup);
-
-  const initialModel = buildModelForMode('keychain');
-  rootGroup.add(initialModel);
 
   stageState.scene = scene;
   stageState.camera = camera;
   stageState.renderer = renderer;
   stageState.controls = controls;
   stageState.rootGroup = rootGroup;
-  stageState.activeMeshGroup = initialModel;
-
-  // Auto-attempt optional GLB load (assets/models/lokaku-product.glb) safely
-  checkOptionalAssetExists('assets/models/lokaku-product.glb').then((exists) => {
-    if (!exists) return;
-    const gltfLoader = new GLTFLoader();
-    gltfLoader.load(
-      'assets/models/lokaku-product.glb',
-      (gltf) => {
-        const model = gltf.scene;
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z, 0.001);
-        const targetScale = 2.4 / maxDim;
-        model.scale.setScalar(targetScale);
-        model.position.sub(center.multiplyScalar(targetScale));
-
-        stageState.glbTemplate = model;
-        // Replace initial model if user hasn't manually switched modes yet
-        if (stageState.currentMode === 'keychain') {
-          disposeGroup(stageState.activeMeshGroup);
-          rootGroup.remove(stageState.activeMeshGroup);
-          const cloned = model.clone(true);
-          rootGroup.add(cloned);
-          stageState.activeMeshGroup = cloned;
-        }
-      },
-      undefined,
-      () => {
-        // Keep procedural fallback
-      }
-    );
-  });
+  stageState.gltfLoader = gltfLoader;
+  stageState.clock = new THREE.Clock();
+  stageState.lights = { key: keyLight, fill: fillLight, rim: rimLight, shadowPlane };
 
   // Responsive Resize
   const resizeStage = () => {
@@ -1171,120 +1517,144 @@ function initProductStageScene() {
   resizeStage();
   window.addEventListener('resize', resizeStage, { passive: true });
 
-  // IntersectionObserver to pause rendering when scrolled out of view
+  // IntersectionObserver pauses RAF loop completely whenever #showcase-3d is off-screen
+  const stageSection = document.getElementById('showcase-3d') || canvas;
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
-        stageState.isVisible = entries[0]?.isIntersecting ?? true;
+        const visible = entries[0]?.isIntersecting ?? true;
+        stageState.isVisible = visible;
+        if (visible) {
+          startStageLoop();
+        } else {
+          stopStageLoop();
+        }
       },
       { threshold: 0.02 }
     );
-    io.observe(canvas);
+    io.observe(stageSection);
   }
 
-  // Idle Floating Loop
-  const clock = new THREE.Clock();
-  const animateStage = () => {
-    requestAnimationFrame(animateStage);
-    if (!stageState.isVisible) return;
-
-    const t = clock.getElapsedTime();
-    rootGroup.position.y = Math.sin(t * 1.55) * 0.075;
-    controls.update();
-    renderer.render(scene, camera);
-  };
-
-  animateStage();
+  // Load initial default model (`scrunchie-songket`) & position camera
+  const initialConfig = MODEL_3D_CATALOG[stageState.currentMode];
+  animateCameraToConfig(initialConfig, 0);
+  loadModelForConfig(initialConfig, false);
+  startStageLoop();
 }
 
 /* ==========================================================================
-   EXPORTED PUBLIC API FOR UI & ORCHESTRATOR
+   EXPORTED PUBLIC API & GLOBAL `window.lokaku3D` HOOK
    ========================================================================== */
 
 /**
- * Switch the 3D Product Showcase Mode smoothly with a spin transition
- * @param {'keychain'|'scrunchie'|'sosbag'|'swatch'} mode
+ * Switch the active 3D Product Showcase model (supports all 5 MODEL_3D_CATALOG IDs)
+ * @param {string} modelId
  */
-export function switch3DModel(mode) {
-  const normalizedMode = STAGE_MODE_META[mode] ? mode : 'keychain';
-  stageState.currentMode = normalizedMode;
+export function switch3DModel(modelId) {
+  const resolvedId = resolveModelId(modelId);
+  const config = MODEL_3D_CATALOG[resolvedId];
+  stageState.currentMode = resolvedId;
 
-  const { rootGroup } = stageState;
-  if (!rootGroup) return STAGE_MODE_META[normalizedMode];
-
-  const swapMesh = () => {
-    if (stageState.activeMeshGroup) {
-      rootGroup.remove(stageState.activeMeshGroup);
-      disposeGroup(stageState.activeMeshGroup);
-    }
-    const nextGroup = buildModelForMode(normalizedMode);
-    rootGroup.add(nextGroup);
-    stageState.activeMeshGroup = nextGroup;
-  };
-
-  // Use GSAP spin transition if loaded, otherwise instant clean swap
-  if (window.gsap && !stageState.isTransitioning) {
-    stageState.isTransitioning = true;
-    window.gsap.to(rootGroup.scale, {
-      x: 0.08,
-      y: 0.08,
-      z: 0.08,
-      duration: 0.22,
-      ease: 'power2.in',
-      onComplete: () => {
-        swapMesh();
-        rootGroup.rotation.y += Math.PI * 0.85;
-        window.gsap.to(rootGroup.rotation, {
-          y: rootGroup.rotation.y + Math.PI * 1.15,
-          duration: 0.55,
-          ease: 'expo.out'
-        });
-        window.gsap.to(rootGroup.scale, {
-          x: 1,
-          y: 1,
-          z: 1,
-          duration: 0.48,
-          ease: 'back.out(1.4)',
-          onComplete: () => {
-            stageState.isTransitioning = false;
-          }
-        });
-      }
-    });
-  } else {
-    swapMesh();
+  if (stageState.rootGroup) {
+    animateCameraToConfig(config, 0.65);
+    loadModelForConfig(config, true);
   }
 
-  return STAGE_MODE_META[normalizedMode];
+  // Notify HUD pills & side craftsmanship card so external calls (e.g. Catalog modal) stay synced
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('lokaku:3d-model-change', {
+        detail: { id: resolvedId, meta: config }
+      })
+    );
+  }
+
+  return config;
 }
 
 /**
  * Toggle 360° Auto-Rotate on OrbitControls
  */
 export function set3DAutoRotate(enabled) {
-  if (!stageState.controls) return false;
-  stageState.controls.autoRotate = Boolean(enabled);
+  stageState.autoRotatePreferred = Boolean(enabled);
+  if (stageState.autoRotateResumeTimer) {
+    clearTimeout(stageState.autoRotateResumeTimer);
+    stageState.autoRotateResumeTimer = null;
+  }
+  if (!stageState.controls) return stageState.autoRotatePreferred;
+  stageState.controls.autoRotate = stageState.autoRotatePreferred;
   return stageState.controls.autoRotate;
 }
 
 /**
- * Smoothly reset 3D Showcase Camera Angle
+ * Smoothly reset 3D Showcase Camera to the active model's tailored elevation & angle
  */
 export function reset3DCamera() {
-  if (!stageState.camera || !stageState.controls) return;
+  const config = MODEL_3D_CATALOG[stageState.currentMode];
+  animateCameraToConfig(config, 0.65);
+}
+
+/**
+ * Smoothly zoom camera in ('in') or out ('out') within minDistance..maxDistance
+ */
+export function zoom3DCamera(direction = 'in') {
+  const { camera, controls } = stageState;
+  if (!camera || !controls) return;
+  const factor = direction === 'in' ? 0.8 : 1.25;
+  const offset = camera.position.clone().sub(controls.target);
+  const currentDist = offset.length();
+  const nextDist = THREE.MathUtils.clamp(currentDist * factor, controls.minDistance, controls.maxDistance);
+  offset.setLength(nextDist);
+  const nextPos = controls.target.clone().add(offset);
+
   if (window.gsap) {
-    window.gsap.to(stageState.camera.position, {
-      x: 0,
-      y: 0.25,
-      z: 4.9,
-      duration: 0.65,
-      ease: 'power3.out'
+    window.gsap.killTweensOf(camera.position);
+    window.gsap.to(camera.position, {
+      x: nextPos.x,
+      y: nextPos.y,
+      z: nextPos.z,
+      duration: 0.35,
+      ease: 'power2.out',
+      onUpdate: () => controls.update()
     });
   } else {
-    stageState.camera.position.set(0, 0.25, 4.9);
+    camera.position.copy(nextPos);
+    controls.update();
   }
-  stageState.controls.target.set(0, 0, 0);
-  stageState.controls.update();
+}
+
+/**
+ * Toggle between 'light' (Studio Terang) and 'dark' (Dramatis Gelap) lighting presets
+ */
+export function set3DLightingTheme(theme = 'light') {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  stageState.lightingTheme = next;
+
+  const { scene, renderer, lights } = stageState;
+  if (scene && renderer && lights.key) {
+    if (next === 'dark') {
+      scene.environmentIntensity = 0.55;
+      renderer.toneMappingExposure = 0.98;
+      lights.key.color.set('#FFE9D0');
+      lights.key.intensity = 1.95;
+      lights.fill.color.set('#5A4A60');
+      lights.fill.intensity = 0.38;
+      lights.rim.color.set('#D4B475');
+      lights.rim.intensity = 2.05;
+    } else {
+      scene.environmentIntensity = 0.85;
+      renderer.toneMappingExposure = 1.05;
+      lights.key.color.set('#FFF6EC');
+      lights.key.intensity = 1.65;
+      lights.fill.color.set('#F7E8D8');
+      lights.fill.intensity = 0.72;
+      lights.rim.color.set('#947D4D');
+      lights.rim.intensity = 1.15;
+    }
+  }
+
+  document.getElementById('stage-card')?.classList.toggle('is-dramatic-lighting', next === 'dark');
+  return next;
 }
 
 /**
@@ -1301,5 +1671,17 @@ export function initThreeScenes() {
     initProductStageScene();
   } catch (err) {
     console.warn('[Lokaku 3D] Stage WebGL fallback active:', err);
+  }
+
+  // Expose global bridge for Catalog modal & external scripts
+  if (typeof window !== 'undefined') {
+    window.lokaku3D = {
+      switchModel: switch3DModel,
+      setAutoRotate: set3DAutoRotate,
+      resetCamera: reset3DCamera,
+      zoom: zoom3DCamera,
+      setLightingTheme: set3DLightingTheme,
+      catalog: MODEL_3D_CATALOG
+    };
   }
 }

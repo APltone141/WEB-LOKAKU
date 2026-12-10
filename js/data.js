@@ -500,7 +500,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'batik',
     motifKey: 'kawung',
-    model3dId: 'scrunchie'
+    model3dId: 'scrunchie-batik'
   },
   {
     id: 'scrunchie-batik-mega-mendung',
@@ -541,7 +541,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'batik',
     motifKey: 'mega-mendung',
-    model3dId: 'scrunchie'
+    model3dId: 'scrunchie-batik'
   },
   {
     id: 'scrunchie-batik-sogan',
@@ -582,7 +582,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'batik',
     motifKey: 'sogan',
-    model3dId: 'scrunchie'
+    model3dId: 'scrunchie-batik'
   },
   {
     id: 'scrunchie-songket-gold-maroon',
@@ -622,7 +622,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'songket',
     motifKey: 'songket-gold-maroon',
-    model3dId: 'scrunchie'
+    model3dId: 'scrunchie-songket'
   },
   {
     id: 'scrunchie-songket-royal-purple',
@@ -662,7 +662,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'songket',
     motifKey: 'songket-royal',
-    model3dId: 'scrunchie'
+    model3dId: 'scrunchie-songket'
   },
   {
     id: 'scrunchie-songket-emerald',
@@ -703,7 +703,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'songket',
     motifKey: 'songket-emerald',
-    model3dId: 'scrunchie'
+    model3dId: 'scrunchie-songket'
   },
   {
     id: 'keychain-bunga-nusantara',
@@ -743,7 +743,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'batik',
     motifKey: 'sekar-jagad',
-    model3dId: 'keychain'
+    model3dId: 'keychain-bunga'
   },
   {
     id: 'keychain-floral-bow',
@@ -783,7 +783,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'batik',
     motifKey: 'sekar-jagad',
-    model3dId: 'keychain'
+    model3dId: 'keychain-bunga'
   },
   {
     id: 'keychain-multifungsi-songket',
@@ -823,7 +823,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'songket',
     motifKey: 'songket-gold-maroon',
-    model3dId: 'keychain'
+    model3dId: 'keychain-multifungsi'
   },
   {
     id: 'keychain-songket-gold-maroon',
@@ -863,7 +863,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'songket',
     motifKey: 'songket-gold-maroon',
-    model3dId: 'keychain'
+    model3dId: 'keychain-multifungsi'
   },
   {
     id: 'keychain-songket-emerald-gold',
@@ -904,7 +904,7 @@ export const PRODUCTS = [
     shopeeUrl: 'https://shopee.co.id/lokaku.official',
     eduId: 'songket',
     motifKey: 'songket-emerald',
-    model3dId: 'keychain'
+    model3dId: 'keychain-multifungsi'
   },
   {
     id: 'bundle-lokaku-keychain-set',
